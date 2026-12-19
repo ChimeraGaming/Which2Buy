@@ -2029,6 +2029,14 @@
       scrollToRequestedReferenceSection("smooth");
     });
 
+    document.querySelectorAll("[data-start]").forEach((button) => {
+      button.addEventListener("click", () => {
+        elements.modeSelect.value = button.dataset.start;
+        elements.modeSelect.dispatchEvent(new Event("change"));
+        elements.modeSelect.focus();
+      });
+    });
+
     elements.modeSelect.addEventListener("change", (event) => {
       state.mode = event.target.value;
       applyMode();
@@ -4480,11 +4488,11 @@
       elements.snapshotCards.innerHTML = `
         <div class="snapshot-card">
           <div class="summary-card-top">
-            <h3>Waiting for library input</h3>
+            <h3>Your game library</h3>
             <span class="mini-tag">Live</span>
           </div>
           <div class="result-copy">
-            Select systems and enter game counts or PC sizes. The snapshot will update as you type.
+            Pick a system and enter your game count to see how much storage you’ll need.
           </div>
         </div>
       `;
@@ -5758,7 +5766,7 @@
       filterParts.push(getBrandName(state.brandPreference));
     }
 
-    let message = `Current live pool: ${deviceCount} device${deviceCount === 1 ? "" : "s"} across ${brandCount} brand${brandCount === 1 ? "" : "s"}.`;
+    let message = `Matching your filters: ${deviceCount} device${deviceCount === 1 ? "" : "s"} across ${brandCount} brand${brandCount === 1 ? "" : "s"}.`;
 
     if (filterParts.length) {
       message += ` Active filters: ${filterParts.join(", ")}.`;

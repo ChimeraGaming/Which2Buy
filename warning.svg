@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Warning</title>
+  <path fill="#ffca28" stroke="#201c14" stroke-width="3" d="M28 7a4.6 4.6 0 0 1 8 0l25 45a4.6 4.6 0 0 1-4 7H7a4.6 4.6 0 0 1-4-7Z"/>
+  <path fill="#201c14" d="M28 24a4 4 0 0 1 8 0l-1 15a3 3 0 0 1-6 0Z"/>
+  <circle cx="32" cy="49" r="4" fill="#201c14"/>
+</svg>

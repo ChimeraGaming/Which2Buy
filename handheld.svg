@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="#222523"/>
+    </pattern>
+    <g id="stick" stroke="#222523" stroke-width="3">
+      <circle r="26" fill="#aaa999"/>
+      <circle r="21" fill="#222523"/>
+      <circle cy="-4" r="19" fill="#484b47"/>
+      <circle cy="-4" r="13" fill="none" stroke="#676a60" stroke-width="2"/>
+    </g>
+    <g id="button" stroke="#222523" stroke-width="3">
+      <circle cy="3" r="11" fill="#222523"/>
+      <circle r="11" fill="#f35d27"/>
+    </g>
+  </defs>
+  <g transform="rotate(-11 260 180)">
+    <rect x="35" y="98" width="474" height="218" rx="48" fill="url(#dots)"/>
+    <g stroke="#222523" stroke-linejoin="round" stroke-width="4">
+      <path fill="#444742" d="M42 90V72Q42 61 58 61H113V90ZM407 90V61H462Q478 61 478 72V90Z"/>
+      <rect x="20" y="83" width="480" height="216" rx="46" fill="#898b80"/>
+      <rect x="20" y="68" width="480" height="216" rx="46" fill="#deded0"/>
+      <path d="M29 133V115Q29 77 67 77H450" fill="none" stroke="#fffdf1" stroke-linecap="round"/>
+      <rect x="119" y="85" width="282" height="182" rx="13" fill="#282c29"/>
+    </g>
+    <svg x="132" y="98" width="256" height="152" viewBox="0 0 128 76" shape-rendering="crispEdges">
+      <path fill="#ffb966" d="M0 0H128V76H0Z"/>
+      <path fill="#fff4c7" d="M79 9h12v2h4v3h3v4h2v12H70V18h2v-4h3v-3h4zM5 21h9v-3h4v-4h10v4h5v3h8v2H5zM102 12h6V9h8v3h6v2h-20z"/>
+      <path fill="#ef6839" d="M0 38h8v-5h12v-4h9v4h7v5h11v4h9v-5h6v-6h4v-4h9v-3h6v5h4v6h6v4h9v-5h9v-6h6v-6h13v54H0z"/>
+      <path fill="#ae4936" d="M0 31h8v6h6v5h8v4h12v4h25v-3h12v-5h8v-4h9v-5h9v-4h7v10h5v4h19v33H0z"/>
+      <path fill="#ffcb78" d="M0 50h128v26H0z"/>
+      <path fill="#ffffdc" d="M68 52h26v1H68zM55 56h24v1H55zM81 55h9v1h-9zM73 59h28v1H73zM40 61h23v1H40z"/>
+      <path fill="#283535" d="M0 41h7v4h6v5h9v5h9v4h8v3h11v4h10v3h26v-4h12v-5h7v-5h9v-5h8v-5h6v31H0zM12 49V32h2v17zM8 38h2v4h6v-6h2v8H8zM111 56V39h2v17zM107 44h2v4h6v-6h2v8h-10z"/>
+    </svg>
+    <use href="#stick" x="70" y="134"/>
+    <use href="#stick" x="450" y="214"/>
+    <path d="M61 184h18v20h20v18H79v20H61v-20H41v-18h20Z" fill="#3d403c" stroke="#222523" stroke-width="4" stroke-linejoin="round"/>
+    <use href="#button" x="450" y="113"/>
+    <use href="#button" x="427" y="136"/>
+    <use href="#button" x="473" y="136"/>
+    <use href="#button" x="450" y="159"/>
+    <path stroke="#222523" stroke-width="5" stroke-linecap="round" d="M76 259h17m334 0h17"/>
+    <circle cx="96" cy="98" r="4" fill="#ea5024"/>
+  </g>
+</svg>

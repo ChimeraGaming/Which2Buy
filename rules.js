@@ -72,7 +72,7 @@
   ];
 
   const useCaseLanes = [
-    { id: "any", name: "Any current lane" },
+    { id: "any", name: "All handhelds" },
     { id: "retro-focused", name: "Low End Retro" },
     { id: "balanced-android", name: "Mid Range Android" },
     { id: "high-end-android", name: "High End Android" },

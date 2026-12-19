@@ -2,6 +2,10 @@
 
 [Live Site](https://chimeragaming.github.io/Which2Buy/)
 
+> <img src="./warning.svg" alt="⚠" width="22" height="22" align="center"> **AI-assisted project**
+>
+> I’m a software engineer and have been writing code since 2009. I use AI tools to help design the Which2Buy interface and write and test code.
+
 I made this for people trying to figure out which handheld actually makes sense without getting pushed straight to the most expensive option.
 
 If you are buying your first device, it helps narrow things down. If you already own something, it helps you figure out whether an upgrade is worth it or if you should just keep what you have.

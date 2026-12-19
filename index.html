@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A GitHub Pages tool that recommends the best current handheld fit based on your systems, storage needs, performance tier, form factor, and upgrade value.">
   <meta name="twitter:image" content="https://chimeragaming.github.io/Which2Buy/Which2Buy.png">
   <meta name="twitter:image:alt" content="Which Handheld Should I Buy preview image">
-  <link rel="stylesheet" href="styles.css?v=6.5.2">
+  <link rel="stylesheet" href="styles.css?v=6.5.2b">
 </head>
 <body data-theme="canyon-dust" data-format="default">
   <div class="theme-atmosphere" aria-hidden="true"></div>
@@ -177,21 +177,9 @@
     <span class="bubble" style="--left:95%;--size:1.24rem;--duration:13.6s;--delay:-8.8s;--drift:1.6vw;"></span>
   </div>
   <div class="page-shell">
-    <header class="hero panel">
-      <div class="hero-copy">
-        <p class="eyebrow">Config driven handheld picker</p>
-        <div class="hero-title-row">
-          <h1>Which Handheld Should I Buy?</h1>
-        <span class="version-badge">v.6.5.2</span>
-        </div>
-        <p class="subtitle">
-          Transparent recommendations across current official AYN, Retroid, ANBERNIC, AYANEO, Powkiddy, and Miyoo handhelds.
-          Recommendation mode builds a live fit for your library. Compare Devices mode checks two handhelds directly.
-        </p>
-        <p class="last-updated">Last updated: 4/27/2026</p>
-      </div>
-      <div class="hero-actions">
-        <div class="picker-stack">
+    <header class="masthead">
+      <div class="wordmark"><span aria-hidden="true"></span>Which2Buy</div>
+      <div class="picker-stack">
           <div class="theme-picker-block">
             <label class="field compact-field">
               <span>Mode</span>
@@ -211,33 +199,19 @@
             </label>
           </div>
         </div>
-        <a
-          class="secondary-button"
-          href="https://github.com/ChimeraGaming/Which2Buy"
-          target="_blank"
-          rel="noreferrer"
-        >Source</a>
-        <a
-          class="secondary-button"
-          href="https://github.com/ChimeraGaming/Which2Buy/issues"
-          target="_blank"
-          rel="noreferrer"
-        >Report Issue</a>
-        <a class="secondary-button" href="#roadmapSection">Roadmap</a>
-        <button id="shareButton" class="secondary-button" type="button">Copy Share Link</button>
-        <button id="exportButton" class="secondary-button" type="button">Export Results</button>
-      </div>
     </header>
 
     <main class="layout">
-      <section id="modeGatePanel" class="panel mode-gate-panel">
-        <div class="mode-gate-copy">
-          <p class="section-kicker">Start</p>
-          <h2>Pick a mode first</h2>
-          <p class="subtitle">
-            Choose Recommendation to build a live fit for your library, or choose Compare Devices to check two handhelds directly.
-          </p>
+      <section id="modeGatePanel" class="intro">
+        <div>
+          <h1>Which handheld<br> should I buy?</h1>
+          <p>Tell us what you play and how many games you keep installed. See what’s worth buying, or whether to stick with what you own.</p>
+          <div class="start-actions">
+            <button type="button" class="primary-button" data-start="recommendation">Find a handheld <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary-button" data-start="compated">Compare two devices</button>
+          </div>
         </div>
+        <img src="handheld.svg" width="520" height="360" alt="">
       </section>
 
       <div class="layout-top">
@@ -245,11 +219,11 @@
           <form id="quizForm" novalidate>
             <section class="section-block">
               <div class="section-heading">
-                <p class="section-kicker">Step 0</p>
-                <h2>Ownership</h2>
+                <p class="section-kicker">Optional</p>
+                <h2>Your current handheld</h2>
               </div>
               <label class="toggle-row" for="ownsDeviceToggle">
-                <span>Previously owned device</span>
+                <span>I already own a handheld</span>
                 <input id="ownsDeviceToggle" type="checkbox">
               </label>
               <div id="currentDeviceField" class="ownership-stack" hidden>
@@ -293,7 +267,7 @@
                 </div>
               </div>
               <p class="hint-text">
-                Use Case narrows the pool. Selected form factor stays locked, and brand is weighted inside that remaining pool. Any brand keeps all current brands in play.
+                We’ll stick to your chosen shape and give your preferred brand extra weight.
               </p>
               <p id="preferencePoolNote" class="hint-text" hidden></p>
             </section>
@@ -301,7 +275,7 @@
             <section class="section-block">
               <div class="section-heading">
                 <p class="section-kicker">Step 2</p>
-                <h2>Accuracy Inputs</h2>
+                <h2>How you play</h2>
               </div>
               <div class="accuracy-grid">
                 <div class="field">
@@ -471,17 +445,15 @@
 
           <section id="compareModePanel" class="compare-mode-panel" hidden>
             <div class="section-heading compact-heading">
-              <p class="section-kicker">Compare</p>
-              <h2>Direct device check</h2>
+              <h2>Compare handhelds</h2>
             </div>
             <p class="hint-text">
-              Pick two handhelds to compare them directly. Every collected device now sits in the live pool, and the compare only warns if something falls back to an estimate.
+              Choose two models to see their differences. Estimated specs are marked.
             </p>
             <div class="compare-mode-grid">
               <section class="compare-device-panel">
                 <div class="section-heading compact-heading">
-                  <p class="section-kicker">Device 1</p>
-                  <h3>Left device</h3>
+                  <h3>First handheld</h3>
                 </div>
                 <div class="field">
                   <label for="compareLeftBrandSelect">Brand</label>
@@ -496,8 +468,7 @@
 
               <section class="compare-device-panel">
                 <div class="section-heading compact-heading">
-                  <p class="section-kicker">Device 2</p>
-                  <h3>Right device</h3>
+                  <h3>Second handheld</h3>
                 </div>
                 <div class="field">
                   <label for="compareRightBrandSelect">Brand</label>
@@ -519,7 +490,6 @@
         <aside class="sidebar">
           <section class="panel snapshot-panel">
             <div class="section-heading compact-heading">
-              <p class="section-kicker">Live Snapshot</p>
               <h2>At a Glance</h2>
             </div>
             <div id="snapshotCards" class="snapshot-cards"></div>
@@ -528,6 +498,10 @@
       </div>
 
       <section class="panel results-panel" id="resultsSection">
+        <div class="results-tools">
+          <button id="shareButton" class="secondary-button" type="button">Copy share link</button>
+          <button id="exportButton" class="secondary-button" type="button">Export results</button>
+        </div>
         <div class="results-frame">
           <div class="section-heading compact-heading">
             <p id="resultsKicker" class="section-kicker">Results</p>
@@ -548,7 +522,7 @@
             <h2>Changelog</h2>
           </div>
           <div class="changelog-list">
-            <details class="changelog-group changelog-root" open>
+            <details class="changelog-group changelog-root">
               <summary>Changelog</summary>
               <div class="changelog-group-body">
                 <details class="changelog-group" open>
@@ -1139,11 +1113,18 @@
         </div>
       </section>
     </main>
+    <footer class="site-footer">
+      <span>v.6.5.2 &nbsp; / &nbsp; Updated April 27, 2026</span>
+      <a href="#changelogSection">Changelog</a>
+      <a href="#roadmapSection">Roadmap</a>
+      <a href="https://github.com/ChimeraGaming/Which2Buy">Source</a>
+      <a href="https://github.com/ChimeraGaming/Which2Buy/issues">Report an issue</a>
+    </footer>
   </div>
 
   <script src="systems.js?v=6.5.2" defer></script>
   <script src="devices.js?v=6.5.2" defer></script>
-  <script src="rules.js?v=6.5.2" defer></script>
-  <script src="app.js?v=6.5.2" defer></script>
+  <script src="rules.js?v=6.5.2b" defer></script>
+  <script src="app.js?v=6.5.2b" defer></script>
 </body>
 </html>
