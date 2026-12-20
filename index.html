@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A GitHub Pages tool that recommends the best current handheld fit based on your systems, storage needs, performance tier, form factor, and upgrade value.">
   <meta name="twitter:image" content="https://chimeragaming.github.io/Which2Buy/Which2Buy.png">
   <meta name="twitter:image:alt" content="Which Handheld Should I Buy preview image">
-  <link rel="stylesheet" href="styles.css?v=6.5.2b">
+  <link rel="stylesheet" href="styles.css?v=6.6.0">
 </head>
 <body data-theme="canyon-dust" data-format="default">
   <div class="theme-atmosphere" aria-hidden="true"></div>
@@ -207,7 +207,7 @@
           <h1>Which handheld<br> should I buy?</h1>
           <p>Tell us what you play and how many games you keep installed. See what’s worth buying, or whether to stick with what you own.</p>
           <div class="start-actions">
-            <button type="button" class="primary-button" data-start="recommendation">Find a handheld <span aria-hidden="true">→</span></button>
+            <button type="button" class="primary-button" data-start="recommendation">Find a handheld</button>
             <button type="button" class="secondary-button" data-start="compated">Compare two devices</button>
           </div>
         </div>
@@ -220,12 +220,27 @@
             <section class="section-block">
               <div class="section-heading">
                 <p class="section-kicker">Optional</p>
-                <h2>Your current handheld</h2>
+                <h2>Handheld options</h2>
               </div>
               <label class="toggle-row" for="ownsDeviceToggle">
                 <span>I already own a handheld</span>
                 <input id="ownsDeviceToggle" type="checkbox">
               </label>
+              <label id="usedMarketField" class="toggle-row" for="usedMarketToggle">
+                <span>Include used market</span>
+                <input id="usedMarketToggle" type="checkbox" aria-describedby="marketHint resaleWarning">
+              </label>
+              <p class="hint-text" id="marketHint"></p>
+              <div id="resaleWarning" class="hint-text" hidden></div>
+              <label class="toggle-row" for="futureDevicesToggle">
+                <span>Show Future Devices</span>
+                <input id="futureDevicesToggle" type="checkbox" aria-controls="futureDevices">
+              </label>
+              <section id="futureDevices" aria-labelledby="futureHeading" hidden>
+                <h3 id="futureHeading">Future devices</h3>
+                <p class="hint-text">Announced models with published specs. These do not count toward stock or purchase recommendations.</p>
+                <ul id="futureList"></ul>
+              </section>
               <div id="currentDeviceField" class="ownership-stack" hidden>
                 <div class="field">
                   <label for="currentBrandSelect">Current brand</label>
@@ -269,7 +284,7 @@
               <p class="hint-text">
                 We’ll stick to your chosen shape and give your preferred brand extra weight.
               </p>
-              <p id="preferencePoolNote" class="hint-text" hidden></p>
+              <p id="preferencePoolNote" aria-live="polite" class="hint-text" hidden></p>
             </section>
 
             <section class="section-block">
@@ -377,8 +392,8 @@
                   </select>
                 </div>
                 <p class="hint-text">
-                  Current AYN user reports confirm 2TB works on recent AYN models despite older 1TB wording.<br>
-                  Current AYN read speeds are still capped around 60 to 80 MB/s. Other brands may differ.
+                  Check the model’s card limit before buying. For card-only devices, the estimate uses
+                  the larger of your card and the bundled card. It doesn’t add them together.
                 </p>
               </div>
             </section>
@@ -515,6 +530,23 @@
         </div>
       </section>
 
+      <section class="panel changelog-page-panel" id="researchSection" hidden>
+        <div class="results-frame">
+          <div class="section-heading compact-heading">
+            <h2>Device research</h2>
+          </div>
+          <div class="field">
+            <label for="researchBrand">Company</label>
+            <select id="researchBrand"></select>
+          </div>
+          <div class="field">
+            <label for="researchDevice">Device</label>
+            <select id="researchDevice" disabled></select>
+          </div>
+          <div id="researchContent"></div>
+        </div>
+      </section>
+
       <section class="panel changelog-page-panel" id="changelogSection">
         <div class="results-frame">
           <div class="section-heading compact-heading">
@@ -529,6 +561,13 @@
                   <summary>Update 6 - Accuracy Improvements</summary>
                   <div class="changelog-group-body">
                     <details class="changelog-group" open>
+                      <summary>6.6.0 - Handheld research and recommendations</summary>
+                      <div class="changelog-group-body changelog-body">
+                        <p>Browse all 23 systems for each handheld. Compare community estimates with review samples and owner reports, including battery life and software notes where available.</p>
+                        <p>Recommendations account for playability limits and small price differences. Check live stock and used listings separately, or view future devices outside the rankings.</p>
+                      </div>
+                    </details>
+                    <details class="changelog-group">
                       <summary>6.5.2 - 3DS Form Factor Weight</summary>
                       <div class="changelog-group-body changelog-body">
                         <p>Compare Devices now gives real weight to clamshell and dual screen form factor when DS or 3DS is part of your selected library.</p>
@@ -1086,35 +1125,37 @@
           <div class="section-heading compact-heading">
             <p class="section-kicker">Next</p>
             <h2>Future Roadmap</h2>
-            <p class="subtitle">Roadmap updated for v.6.5.2 on 4/27/2026.</p>
+            <p class="subtitle">Updated December 19, 2026 for version 6.6.0.</p>
           </div>
           <div class="roadmap-grid">
             <article class="roadmap-card">
-              <span class="roadmap-label">Data Depth</span>
-              <h3>Expand official handheld PC coverage</h3>
-              <p>Add more public compare sheets for Legion Go, Legion Go S, and other major handheld PC models so the compare catalog stays broad without leaning on thin fallback entries.</p>
+              <span class="roadmap-label">Playability</span>
+              <h3>Fill gaps in gameplay tests</h3>
+              <p>Prioritize missing systems and conflicting grades. Record games, emulators, drivers and settings with each test.</p>
             </article>
             <article class="roadmap-card">
-              <span class="roadmap-label">Testing</span>
-              <h3>Battery and sustained load pass</h3>
-              <p>Add real long session battery, thermal drop, and charging behavior notes so big recommendations stop looking equal when they are not.</p>
+              <span class="roadmap-label">Battery</span>
+              <h3>Compare sustained loads</h3>
+              <p>Match brightness and power settings across devices. Check frame rates, heat, charging and fan noise after an hour.</p>
             </article>
             <article class="roadmap-card">
               <span class="roadmap-label">Software</span>
-              <h3>OS and frontend maturity table</h3>
-              <p>Track update cadence, sleep behavior, launcher quality, Android version, and community firmware support by family.</p>
+              <h3>Retest after firmware changes</h3>
+              <p>Track sleep drain, wake failures and launcher fixes by build. Record stock and community firmware separately.</p>
             </article>
             <article class="roadmap-card">
-              <span class="roadmap-label">Playability</span>
-              <h3>Exact per device playability grades</h3>
-              <p>Push the system pass further with device specific grades so the app can separate broad chip strength from real 3DS, Switch, Wii, PS2, and dual screen fit.</p>
+              <span class="roadmap-label">Market</span>
+              <h3>Refresh buying options</h3>
+              <p>Recheck sold prices and retail stock. Move upcoming devices into the rankings when specific configurations ship.</p>
             </article>
           </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <span>v.6.5.2 &nbsp; / &nbsp; Updated April 27, 2026</span>
+      <span>v.6.6.0 &nbsp; / &nbsp; Catalog checked December 19, 2026</span>
+      <a href="#researchSection">Device research</a>
+      <a href="https://github.com/ChimeraGaming/Which2Buy/blob/main/CATALOG.md">Catalog sources</a>
       <a href="#changelogSection">Changelog</a>
       <a href="#roadmapSection">Roadmap</a>
       <a href="https://github.com/ChimeraGaming/Which2Buy">Source</a>
@@ -1122,9 +1163,18 @@
     </footer>
   </div>
 
-  <script src="systems.js?v=6.5.2" defer></script>
-  <script src="devices.js?v=6.5.2" defer></script>
-  <script src="rules.js?v=6.5.2b" defer></script>
-  <script src="app.js?v=6.5.2b" defer></script>
+  <script src="systems.js?v=6.6.0" defer></script>
+  <script src="devices.js?v=6.6.0" defer></script>
+  <script src="rules.js?v=6.6.0" defer></script>
+  <script src="catalog.js?v=6.6.0" defer></script>
+  <script src="hardware.js?v=6.6.0" defer></script>
+  <script src="playability-data.js?v=6.6.0" defer></script>
+  <script src="playability.js?v=6.6.0" defer></script>
+  <script src="profiles.js?v=6.6.0" defer></script>
+  <script src="storage.js?v=6.6.0" defer></script>
+  <script src="scoring.js?v=6.6.0" defer></script>
+  <script src="comparison.js?v=6.6.0" defer></script>
+  <script src="research.js?v=6.6.0" defer></script>
+  <script src="app.js?v=6.6.0" defer></script>
 </body>
 </html>

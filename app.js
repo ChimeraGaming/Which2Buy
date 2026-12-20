@@ -22,1518 +22,14 @@
   const RULES = window.Rules;
   const ownedDevicesByBrand = RULES.ownedDevicesByBrand || {};
   const ownedDeviceCompareProfiles = RULES.ownedDeviceCompareProfiles || {};
-  const SYSTEM_ACCURACY_PROFILES = {
-    default: { screenBig: 0.45, screenRetro: 0.45, dualScreen: 0, sticks: 0.5, dpad: 0.5, portability: 0.55, battery: 0.45, software: 0.35, touch: 0, confidenceRisk: 0.15 },
-    nes: { screenBig: 0.18, screenRetro: 0.9, dualScreen: 0, sticks: 0.15, dpad: 0.95, portability: 0.85, battery: 0.7, software: 0.12, touch: 0, confidenceRisk: 0.08 },
-    snes: { screenBig: 0.2, screenRetro: 0.92, dualScreen: 0, sticks: 0.2, dpad: 0.95, portability: 0.82, battery: 0.7, software: 0.12, touch: 0, confidenceRisk: 0.08 },
-    "n64": { screenBig: 0.34, screenRetro: 0.68, dualScreen: 0, sticks: 0.65, dpad: 0.45, portability: 0.68, battery: 0.55, software: 0.2, touch: 0, confidenceRisk: 0.14 },
-    "gb-gbc-gba": { screenBig: 0.18, screenRetro: 1, dualScreen: 0, sticks: 0.1, dpad: 0.96, portability: 0.9, battery: 0.72, software: 0.12, touch: 0, confidenceRisk: 0.08 },
-    ds: { screenBig: 0.46, screenRetro: 0.58, dualScreen: 1, sticks: 0.22, dpad: 0.78, portability: 0.64, battery: 0.5, software: 0.42, touch: 0.72, confidenceRisk: 0.2 },
-    "3ds": { screenBig: 0.56, screenRetro: 0.54, dualScreen: 0.86, sticks: 0.45, dpad: 0.62, portability: 0.56, battery: 0.52, software: 0.72, touch: 0.62, confidenceRisk: 0.42 },
-    gamecube: { screenBig: 0.62, screenRetro: 0.34, dualScreen: 0, sticks: 0.88, dpad: 0.35, portability: 0.46, battery: 0.58, software: 0.45, touch: 0, confidenceRisk: 0.24 },
-    wii: { screenBig: 0.64, screenRetro: 0.28, dualScreen: 0, sticks: 0.82, dpad: 0.34, portability: 0.42, battery: 0.56, software: 0.5, touch: 0, confidenceRisk: 0.28 },
-    "wii-u": { screenBig: 0.76, screenRetro: 0.18, dualScreen: 0.18, sticks: 0.86, dpad: 0.28, portability: 0.26, battery: 0.58, software: 0.92, touch: 0.2, confidenceRisk: 0.88 },
-    switch: { screenBig: 0.72, screenRetro: 0.22, dualScreen: 0, sticks: 0.86, dpad: 0.3, portability: 0.36, battery: 0.62, software: 0.88, touch: 0.12, confidenceRisk: 0.82 },
-    xbox: { screenBig: 0.78, screenRetro: 0.1, dualScreen: 0, sticks: 0.94, dpad: 0.22, portability: 0.22, battery: 0.62, software: 0.96, touch: 0, confidenceRisk: 0.95 },
-    ps1: { screenBig: 0.34, screenRetro: 0.84, dualScreen: 0, sticks: 0.32, dpad: 0.76, portability: 0.76, battery: 0.62, software: 0.18, touch: 0, confidenceRisk: 0.1 },
-    ps2: { screenBig: 0.64, screenRetro: 0.3, dualScreen: 0, sticks: 0.88, dpad: 0.32, portability: 0.42, battery: 0.56, software: 0.52, touch: 0, confidenceRisk: 0.3 },
-    ps3: { screenBig: 0.82, screenRetro: 0.08, dualScreen: 0, sticks: 0.96, dpad: 0.22, portability: 0.18, battery: 0.6, software: 1, touch: 0, confidenceRisk: 1 },
-    psp: { screenBig: 0.58, screenRetro: 0.38, dualScreen: 0, sticks: 0.46, dpad: 0.62, portability: 0.72, battery: 0.56, software: 0.24, touch: 0, confidenceRisk: 0.18 },
-    vita: { screenBig: 0.56, screenRetro: 0.34, dualScreen: 0, sticks: 0.76, dpad: 0.5, portability: 0.58, battery: 0.52, software: 0.68, touch: 0.22, confidenceRisk: 0.38 },
-    dreamcast: { screenBig: 0.48, screenRetro: 0.52, dualScreen: 0, sticks: 0.7, dpad: 0.5, portability: 0.58, battery: 0.52, software: 0.3, touch: 0, confidenceRisk: 0.24 },
-    saturn: { screenBig: 0.46, screenRetro: 0.62, dualScreen: 0, sticks: 0.42, dpad: 0.68, portability: 0.58, battery: 0.52, software: 0.42, touch: 0, confidenceRisk: 0.34 },
-    "sega-cd": { screenBig: 0.28, screenRetro: 0.84, dualScreen: 0, sticks: 0.18, dpad: 0.92, portability: 0.76, battery: 0.62, software: 0.14, touch: 0, confidenceRisk: 0.12 },
-    genesis: { screenBig: 0.18, screenRetro: 0.95, dualScreen: 0, sticks: 0.12, dpad: 0.96, portability: 0.84, battery: 0.7, software: 0.12, touch: 0, confidenceRisk: 0.08 },
-    arcade: { screenBig: 0.44, screenRetro: 0.6, dualScreen: 0, sticks: 0.52, dpad: 0.68, portability: 0.6, battery: 0.5, software: 0.3, touch: 0, confidenceRisk: 0.28 },
-    android: { screenBig: 0.62, screenRetro: 0.24, dualScreen: 0, sticks: 0.74, dpad: 0.42, portability: 0.44, battery: 0.58, software: 0.62, touch: 0.18, confidenceRisk: 0.26 },
-    pc: { screenBig: 0.74, screenRetro: 0.12, dualScreen: 0, sticks: 0.9, dpad: 0.2, portability: 0.24, battery: 0.66, software: 0.82, touch: 0.08, confidenceRisk: 0.38 }
-  };
-  const SYSTEM_COMPATIBILITY_PROFILES = {
-    default: { screenTarget: "balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.35, portabilityTarget: 0.55, analogNeed: false },
-    nes: { screenTarget: "retro", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.12, portabilityTarget: 0.84, analogNeed: false },
-    snes: { screenTarget: "retro", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.12, portabilityTarget: 0.82, analogNeed: false },
-    "gb-gbc-gba": { screenTarget: "retro", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.12, portabilityTarget: 0.88, analogNeed: false },
-    genesis: { screenTarget: "retro", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.12, portabilityTarget: 0.84, analogNeed: false },
-    "sega-cd": { screenTarget: "retro", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.14, portabilityTarget: 0.76, analogNeed: false },
-    ps1: { screenTarget: "retro", controlTarget: "dpad-balanced", touchNeed: "none", softwareNeed: 0.18, portabilityTarget: 0.74, analogNeed: false },
-    n64: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.2, portabilityTarget: 0.66, analogNeed: true },
-    dreamcast: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.3, portabilityTarget: 0.58, analogNeed: true },
-    saturn: { screenTarget: "retro-balanced", controlTarget: "dpad-balanced", touchNeed: "none", softwareNeed: 0.42, portabilityTarget: 0.58, analogNeed: false },
-    arcade: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.3, portabilityTarget: 0.6, analogNeed: false },
-    ds: { screenTarget: "dual", controlTarget: "dpad", touchNeed: "required", softwareNeed: 0.28, portabilityTarget: 0.64, analogNeed: false, formFactorNeed: "clamshell-prefer" },
-    "3ds": { screenTarget: "dual-large", controlTarget: "balanced", touchNeed: "required", softwareNeed: 0.72, portabilityTarget: 0.56, analogNeed: true, formFactorNeed: "clamshell-strong" },
-    psp: { screenTarget: "wide", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.24, portabilityTarget: 0.72, analogNeed: false },
-    gamecube: { screenTarget: "wide", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.45, portabilityTarget: 0.46, analogNeed: true },
-    wii: { screenTarget: "wide", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.5, portabilityTarget: 0.42, analogNeed: true },
-    ps2: { screenTarget: "wide", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.52, portabilityTarget: 0.42, analogNeed: true },
-    vita: { screenTarget: "wide", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.68, portabilityTarget: 0.58, analogNeed: true },
-    android: { screenTarget: "wide", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.62, portabilityTarget: 0.44, analogNeed: true },
-    switch: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.88, portabilityTarget: 0.36, analogNeed: true },
-    "wii-u": { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.92, portabilityTarget: 0.26, analogNeed: true },
-    xbox: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.96, portabilityTarget: 0.22, analogNeed: true },
-    ps3: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 1, portabilityTarget: 0.18, analogNeed: true },
-    pc: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.82, portabilityTarget: 0.24, analogNeed: true }
-  };
-  const DEVICE_TRAIT_BASES = {
-    premiumLarge: { label: "Large premium Android", bigScreen: 0.9, retroScreen: 0.46, dualScreen: 0, sticks: 0.92, dpad: 0.58, portability: 0.42, battery: 0.78, software: 0.82, touch: true },
-    premiumPocket: { label: "Compact premium Android", bigScreen: 0.7, retroScreen: 0.52, dualScreen: 0, sticks: 0.88, dpad: 0.62, portability: 0.64, battery: 0.72, software: 0.82, touch: true },
-    premiumDual: { label: "Premium dual screen", bigScreen: 0.74, retroScreen: 0.48, dualScreen: 1, sticks: 0.48, dpad: 0.78, portability: 0.54, battery: 0.64, software: 0.78, touch: true },
-    midDual: { label: "Dual screen Android", bigScreen: 0.62, retroScreen: 0.54, dualScreen: 1, sticks: 0.34, dpad: 0.82, portability: 0.64, battery: 0.68, software: 0.72, touch: true },
-    midClamshell: { label: "Android clamshell", bigScreen: 0.48, retroScreen: 0.58, dualScreen: 0, sticks: 0.44, dpad: 0.82, portability: 0.8, battery: 0.74, software: 0.72, touch: true },
-    verticalAndroid: { label: "Android vertical", bigScreen: 0.42, retroScreen: 0.84, dualScreen: 0, sticks: 0.3, dpad: 0.9, portability: 0.78, battery: 0.7, software: 0.73, touch: true },
-    squareAndroid: { label: "Square Android", bigScreen: 0.58, retroScreen: 0.96, dualScreen: 0, sticks: 0.6, dpad: 0.78, portability: 0.68, battery: 0.74, software: 0.72, touch: true },
-    largeAndroid: { label: "Large Android", bigScreen: 0.84, retroScreen: 0.62, dualScreen: 0, sticks: 0.88, dpad: 0.62, portability: 0.5, battery: 0.72, software: 0.74, touch: true },
-    midAndroid: { label: "Balanced Android", bigScreen: 0.56, retroScreen: 0.64, dualScreen: 0, sticks: 0.78, dpad: 0.66, portability: 0.64, battery: 0.72, software: 0.72, touch: true },
-    retroHorizontal: { label: "Retro horizontal", bigScreen: 0.32, retroScreen: 0.82, dualScreen: 0, sticks: 0.42, dpad: 0.84, portability: 0.82, battery: 0.88, software: 0.66, touch: false },
-    retroVertical: { label: "Retro vertical", bigScreen: 0.28, retroScreen: 0.94, dualScreen: 0, sticks: 0.16, dpad: 0.94, portability: 0.9, battery: 0.9, software: 0.68, touch: false },
-    retroClamshell: { label: "Retro clamshell", bigScreen: 0.26, retroScreen: 0.84, dualScreen: 0, sticks: 0.18, dpad: 0.88, portability: 0.9, battery: 0.86, software: 0.66, touch: false },
-    retroSquare: { label: "Square retro", bigScreen: 0.46, retroScreen: 1, dualScreen: 0, sticks: 0.54, dpad: 0.8, portability: 0.74, battery: 0.82, software: 0.67, touch: false },
-    linuxLarge: { label: "Large retro", bigScreen: 0.74, retroScreen: 0.72, dualScreen: 0, sticks: 0.68, dpad: 0.72, portability: 0.48, battery: 0.86, software: 0.68, touch: false },
-    windowsHandheld: { label: "Windows handheld", bigScreen: 0.8, retroScreen: 0.28, dualScreen: 0, sticks: 0.92, dpad: 0.52, portability: 0.28, battery: 0.56, software: 0.84, touch: true },
-    windowsCompact: { label: "Compact Windows handheld", bigScreen: 0.66, retroScreen: 0.34, dualScreen: 0, sticks: 0.9, dpad: 0.56, portability: 0.44, battery: 0.5, software: 0.84, touch: true },
-    cloudLarge: { label: "Streaming handheld", bigScreen: 0.92, retroScreen: 0.3, dualScreen: 0, sticks: 0.84, dpad: 0.56, portability: 0.46, battery: 0.82, software: 0.78, touch: true }
-  };
-  const DEVICE_TRAIT_OVERRIDES = {
-    "odin3-base": { bigScreen: 0.88, portability: 0.46, battery: 0.8 },
-    "odin3-pro": { bigScreen: 0.88, portability: 0.46, battery: 0.8 },
-    "odin3-max": { bigScreen: 0.88, portability: 0.44, battery: 0.78 },
-    "odin3-ultra": { bigScreen: 0.88, portability: 0.42, battery: 0.76 },
-    "odin2-portal-base": { bigScreen: 0.98, portability: 0.4, battery: 0.76, retroScreen: 0.56 },
-    "odin2-portal-pro": { bigScreen: 0.98, portability: 0.4, battery: 0.76, retroScreen: 0.56 },
-    "odin2-portal-max": { bigScreen: 0.98, portability: 0.38, battery: 0.74, retroScreen: 0.56 },
-    "retroid-pocket-5": { portability: 0.66, bigScreen: 0.7 },
-    "retroid-pocket-6": { portability: 0.62, bigScreen: 0.74, software: 0.78 },
-    "retroid-pocket-6-12gb": { portability: 0.62, bigScreen: 0.74, software: 0.78 },
-    "retroid-pocket-flip-2": { portability: 0.84, battery: 0.7 },
-    "retroid-pocket-classic": { portability: 0.82, touch: false, software: 0.7 },
-    "anbernic-rg556": { bigScreen: 0.88, battery: 0.74, portability: 0.46 },
-    "anbernic-rg557": { bigScreen: 0.9, battery: 0.72, portability: 0.44 },
-    "anbernic-rg406h": { retroScreen: 0.72, portability: 0.68 },
-    "anbernic-rg406v": { retroScreen: 0.88, portability: 0.76 },
-    "anbernic-rg-slide": { bigScreen: 0.78, portability: 0.58 },
-    "anbernic-cube": { bigScreen: 0.62, portability: 0.7 },
-    "anbernic-cube-xx": { bigScreen: 0.5, portability: 0.76 },
-    "powkiddy-x55": { bigScreen: 0.82, portability: 0.42 },
-    "powkiddy-brick": { profileLabel: "Compact vertical retro", retroScreen: 0.92, portability: 0.9, battery: 0.86 },
-    "powkiddy-rgb10max3-pro": { profileLabel: "Large Android retro", bigScreen: 0.82, retroScreen: 0.66, battery: 0.74, portability: 0.46, software: 0.68 },
-    "miyoo-a30": { portability: 0.92, battery: 0.9 },
-    "miyoo-mini-v4": { portability: 1, battery: 0.9 },
-    "miyoo-mini-plus": { portability: 0.9, battery: 0.9 },
-    "miyoo-flip": { portability: 0.9, battery: 0.82 },
-    "ayaneo-pocket-air": { profileLabel: "Premium OLED pocket", bigScreen: 0.74, retroScreen: 0.56, sticks: 0.84, dpad: 0.66, portability: 0.62, battery: 0.8, software: 0.78, touch: true },
-    "ayaneo-pocket-dmg": { profileLabel: "Premium vertical Android", bigScreen: 0.4, retroScreen: 0.9, sticks: 0.22, dpad: 0.94, portability: 0.78, battery: 0.76, software: 0.8, touch: true },
-    "ayaneo-pocket-micro": { profileLabel: "Micro metal Android", bigScreen: 0.34, retroScreen: 0.9, sticks: 0.46, dpad: 0.84, portability: 0.88, battery: 0.62, software: 0.74, touch: true },
-    "ayaneo-pocket-s": { profileLabel: "Large flagship Android", bigScreen: 0.94, retroScreen: 0.44, sticks: 0.92, dpad: 0.58, portability: 0.38, battery: 0.76, software: 0.82, touch: true },
-    "ayaneo-pocket-s-mini": { profileLabel: "Compact flagship Android", bigScreen: 0.72, retroScreen: 0.52, sticks: 0.88, dpad: 0.62, portability: 0.62, battery: 0.72, software: 0.82, touch: true },
-    "ayaneo-pocket-vert": { profileLabel: "Flagship vertical Android", bigScreen: 0.44, retroScreen: 0.9, sticks: 0.24, dpad: 0.94, portability: 0.78, battery: 0.78, software: 0.8, touch: true },
-    "retroid-pocket-4": { profileLabel: "Balanced Android", bigScreen: 0.62, retroScreen: 0.62, sticks: 0.82, dpad: 0.64, portability: 0.66, battery: 0.72, software: 0.76, touch: true },
-    "retroid-pocket-4-pro": { profileLabel: "Balanced Android", bigScreen: 0.62, retroScreen: 0.62, sticks: 0.84, dpad: 0.64, portability: 0.66, battery: 0.72, software: 0.78, touch: true },
-    "retroid-pocket-mini": { profileLabel: "Compact premium Android", bigScreen: 0.56, retroScreen: 0.78, sticks: 0.76, dpad: 0.72, portability: 0.72, battery: 0.68, software: 0.76, touch: true },
-    "logitech-g-cloud": { profileLabel: "Large streaming handheld", bigScreen: 0.94, retroScreen: 0.28, sticks: 0.84, dpad: 0.56, portability: 0.44, battery: 0.84, software: 0.8, touch: true }
-  };
-  const OFFICIAL_DATA_DATE = "2026-04-27";
-  const HARDWARE_PRESETS = {
-    androidCurrent: {
-      touchscreen: true,
-      officialOta: true,
-      osFamily: "Android",
-      sourceCheckedOn: OFFICIAL_DATA_DATE
-    },
-    odin3: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 6,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      refreshRateHz: 120,
-      batteryMah: 8000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 15,
-      weightGrams: 390,
-      cooling: "Active cooling",
-      screenSpec: "6in AMOLED 1080p 120Hz"
-    },
-    thor: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 6,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      secondaryScreenSizeInches: 3.92,
-      secondaryScreenWidthPx: 1240,
-      secondaryScreenHeightPx: 1080,
-      secondaryPanelType: "AMOLED",
-      batteryMah: 6000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "6in + 3.92in AMOLED"
-    },
-    odin2Portal: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      batteryMah: 8000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "7in AMOLED 1080p"
-    },
-    retroidAmoled55: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5.5,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      refreshRateHz: 60,
-      batteryMah: 5000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "5.5in AMOLED 1080p 60Hz"
-    },
-    retroidMiniV2: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.92,
-      screenWidthPx: 1240,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      refreshRateHz: 60,
-      batteryMah: 4000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "3.92in AMOLED 1240x1080"
-    },
-    retroidClassic: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.92,
-      screenWidthPx: 1240,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      refreshRateHz: 60,
-      batteryMah: 5000,
-      activeCooling: true,
-      osFamily: "Android",
-      osVersion: 14,
-      cooling: "Active cooling",
-      screenSpec: "3.92in AMOLED 1240x1080"
-    },
-    retroidPocket4: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4.7,
-      screenWidthPx: 1334,
-      screenHeightPx: 750,
-      refreshRateHz: 60,
-      batteryMah: 5000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      osFamily: "Android",
-      cooling: "Active cooling",
-      screenSpec: "4.7in 750x1334 60Hz"
-    },
-    retroid6: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5.5,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      refreshRateHz: 120,
-      batteryMah: 6000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "5.5in AMOLED 1080p 120Hz"
-    },
-    anbernicT820Square: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.95,
-      screenWidthPx: 720,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 5200,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "3.95in IPS 720x720"
-    },
-    anbernicT820Wide: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4,
-      screenWidthPx: 960,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 5000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "4in IPS 960x720"
-    },
-    anbernicRg556: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5.48,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      batteryMah: 5500,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "5.48in AMOLED 1080p"
-    },
-    anbernicRg557: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5.48,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "AMOLED",
-      batteryMah: 5500,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 14,
-      cooling: "Active cooling",
-      screenSpec: "5.48in AMOLED 1080p"
-    },
-    anbernicSlide: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4.7,
-      screenWidthPx: 1280,
-      screenHeightPx: 960,
-      panelType: "LTPS",
-      refreshRateHz: 120,
-      batteryMah: 5000,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      cooling: "Active cooling",
-      screenSpec: "4.7in LTPS 1280x960 120Hz"
-    },
-    anbernicLinux35: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3300,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    streamingLarge: {
-      touchscreen: true,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "IPS",
-      refreshRateHz: 60,
-      batteryMah: 6000,
-      hallSticks: false,
-      analogTriggers: true,
-      activeCooling: false,
-      osFamily: "Android",
-      screenSpec: "7in IPS 1080p 60Hz"
-    },
-    linuxRetroBase: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux"
-    },
-    anbernicH70034: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.4,
-      screenWidthPx: 720,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3500,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "3.4in IPS 720x480"
-    },
-    anbernicH70035: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3300,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    anbernicH70040: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3200,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "4in IPS 640x480"
-    },
-    anbernicH700Square: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.95,
-      screenWidthPx: 720,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 3800,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "3.95in IPS 720x720"
-    },
-    ayaneoAce: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4.5,
-      screenWidthPx: 1620,
-      screenHeightPx: 1080,
-      panelType: "IPS",
-      batteryMah: 6000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 13,
-      weightGrams: 310,
-      cooling: "Active cooling",
-      screenSpec: "4.5in IPS 1620x1080"
-    },
-    ayaneoS2: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 6.3,
-      screenWidthPx: 2560,
-      screenHeightPx: 1440,
-      panelType: "IPS",
-      batteryMah: 8000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 14,
-      weightGrams: 428,
-      cooling: "Active cooling",
-      screenSpec: "6.3in IPS 1440p"
-    },
-    ayaneoS2Pro: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 6.3,
-      screenWidthPx: 2560,
-      screenHeightPx: 1440,
-      panelType: "IPS",
-      batteryMah: 10000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      osVersion: 14,
-      weightGrams: 440,
-      cooling: "Active cooling",
-      screenSpec: "6.3in IPS 1440p"
-    },
-    ayaneoEvo: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "OLED",
-      refreshRateHz: 165,
-      batteryMah: 8600,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      weightGrams: 478,
-      cooling: "Active cooling",
-      screenSpec: "7in OLED 1080p 165Hz"
-    },
-    ayaneoDs: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "OLED",
-      secondaryScreenSizeInches: 5,
-      secondaryScreenWidthPx: 1024,
-      secondaryScreenHeightPx: 768,
-      secondaryPanelType: "LCD",
-      refreshRateHz: 165,
-      batteryMah: 8000,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Android",
-      cooling: "Active cooling",
-      screenSpec: "7in OLED 1080p + 5in 1024x768"
-    },
-    powkiddyRgb30: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4,
-      screenWidthPx: 720,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 4100,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      weightGrams: 207,
-      screenSpec: "4in IPS 720x720"
-    },
-    powkiddyRgb20Sx: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 4,
-      screenWidthPx: 720,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 5000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "4in IPS 720x720"
-    },
-    powkiddyX55: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5.5,
-      screenWidthPx: 1280,
-      screenHeightPx: 720,
-      panelType: "IPS",
-      batteryMah: 4000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      weightGrams: 293,
-      screenSpec: "5.5in IPS 1280x720"
-    },
-    powkiddyRgb10Max3Pro: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 5,
-      screenWidthPx: 854,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 4000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "5in IPS 854x480"
-    },
-    powkiddyRgb20S: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    powkiddyRgb20Pro: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.2,
-      screenWidthPx: 1024,
-      screenHeightPx: 768,
-      panelType: "IPS",
-      batteryMah: 5000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.2in IPS 1024x768"
-    },
-    powkiddyRgb10X: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 2800,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    powkiddyV10: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 480,
-      screenHeightPx: 320,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 480x320"
-    },
-    powkiddyV20: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 5000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    powkiddyV90S: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "3.5in IPS 640x480"
-    },
-    powkiddyX35H: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      weightGrams: 181,
-      screenSpec: "3.5in IPS 640x480"
-    },
-    trimuiBrick: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.2,
-      screenWidthPx: 1024,
-      screenHeightPx: 768,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      weightGrams: 181,
-      screenSpec: "3.2in IPS 1024x768"
-    },
-    miyooMiniV4: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 2.8,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 2000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      videoOut: true,
-      osFamily: "Linux",
-      screenSpec: "2.8in IPS 640x480"
-    },
-    miyooMiniPlus: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      weightGrams: 162,
-      screenSpec: "3.5in IPS 640x480"
-    },
-    miyooA30: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 2.8,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 2800,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      screenSpec: "2.8in IPS 640x480"
-    },
-    miyooFlip: {
-      touchscreen: false,
-      officialOta: false,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 3.5,
-      screenWidthPx: 640,
-      screenHeightPx: 480,
-      panelType: "IPS",
-      batteryMah: 3000,
-      hallSticks: false,
-      analogTriggers: false,
-      activeCooling: false,
-      osFamily: "Linux",
-      weightGrams: 181,
-      screenSpec: "3.5in IPS 640x480"
-    },
-    steamDeckLcd: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1280,
-      screenHeightPx: 800,
-      panelType: "LCD",
-      refreshRateHz: 60,
-      batteryWh: 40,
-      hallSticks: false,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "SteamOS",
-      weightGrams: 669,
-      cooling: "Active cooling",
-      screenSpec: "7in LCD 1280x800 60Hz"
-    },
-    steamDeckOled: {
-      touchscreen: true,
-      officialOta: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7.4,
-      screenWidthPx: 1280,
-      screenHeightPx: 800,
-      panelType: "OLED",
-      refreshRateHz: 90,
-      batteryWh: 50,
-      hallSticks: false,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "SteamOS",
-      weightGrams: 640,
-      cooling: "Active cooling",
-      screenSpec: "7.4in OLED 1280x800 90Hz"
-    },
-    rogAlly: {
-      touchscreen: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "IPS",
-      refreshRateHz: 120,
-      batteryWh: 40,
-      hallSticks: false,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Windows",
-      weightGrams: 608,
-      cooling: "Active cooling",
-      screenSpec: "7in IPS 1080p 120Hz"
-    },
-    rogAllyX: {
-      touchscreen: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "IPS",
-      refreshRateHz: 120,
-      batteryWh: 80,
-      hallSticks: false,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Windows",
-      weightGrams: 678,
-      cooling: "Active cooling",
-      screenSpec: "7in IPS 1080p 120Hz"
-    },
-    msiClaw7Ai: {
-      touchscreen: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 7,
-      screenWidthPx: 1920,
-      screenHeightPx: 1080,
-      panelType: "IPS",
-      refreshRateHz: 120,
-      batteryWh: 53,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Windows",
-      cooling: "Active cooling",
-      screenSpec: "7in IPS 1080p 120Hz"
-    },
-    msiClaw8Ai: {
-      touchscreen: true,
-      sourceCheckedOn: OFFICIAL_DATA_DATE,
-      screenSizeInches: 8,
-      screenWidthPx: 1920,
-      screenHeightPx: 1200,
-      panelType: "IPS",
-      refreshRateHz: 120,
-      batteryWh: 80,
-      hallSticks: true,
-      analogTriggers: true,
-      activeCooling: true,
-      videoOut: true,
-      osFamily: "Windows",
-      weightGrams: 795,
-      cooling: "Active cooling",
-      screenSpec: "8in IPS 1920x1200 120Hz"
-    }
-  };
-  const DEVICE_CATALOG_OVERRIDES = {
-    "odin3-base": {
-      ...HARDWARE_PRESETS.odin3,
-      chipset: "Dragonwing Q8"
-    },
-    "odin3-pro": {
-      ...HARDWARE_PRESETS.odin3,
-      chipset: "Dragonwing Q8"
-    },
-    "odin3-max": {
-      ...HARDWARE_PRESETS.odin3,
-      chipset: "Dragonwing Q8"
-    },
-    "odin3-ultra": {
-      ...HARDWARE_PRESETS.odin3,
-      chipset: "Dragonwing Q8"
-    },
-    "thor-lite": {
-      ...HARDWARE_PRESETS.thor,
-      chipset: "Snapdragon 865"
-    },
-    "thor-base": {
-      ...HARDWARE_PRESETS.thor,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "thor-pro": {
-      ...HARDWARE_PRESETS.thor,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "thor-max-512": {
-      ...HARDWARE_PRESETS.thor,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "thor-max": {
-      ...HARDWARE_PRESETS.thor,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "odin2-portal-base": {
-      ...HARDWARE_PRESETS.odin2Portal,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "odin2-portal-pro": {
-      ...HARDWARE_PRESETS.odin2Portal,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "odin2-portal-max": {
-      ...HARDWARE_PRESETS.odin2Portal,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "retroid-pocket-g2": {
-      ...HARDWARE_PRESETS.retroidAmoled55,
-      chipset: "GoldPlus 2.8GHz / Adreno A22",
-      osVersion: 15
-    },
-    "retroid-pocket-5": {
-      ...HARDWARE_PRESETS.retroidAmoled55,
-      priceUsd: 199,
-      chipset: "Snapdragon 865"
-    },
-    "retroid-pocket-flip-2": {
-      ...HARDWARE_PRESETS.retroidAmoled55,
-      chipset: "Snapdragon 865",
-      formFactor: "clamshell"
-    },
-    "retroid-pocket-6": {
-      ...HARDWARE_PRESETS.retroid6,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "retroid-pocket-6-12gb": {
-      ...HARDWARE_PRESETS.retroid6,
-      chipset: "Snapdragon 8 Gen 2"
-    },
-    "retroid-pocket-mini-v2": {
-      ...HARDWARE_PRESETS.retroidMiniV2,
-      priceUsd: 179,
-      chipset: "Snapdragon 865",
-      specConfidence: "official"
-    },
-    "retroid-pocket-4": {
-      ...HARDWARE_PRESETS.retroidPocket4,
-      priceUsd: 139,
-      chipset: "Dimensity 900",
-      osVersion: 11,
-      specConfidence: "official"
-    },
-    "retroid-pocket-4-pro": {
-      ...HARDWARE_PRESETS.retroidPocket4,
-      priceUsd: 149,
-      chipset: "Dimensity 1100",
-      osVersion: 13,
-      specConfidence: "official"
-    },
-    "retroid-pocket-mini": {
-      ...HARDWARE_PRESETS.retroidMiniV2,
-      priceUsd: 179,
-      chipset: "Snapdragon 865",
-      specConfidence: "official"
-    },
-    "retroid-pocket-classic": {
-      ...HARDWARE_PRESETS.retroidClassic,
-      chipset: "G1 Gen2"
-    },
-    "anbernic-cube": {
-      ...HARDWARE_PRESETS.anbernicT820Square,
-      chipset: "Unisoc T820",
-      weightGrams: 260
-    },
-    "anbernic-rg406h": {
-      ...HARDWARE_PRESETS.anbernicT820Wide,
-      chipset: "Unisoc T820",
-      weightGrams: 265
-    },
-    "anbernic-rg406v": {
-      ...HARDWARE_PRESETS.anbernicT820Wide,
-      chipset: "Unisoc T820",
-      formFactor: "vertical",
-      weightGrams: 289
-    },
-    "anbernic-rg-slide": {
-      ...HARDWARE_PRESETS.anbernicSlide,
-      chipset: "Unisoc T820",
-      weightGrams: 379
-    },
-    "anbernic-rg556": {
-      ...HARDWARE_PRESETS.anbernicRg556,
-      chipset: "Unisoc T820",
-      weightGrams: 331
-    },
-    "anbernic-rg557": {
-      ...HARDWARE_PRESETS.anbernicRg557,
-      chipset: "Dimensity 8300",
-      ram: 12,
-      storage: 256,
-      weightGrams: 347
-    },
-    "anbernic-rg35xx-h": {
-      ...HARDWARE_PRESETS.anbernicLinux35,
-      chipset: "H700"
-    },
-    "anbernic-rg35xx-plus": {
-      ...HARDWARE_PRESETS.anbernicH70035,
-      chipset: "H700",
-      weightGrams: 186
-    },
-    "anbernic-rg35xx-sp": {
-      ...HARDWARE_PRESETS.anbernicH70035,
-      chipset: "H700",
-      formFactor: "clamshell",
-      weightGrams: 192
-    },
-    "anbernic-rg34xx": {
-      ...HARDWARE_PRESETS.anbernicH70034,
-      chipset: "H700",
-      weightGrams: 188
-    },
-    "anbernic-rg34xxsp": {
-      ...HARDWARE_PRESETS.anbernicH70034,
-      chipset: "H700",
-      formFactor: "clamshell",
-      weightGrams: 178
-    },
-    "anbernic-rg40xx-h": {
-      ...HARDWARE_PRESETS.anbernicH70040,
-      chipset: "H700",
-      weightGrams: 208
-    },
-    "anbernic-rg40xx-v": {
-      ...HARDWARE_PRESETS.anbernicH70040,
-      chipset: "H700",
-      formFactor: "vertical",
-      weightGrams: 216
-    },
-    "anbernic-cube-xx": {
-      ...HARDWARE_PRESETS.anbernicH700Square,
-      chipset: "H700",
-      weightGrams: 246
-    },
-    "ayaneo-pocket-ace": {
-      ...HARDWARE_PRESETS.ayaneoAce,
-      chipset: "Snapdragon G3x Gen 2"
-    },
-    "ayaneo-pocket-s2": {
-      ...HARDWARE_PRESETS.ayaneoS2,
-      chipset: "Snapdragon G3 Gen 3"
-    },
-    "ayaneo-pocket-evo": {
-      ...HARDWARE_PRESETS.ayaneoEvo,
-      chipset: "Snapdragon G3x Gen 2"
-    },
-    "ayaneo-pocket-ds": {
-      ...HARDWARE_PRESETS.ayaneoDs,
-      chipset: "Snapdragon G3x Gen 2"
-    },
-    "ayaneo-pocket-air": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 6,
-      storage: 128,
-      performanceTier: "high",
-      computeRank: 3,
-      useCaseLane: "balanced-android",
-      positioning: "premium",
-      priceUsd: 299,
-      priceIndex: 4,
-      available: true,
-      recommendable: true,
-      chipset: "Dimensity 1200",
-      screenSpec: "5.5in OLED",
-      batteryMah: 7350,
-      cooling: "Active cooling",
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-air-mini": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      performanceTier: "mid",
-      computeRank: 2,
-      priceUsd: 99.99,
-      priceIndex: 1,
-      available: true,
-      recommendable: false,
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-dmg": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 8,
-      storage: 128,
-      performanceTier: "enthusiast",
-      computeRank: 4,
-      useCaseLane: "high-end-android",
-      formFactor: "vertical",
-      positioning: "premium",
-      priceUsd: 449,
-      priceIndex: 5,
-      available: true,
-      recommendable: true,
-      chipset: "Snapdragon G3x Gen 2",
-      screenSpec: "3.92in OLED",
-      batteryMah: 6000,
-      cooling: "Active cooling",
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-micro": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 6,
-      storage: 128,
-      performanceTier: "mid",
-      computeRank: 2,
-      useCaseLane: "retro-focused",
-      positioning: "balanced",
-      priceUsd: 219,
-      priceIndex: 3,
-      available: true,
-      recommendable: true,
-      chipset: "Helio G99",
-      screenSpec: "3.5in 960x640",
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-s": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 12,
-      storage: 128,
-      performanceTier: "enthusiast",
-      computeRank: 4,
-      useCaseLane: "high-end-android",
-      positioning: "premium",
-      priceUsd: 559,
-      priceIndex: 6,
-      available: true,
-      recommendable: true,
-      chipset: "Snapdragon G3x Gen 2",
-      screenSpec: "6in 1080p",
-      cooling: "Active cooling",
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-s-mini": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 8,
-      storage: 128,
-      performanceTier: "enthusiast",
-      computeRank: 4,
-      useCaseLane: "high-end-android",
-      positioning: "premium",
-      priceUsd: 319,
-      priceIndex: 4,
-      available: true,
-      recommendable: true,
-      chipset: "Snapdragon G3x Gen 2",
-      screenSpec: "5.5in OLED",
-      cooling: "Active cooling",
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-s2-pro": {
-      ...HARDWARE_PRESETS.ayaneoS2Pro,
-      ram: 16,
-      storage: 512,
-      performanceTier: "enthusiast",
-      computeRank: 4,
-      useCaseLane: "high-end-android",
-      positioning: "premium",
-      priceUsd: 559,
-      priceIndex: 6,
-      available: false,
-      recommendable: false,
-      chipset: "Snapdragon G3 Gen 3",
-      specConfidence: "official"
-    },
-    "ayaneo-pocket-vert": {
-      ...HARDWARE_PRESETS.androidCurrent,
-      ram: 8,
-      storage: 128,
-      performanceTier: "enthusiast",
-      computeRank: 4,
-      useCaseLane: "high-end-android",
-      formFactor: "vertical",
-      positioning: "premium",
-      priceUsd: 269,
-      priceIndex: 4,
-      available: true,
-      recommendable: true,
-      chipset: "Snapdragon 8+ Gen 1",
-      batteryMah: 6000,
-      osFamily: "Android",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb10max3-pro": {
-      ...HARDWARE_PRESETS.powkiddyRgb10Max3Pro,
-      performanceTier: "mid",
-      computeRank: 2,
-      useCaseLane: "balanced-android",
-      positioning: "balanced",
-      priceUsd: 114.99,
-      priceIndex: 2,
-      available: true,
-      recommendable: true,
-      chipset: "Amlogic A311D",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb10x": {
-      ...HARDWARE_PRESETS.powkiddyRgb10X,
-      specConfidence: "official"
-    },
-    "powkiddy-v10": {
-      ...HARDWARE_PRESETS.powkiddyV10,
-      chipset: "Quad-core Cortex-A35 1.5GHz",
-      specConfidence: "official"
-    },
-    "powkiddy-v90s": {
-      ...HARDWARE_PRESETS.powkiddyV90S,
-      chipset: "Allwinner 133 Plus",
-      specConfidence: "official"
-    },
-    "powkiddy-v20": {
-      ...HARDWARE_PRESETS.powkiddyV20,
-      chipset: "Allwinner A133P",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb20s": {
-      ...HARDWARE_PRESETS.powkiddyRgb20S,
-      chipset: "RK3326",
-      specConfidence: "official"
-    },
-    "powkiddy-x35h": {
-      ...HARDWARE_PRESETS.powkiddyX35H,
-      chipset: "RK3566",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb20-pro": {
-      ...HARDWARE_PRESETS.powkiddyRgb20Pro,
-      chipset: "ARM quad-core 1.8GHz",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb20sx": {
-      ...HARDWARE_PRESETS.powkiddyRgb20Sx,
-      chipset: "ARM quad-core 1.8GHz",
-      formFactor: "vertical",
-      specConfidence: "official"
-    },
-    "powkiddy-rgb30": {
-      ...HARDWARE_PRESETS.powkiddyRgb30,
-      chipset: "RK3566",
-      specConfidence: "official"
-    },
-    "powkiddy-x55": {
-      ...HARDWARE_PRESETS.powkiddyX55,
-      chipset: "RK3566",
-      specConfidence: "official"
-    },
-    "powkiddy-brick": {
-      ...HARDWARE_PRESETS.trimuiBrick,
-      ram: 2,
-      storage: 64,
-      performanceTier: "light",
-      computeRank: 1,
-      useCaseLane: "retro-focused",
-      formFactor: "vertical",
-      positioning: "balanced",
-      priceUsd: 64.99,
-      priceIndex: 1,
-      available: true,
-      recommendable: true,
-      chipset: "Allwinner A133P",
-      specConfidence: "official"
-    },
-    "miyoo-a30": {
-      ...HARDWARE_PRESETS.miyooA30,
-      specConfidence: "official"
-    },
-    "miyoo-mini-v4": {
-      ...HARDWARE_PRESETS.miyooMiniV4,
-      specConfidence: "official"
-    },
-    "miyoo-mini-plus": {
-      ...HARDWARE_PRESETS.miyooMiniPlus,
-      chipset: "Dual-core Cortex-A7 1.2GHz",
-      specConfidence: "official"
-    },
-    "miyoo-flip": {
-      ...HARDWARE_PRESETS.miyooFlip,
-      chipset: "RK3566",
-      specConfidence: "official"
-    },
-    "steamdeck-lcd-256": {
-      ...HARDWARE_PRESETS.steamDeckLcd,
-      priceUsd: 549,
-      chipset: "AMD custom APU (7 nm)",
-      specConfidence: "official"
-    },
-    "steamdeck-oled-512": {
-      ...HARDWARE_PRESETS.steamDeckOled,
-      priceUsd: 649,
-      chipset: "AMD custom APU (6 nm)",
-      specConfidence: "official"
-    },
-    "steamdeck-oled-1tb": {
-      ...HARDWARE_PRESETS.steamDeckOled,
-      chipset: "AMD custom APU (6 nm)",
-      specConfidence: "official"
-    },
-    "rog-ally-z1": {
-      ...HARDWARE_PRESETS.rogAlly,
-      priceUsd: 499.99,
-      chipset: "AMD Ryzen Z1",
-      specConfidence: "official"
-    },
-    "rog-ally-z1-extreme": {
-      ...HARDWARE_PRESETS.rogAlly,
-      priceUsd: 699,
-      chipset: "AMD Ryzen Z1 Extreme",
-      specConfidence: "official"
-    },
-    "rog-ally-x": {
-      ...HARDWARE_PRESETS.rogAllyX,
-      priceUsd: 799.99,
-      chipset: "AMD Ryzen Z1 Extreme",
-      specConfidence: "official"
-    },
-    "msi-claw-7-ai-plus": {
-      ...HARDWARE_PRESETS.msiClaw7Ai,
-      chipset: "Intel Core Ultra 7 258V",
-      specConfidence: "official"
-    },
-    "msi-claw-8-ai-plus": {
-      ...HARDWARE_PRESETS.msiClaw8Ai,
-      priceUsd: 1199.99,
-      chipset: "Intel Core Ultra 7 258V",
-      specConfidence: "official"
-    },
-    "logitech-g-cloud": {
-      ...HARDWARE_PRESETS.streamingLarge,
-      priceUsd: 299.99,
-      priceIndex: 4,
-      available: true,
-      recommendable: false,
-      chipset: "Snapdragon 720G",
-      specConfidence: "official"
-    }
-  };
-  const DEVICE_YEAR_OVERRIDES = {
-    "odin3-base": 2026,
-    "odin3-pro": 2026,
-    "odin3-max": 2026,
-    "odin3-ultra": 2026,
-    "thor-lite": 2026,
-    "thor-base": 2026,
-    "thor-pro": 2026,
-    "thor-max-512": 2026,
-    "thor-max": 2026,
-    "odin2-portal-base": 2025,
-    "odin2-portal-pro": 2025,
-    "odin2-portal-max": 2025,
-    "odin-lite": 2022,
-    "odin-base": 2022,
-    "odin-pro": 2022,
-    "odin2-base": 2023,
-    "odin2-pro": 2023,
-    "odin2-max": 2023,
-    "loki": 2023,
-    "retroid-pocket-g2": 2026,
-    "retroid-pocket-5": 2024,
-    "retroid-pocket-flip-2": 2025,
-    "retroid-pocket-6": 2026,
-    "retroid-pocket-6-12gb": 2026,
-    "retroid-pocket-mini-v2": 2024,
-    "retroid-pocket-classic": 2025,
-    "retroid-pocket-2": 2020,
-    "retroid-pocket-2-plus": 2021,
-    "retroid-pocket-3": 2022,
-    "retroid-pocket-3-plus": 2022,
-    "retroid-pocket-flip": 2023,
-    "retroid-pocket-4": 2024,
-    "retroid-pocket-4-pro": 2024,
-    "retroid-pocket-mini": 2024,
-    "anbernic-rg280v": 2020,
-    "anbernic-rg300x": 2021,
-    "anbernic-rg351p": 2020,
-    "anbernic-rg351m": 2020,
-    "anbernic-rg351mp": 2021,
-    "anbernic-rg353m": 2022,
-    "anbernic-rg353p": 2022,
-    "anbernic-rg353ps": 2023,
-    "anbernic-rg353v": 2022,
-    "anbernic-rg353vs": 2022,
-    "anbernic-rg405m": 2023,
-    "anbernic-rg405v": 2023,
-    "anbernic-rg505": 2022,
-    "anbernic-rg552": 2021,
-    "anbernic-rg-arc-d": 2023,
-    "anbernic-rg-arc-s": 2023,
-    "anbernic-rg35xx": 2022,
-    "anbernic-rg35xx-plus": 2023,
-    "anbernic-rg35xx-h": 2024,
-    "anbernic-rg35xx-sp": 2024,
-    "anbernic-rg34xx": 2024,
-    "anbernic-rg34xxsp": 2025,
-    "anbernic-rg40xx-h": 2024,
-    "anbernic-rg40xx-v": 2024,
-    "anbernic-cube": 2024,
-    "anbernic-cube-xx": 2024,
-    "anbernic-rg406h": 2024,
-    "anbernic-rg406v": 2024,
-    "anbernic-rg556": 2024,
-    "anbernic-rg557": 2025,
-    "anbernic-rg-slide": 2025,
-    "anbernic-win600": 2022,
-    "powkiddy-a12": 2020,
-    "powkiddy-rgb10": 2020,
-    "powkiddy-rgb10-max": 2021,
-    "powkiddy-rgb10-max-2": 2021,
-    "powkiddy-rgb10max3-pro": 2024,
-    "powkiddy-rgb10x": 2024,
-    "powkiddy-rgb20s": 2022,
-    "powkiddy-rgb20-pro": 2024,
-    "powkiddy-rgb20sx": 2024,
-    "powkiddy-rgb30": 2023,
-    "powkiddy-rgb55": 2024,
-    "powkiddy-x18s": 2021,
-    "powkiddy-x28": 2023,
-    "powkiddy-x35s": 2024,
-    "powkiddy-x35h": 2024,
-    "powkiddy-x55": 2023,
-    "powkiddy-v10": 2024,
-    "powkiddy-v20": 2025,
-    "powkiddy-v90s": 2025,
-    "powkiddy-brick": 2024,
-    "miyoo-mini": 2022,
-    "miyoo-mini-v4": 2024,
-    "miyoo-mini-plus": 2023,
-    "miyoo-mini-plus-v3": 2024,
-    "miyoo-a30": 2024,
-    "miyoo-flip": 2025,
-    "ayaneo-pocket-air": 2023,
-    "ayaneo-pocket-air-mini": 2024,
-    "ayaneo-pocket-ace": 2025,
-    "ayaneo-pocket-dmg": 2025,
-    "ayaneo-pocket-micro": 2024,
-    "ayaneo-pocket-s": 2024,
-    "ayaneo-pocket-s-mini": 2025,
-    "ayaneo-pocket-s2": 2026,
-    "ayaneo-pocket-s2-pro": 2026,
-    "ayaneo-pocket-evo": 2025,
-    "ayaneo-pocket-ds": 2026,
-    "ayaneo-pocket-vert": 2025,
-    "rog-ally-z1": 2023,
-    "rog-ally-z1-extreme": 2023,
-    "rog-ally-x": 2024,
-    "msi-claw-7-ai-plus": 2024,
-    "msi-claw-8-ai-plus": 2024,
-    "steamdeck-lcd-256": 2022,
-    "steamdeck-oled-512": 2023,
-    "steamdeck-oled-1tb": 2023,
-    "logitech-g-cloud": 2022,
-    "razer-edge": 2023
-  };
+  const {
+    SYSTEM_ACCURACY_PROFILES, SYSTEM_COMPATIBILITY_PROFILES, DEVICE_TRAIT_BASES,
+    DEVICE_TRAIT_OVERRIDES, OFFICIAL_DATA_DATE, DEVICE_CATALOG_OVERRIDES,
+    DEVICE_YEAR_OVERRIDES
+  } = window.DeviceProfiles;
+  const snapshot = window.CatalogSnapshot;
+  const resaleWarning = "Asking prices on eBay and other secondhand sites can be inflated. Check recent sold prices and compare the total with a newer model.";
+  const hardware = window.HardwareEvidence;
   const DEVICES = buildDeviceCatalog(window.DevicesData || []);
 
   const systemMap = new Map(SYSTEMS.map((system) => [system.id, system]));
@@ -1542,12 +38,28 @@
   const brandMap = new Map((RULES.brands || []).map((brand) => [brand.id, brand]));
   const useCaseLaneProfiles = RULES.useCaseLaneProfiles || {};
   const recommendableDevices = DEVICES.filter((device) => device.available && device.recommendable);
-  const recommendableDeviceIds = new Set(recommendableDevices.map((device) => device.id));
+  const usedDevices = DEVICES.filter((device) => snapshot.used[device.id]).map((device) => {
+    const { priceUsd, url } = snapshot.used[device.id];
+    return {
+      ...device,
+      usedOffer: true,
+      priceUsd,
+      priceIndex: getCatalogPriceIndex(priceUsd, device.computeRank),
+      storeUrl: url
+    };
+  });
+  const allOffers = new Map(recommendableDevices.map((device) => [device.id, device]));
+  for (const device of usedDevices) {
+    const retail = allOffers.get(device.id);
+    if (!retail || device.priceUsd < retail.priceUsd) allOffers.set(device.id, device);
+  }
+  const combinedDevices = [...allOffers.values()];
   const elements = {};
   const usdFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
   });
 
   function buildDeviceCatalog(baseDevices) {
@@ -1569,6 +81,13 @@
       });
     });
 
+    // Snapshot-only variants have no legacy base or ownership profile.
+    const knownIds = new Set(catalog.map((device) => device.id));
+    for (const [id, record] of Object.entries(snapshot.records)) {
+      if (!knownIds.has(id)) {
+        catalog.push(applyDeviceCatalogOverride({ id, family: record.name }, false));
+      }
+    }
     return catalog;
   }
 
@@ -1683,27 +202,54 @@
 
   function applyDeviceCatalogOverride(device, generated) {
     const override = DEVICE_CATALOG_OVERRIDES[device.id] || {};
+    const listing = snapshot.records[device.id];
     const merged = {
       ...device,
-      ...override
+      ...override,
+      ...listing,
+      ...hardware.byId.get(device.id)?.fields
     };
 
     if (!Number.isFinite(merged.priceUsd) || merged.priceUsd <= 0) {
       merged.priceUsd = null;
     }
 
-    merged.available = override.available !== undefined ? Boolean(override.available) : Boolean(device.available);
-    merged.recommendable = merged.available && (override.recommendable !== undefined ? Boolean(override.recommendable) : Boolean(device.recommendable));
-    merged.compareClass = override.compareClass || device.compareClass || inferCatalogCompareClass(merged.brand, merged.name);
+    // Never reactivate an old price or recommendation when a listing is missing.
+    merged.available = ["Listed", "In stock"].includes(listing?.storeStatus);
+    merged.recommendable = merged.available && listing?.recommendable === true && merged.priceUsd !== null;
+    if (listing) {
+      merged.storeCheckedOn = snapshot.checkedOn;
+      merged.preOrder = false;
+      merged.currentBatchLabel = null;
+      merged.priceIndex = getCatalogPriceIndex(merged.priceUsd, merged.computeRank);
+      if (listing.computeRank) {
+        merged.performanceTier = getCatalogTierId(merged.computeRank);
+        merged.useCaseLane = listing.useCaseLane || null;
+        merged.positioning = null;
+      }
+    }
+    merged.compareClass = merged.compareClass || inferCatalogCompareClass(merged.brand, merged.name);
+    // An exact OS observation takes precedence over a brand's default retro platform.
+    const observedOs = hardware.byId.get(device.id)?.fields?.osFamily;
+    if (observedOs === "Linux" && merged.compareClass === "android-retro") merged.compareClass = "linux-retro";
+    if (observedOs === "Android" && merged.compareClass === "linux-retro") merged.compareClass = "android-retro";
     merged.performanceTier = merged.performanceTier || getCatalogTierId(merged.computeRank);
     merged.useCaseLane = getCatalogUseCaseLane(merged);
     merged.positioning = merged.positioning || getCatalogPositioning(merged);
     merged.priceIndex = Number.isFinite(merged.priceIndex) ? merged.priceIndex : getCatalogPriceIndex(merged.priceUsd, merged.computeRank);
     merged.catalogGenerated = generated;
-    merged.specConfidence = merged.specConfidence || (generated ? "profile" : "official");
-    merged.catalogSource = generated
-      ? (merged.specConfidence === "official" ? "official" : (merged.catalogSource || "collected"))
-      : (merged.catalogSource || "live");
+    // A price refresh does not verify controls, cooling or any other inherited fields.
+    merged.evidence = hardware.inspect(merged);
+    // Keep gaps visible in research without treating unknown features as absent in scoring.
+    for (const key of merged.evidence.unverifiedFlags) merged[key] = null;
+    const { rows, coverage } = merged.evidence;
+    const dated = rows.filter((row) => row.date);
+    const hasProfile = dated.length < rows.length || coverage < 1;
+    merged.specConfidence = !dated.length && generated ? "profile" : hasProfile ? "mixed" : "documented";
+    merged.catalogSource = coverage ? "documented" : "collected";
+    if (dated.length && !hasProfile) {
+      merged.sourceCheckedOn = dated.map((row) => row.date).sort()[0];
+    }
 
     return merged;
   }
@@ -1780,12 +326,49 @@
   let latestAnalysis = null;
   let statusTimer = null;
 
+  const {
+    analyzeStorage, getSdOvershootPenalty, getDeviceStoragePool
+  } = window.createStorage({
+    RULES, getFitModelProfile, getState: () => state
+  });
+  const {
+    analyzePerformance, scoreDevices, buildDisplayScoreBreakdown,
+    hasCurrentStoreStorageChange, findSdSavingsPaths
+  } = window.createScoring({
+    FIT_SCORE_WEIGHTS, RULES, getValidPrice, getPriceContext, getPriceAffordability,
+    getRamTargetByRank, getRecommendationDevicePool, getDeviceBrandId, getBrandName,
+    getSdOvershootPenalty, getDeviceStoragePool, formatFormFactorLabel,
+    calculateDualScreenNeed, analyzeAccuracy, getLibraryCompatibilitySummary,
+    buildCompatibilityStrengthLine, buildCompatibilityCautionLine,
+    getExperienceFitBreakdown, buildExperienceNotes, getRoleIntensity,
+    getPerformanceUsageBand, getPerformanceUsageScale, getTierWeightByRank,
+    isNearNextRamThreshold, dedupeEntriesById, dedupeStrings, getState: () => state
+  });
+  const {
+    analyzeCompareMode, compareCurrentDevice
+  } = window.createComparison({
+    getValidPrice, buildSelectedSystemBreakdown, getComparisonClass, formatRamCapacity,
+    formatDeviceStorage, getComparisonPriceLabel, getResolvedDeviceSelection,
+    getPoolAccuracyNote, getDeviceStoragePool, formatFormFactorLabel, getDeviceTraitProfile,
+    getLibraryCompatibilitySummary, getLibraryFormFactorSummary, analyzeCompareConfidence,
+    formatDeviceScreenLabel, formatDeviceControlLabel, formatDeviceSoftwareLabel,
+    formatFitScore, getComputeFloorLabel, formatJoinedList, dedupeStrings,
+    getState: () => state
+  });
+  const {
+    renderEvidence, exportEvidence
+  } = window.createResearch({
+    snapshot, resaleWarning, hardware, usdFormatter, visibleUsedOffer, escapeHtml,
+    systems: SYSTEMS, getState: () => state
+  });
+
   document.addEventListener("DOMContentLoaded", init);
 
   function init() {
     cacheElements();
     enhanceFormSections();
     state = loadState();
+    initResearch();
     populateModeSelect();
     populateThemeSelect();
     populateFormatSelect();
@@ -1815,6 +398,13 @@
     elements.quizForm = document.getElementById("quizForm");
     elements.compareModePanel = document.getElementById("compareModePanel");
     elements.compareButton = document.getElementById("compareButton");
+    elements.usedMarketField = document.getElementById("usedMarketField");
+    elements.usedMarketToggle = document.getElementById("usedMarketToggle");
+    elements.futureDevicesToggle = document.getElementById("futureDevicesToggle");
+    elements.futureDevices = document.getElementById("futureDevices");
+    elements.futureList = document.getElementById("futureList");
+    elements.resaleWarning = document.getElementById("resaleWarning");
+    elements.marketHint = document.getElementById("marketHint");
     elements.ownsDeviceToggle = document.getElementById("ownsDeviceToggle");
     elements.currentDeviceField = document.getElementById("currentDeviceField");
     elements.currentBrandSelect = document.getElementById("currentBrandSelect");
@@ -1851,6 +441,7 @@
     elements.snapshotCards = document.getElementById("snapshotCards");
     elements.resultsContent = document.getElementById("resultsContent");
     elements.resultsSection = document.getElementById("resultsSection");
+    elements.researchSection = document.getElementById("researchSection");
     elements.changelogSection = document.getElementById("changelogSection");
     elements.roadmapSection = document.getElementById("roadmapSection");
     elements.resultsKicker = document.getElementById("resultsKicker");
@@ -1934,7 +525,6 @@
     normalized.format = validFormatIds.has(normalizedFormat) ? normalizedFormat : normalized.format;
     normalized.mode = validModeIds.has(rawState.mode) ? rawState.mode : normalized.mode;
     normalized.useCaseLane = validLaneIds.has(rawState.useCaseLane) ? rawState.useCaseLane : normalized.useCaseLane;
-    const validPreferenceBrandIds = new Set(["any", ...getPreferredBrandOptions(normalized.useCaseLane, normalized.formFactor).map((brand) => brand.id)]);
     normalized.ownsDevice = rawState.ownsDevice === "yes" ? "yes" : "no";
     normalized.currentBrand = validBrandIds.has(rawState.currentBrand) ? rawState.currentBrand : normalized.currentBrand;
     normalized.currentDeviceId = getOwnedDeviceOptions(normalized.currentBrand).some((device) => device.id === rawState.currentDeviceId)
@@ -1948,10 +538,14 @@
     normalized.compareRightDeviceId = getOwnedDeviceOptions(normalized.compareRightBrand).some((device) => device.id === rawState.compareRightDeviceId)
       ? rawState.compareRightDeviceId
       : "";
-    normalized.brandPreference = validPreferenceBrandIds.has(rawState.brandPreference) ? rawState.brandPreference : normalized.brandPreference;
     normalized.formFactor = ["horizontal", "vertical", "clamshell", "no-preference"].includes(rawState.formFactor)
       ? rawState.formFactor
       : normalized.formFactor;
+    normalized.showFuture = rawState.showFuture === true;
+    normalized.includeUsed = normalized.ownsDevice === "no" && rawState.includeUsed === true;
+    const brands = getPreferredBrandOptions(normalized.useCaseLane, normalized.formFactor, normalized.includeUsed);
+    normalized.brandPreference = brands.some((brand) => brand.id === rawState.brandPreference)
+      ? rawState.brandPreference : "any";
     normalized.sessionStyle = validSessionStyles.has(rawState.sessionStyle) ? rawState.sessionStyle : normalized.sessionStyle;
     normalized.portabilityPriority = validPortabilityPriorities.has(rawState.portabilityPriority) ? rawState.portabilityPriority : normalized.portabilityPriority;
     normalized.screenPriority = validScreenPriorities.has(rawState.screenPriority) ? rawState.screenPriority : normalized.screenPriority;
@@ -2043,6 +637,27 @@
       updateDerivedUi(false);
     });
 
+    function refreshPurchaseOptions() {
+      populateBrandPreferenceSelect(state.useCaseLane, state.formFactor);
+      elements.brandPreferenceSelect.value = state.brandPreference;
+      if (!elements.brandPreferenceSelect.value) {
+        state.brandPreference = "any";
+        elements.brandPreferenceSelect.value = "any";
+      }
+      updateDerivedUi(false);
+    }
+
+    elements.futureDevicesToggle.addEventListener("change", (event) => {
+      state.showFuture = event.target.checked;
+      renderFutureDevices();
+      persistState();
+    });
+
+    elements.usedMarketToggle.addEventListener("change", (event) => {
+      state.includeUsed = state.ownsDevice === "no" && event.target.checked;
+      refreshPurchaseOptions();
+    });
+
     elements.ownsDeviceToggle.addEventListener("change", (event) => {
       state.ownsDevice = event.target.checked ? "yes" : "no";
       if (state.ownsDevice === "no") {
@@ -2050,9 +665,10 @@
         state.currentDeviceId = "";
         elements.currentBrandSelect.value = "";
       }
+      state.includeUsed = false;
       populateCurrentDeviceSelect();
       toggleCurrentDeviceField();
-      updateDerivedUi(false);
+      refreshPurchaseOptions();
     });
 
     elements.currentBrandSelect.addEventListener("change", (event) => {
@@ -2068,24 +684,12 @@
 
     elements.formFactorSimpleSelect.addEventListener("change", (event) => {
       state.formFactor = event.target.value;
-      const validPreferenceBrandIds = new Set(["any", ...getPreferredBrandOptions(state.useCaseLane, state.formFactor).map((brand) => brand.id)]);
-      if (!validPreferenceBrandIds.has(state.brandPreference)) {
-        state.brandPreference = "any";
-      }
-      populateBrandPreferenceSelect(state.useCaseLane, state.formFactor);
-      elements.brandPreferenceSelect.value = state.brandPreference;
-      updateDerivedUi(false);
+      refreshPurchaseOptions();
     });
 
     elements.useCaseLaneSelect.addEventListener("change", (event) => {
       state.useCaseLane = event.target.value;
-      const validPreferenceBrandIds = new Set(["any", ...getPreferredBrandOptions(state.useCaseLane, state.formFactor).map((brand) => brand.id)]);
-      if (!validPreferenceBrandIds.has(state.brandPreference)) {
-        state.brandPreference = "any";
-      }
-      populateBrandPreferenceSelect(state.useCaseLane, state.formFactor);
-      elements.brandPreferenceSelect.value = state.brandPreference;
-      updateDerivedUi(false);
+      refreshPurchaseOptions();
     });
 
     elements.brandPreferenceSelect.addEventListener("change", (event) => {
@@ -2309,6 +913,7 @@
 
     const sdCardRadio = document.querySelector(`input[name="useSdCard"][value="${state.useSdCard}"]`);
 
+    renderFutureDevices();
     if (elements.ownsDeviceToggle) {
       elements.ownsDeviceToggle.checked = state.ownsDevice === "yes";
     }
@@ -2401,7 +1006,7 @@
   function getRequestedReferenceSectionId() {
     const hash = window.location.hash || "";
 
-    if (hash === "#changelogSection" || hash === "#roadmapSection") {
+    if (hash === "#changelogSection" || hash === "#roadmapSection" || hash === "#researchSection") {
       return hash.slice(1);
     }
 
@@ -2432,6 +1037,7 @@
     elements.modeGatePanel.hidden = hasModeSelection || showStandaloneReference;
     elements.layoutTop.hidden = !hasModeSelection;
     elements.resultsSection.hidden = !hasModeSelection;
+    elements.researchSection.hidden = !hasModeSelection && requestedReferenceSectionId !== "researchSection";
     elements.changelogSection.hidden = !hasModeSelection && requestedReferenceSectionId !== "changelogSection";
     if (elements.roadmapSection) {
       elements.roadmapSection.hidden = !hasModeSelection && requestedReferenceSectionId !== "roadmapSection";
@@ -2538,7 +1144,35 @@
     });
   }
 
+  function renderFutureDevices() {
+    elements.futureDevicesToggle.checked = state.showFuture;
+    elements.futureDevices.hidden = !state.showFuture;
+    if (!state.showFuture || elements.futureList.childElementCount) return;
+
+    elements.futureList.innerHTML = snapshot.future.map((device) => {
+      const name = getBrandName(device.brand) + " " + device.name;
+      const specs = [
+        device.chipset,
+        device.screenSizeInches + " inch " + device.panelType,
+        device.refreshRateHz + " Hz",
+        device.storage && formatDeviceStorage(device),
+        device.batteryWh && device.batteryWh + " Wh"
+      ].filter(Boolean).join(", ");
+      return '<li><a href="' + escapeHtml(device.storeUrl) + '" target="_blank" rel="noopener noreferrer">'
+        + escapeHtml(name) + '</a> <span class="story-chip">' + escapeHtml(device.storeStatus)
+        + '</span><div class="hint-text">' + escapeHtml(specs) + '</div></li>';
+    }).join("");
+  }
+
   function toggleCurrentDeviceField() {
+    const owns = state.ownsDevice === "yes";
+    elements.usedMarketField.hidden = owns;
+    elements.usedMarketToggle.disabled = owns;
+    elements.usedMarketToggle.checked = state.includeUsed;
+    elements.resaleWarning.innerHTML = renderResaleExample();
+    elements.marketHint.textContent = "Store listings checked " + snapshot.checkedOn + ". " + (owns
+      ? "Availability tags show where the selected model was listed."
+      : "Used prices are asking prices. Models can appear in both counts. Check stock before ordering.");
     elements.currentDeviceField.hidden = state.ownsDevice !== "yes";
     if (state.ownsDevice !== "yes") {
       elements.currentBrandSelect.value = "";
@@ -2573,9 +1207,7 @@
     }
 
     const currentDevice = getCurrentComparisonDevice();
-    const note = getPoolAccuracyNote(currentDevice);
-    elements.currentOwnershipNotice.hidden = !note;
-    elements.currentOwnershipNotice.textContent = note;
+    showSelectionStatus(elements.currentOwnershipNotice, currentDevice);
   }
 
   function updateCompareSelectionNotice(side) {
@@ -2590,9 +1222,7 @@
     }
 
     const device = getResolvedDeviceSelection(brandId, deviceId);
-    const note = getPoolAccuracyNote(device);
-    noticeElement.hidden = !note;
-    noticeElement.textContent = note;
+    showSelectionStatus(noticeElement, device);
   }
 
   function toggleAdvancedPanel() {
@@ -3217,7 +1847,7 @@
     const scoring = scoreDevices(breakdown, storage, performance, accuracy);
     const dualScreenNeed = calculateDualScreenNeed(breakdown);
     const currentComparison = currentOwnedDevice && scoring.recommended
-      ? compareCurrentDevice(currentOwnedDevice, scoring.recommended, performance, storage, dualScreenNeed)
+      ? compareCurrentDevice(currentOwnedDevice, scoring.recommended, performance, storage, dualScreenNeed, breakdown)
       : null;
     const ownershipNote = buildOwnershipNote(currentOwnedDevice, currentComparison);
     const sdSavingsPaths = findSdSavingsPaths(breakdown, storage, performance, scoring);
@@ -3241,318 +1871,6 @@
       headlineSystems: getHeadlineSystems(breakdown),
       keepCurrent: Boolean(currentComparison && currentComparison.shouldKeepCurrent)
     };
-  }
-
-  function analyzeCompareMode() {
-    const leftDevice = getResolvedCompareDevice("left");
-    const rightDevice = getResolvedCompareDevice("right");
-
-    if (!leftDevice || !rightDevice) {
-      return {
-        mode: "compated",
-        ready: false,
-        leftDevice,
-        rightDevice
-      };
-    }
-
-    const metrics = buildDirectCompareMetrics(leftDevice, rightDevice);
-    let leftPoints = 0;
-    let rightPoints = 0;
-
-    metrics.forEach((metric) => {
-      if (metric.winner === "left") {
-        leftPoints += metric.weight;
-      } else if (metric.winner === "right") {
-        rightPoints += metric.weight;
-      }
-    });
-
-    const winnerSide = leftPoints === rightPoints ? "tie" : leftPoints > rightPoints ? "left" : "right";
-    const winningDevice = winnerSide === "left" ? leftDevice : winnerSide === "right" ? rightDevice : null;
-    const differentLane = getComparisonClass(leftDevice) !== getComparisonClass(rightDevice);
-    const verdict = getDirectCompareVerdict(leftPoints, rightPoints, differentLane);
-    const confidence = analyzeCompareConfidence(leftDevice, rightDevice, differentLane);
-
-    return {
-      mode: "compated",
-      ready: true,
-      leftDevice,
-      rightDevice,
-      winnerSide,
-      winningDevice,
-      differentLane,
-      verdict,
-      confidence,
-      metrics,
-      headline: buildDirectCompareHeadline(winnerSide, winningDevice, leftDevice, rightDevice),
-      summary: buildDirectCompareSummary(winnerSide, leftDevice, rightDevice, differentLane),
-      notes: buildDirectCompareNotes(leftDevice, rightDevice, metrics, winnerSide, differentLane)
-    };
-  }
-
-  function getResolvedCompareDevice(side) {
-    if (side === "left") {
-      return getResolvedDeviceSelection(state.compareLeftBrand, state.compareLeftDeviceId);
-    }
-
-    return getResolvedDeviceSelection(state.compareRightBrand, state.compareRightDeviceId);
-  }
-
-  function buildDirectCompareMetrics(leftDevice, rightDevice) {
-    const leftTraits = getDeviceTraitProfile(leftDevice);
-    const rightTraits = getDeviceTraitProfile(rightDevice);
-    const metrics = [];
-    const selectedBreakdown = buildSelectedSystemBreakdown();
-    let formFactorMetric = {
-      label: "Form Factor",
-      leftValue: formatFormFactorLabel(leftDevice.formFactor),
-      rightValue: formatFormFactorLabel(rightDevice.formFactor),
-      winner: "tie",
-      weight: 0,
-      note: "Shape is preference driven, so this row does not pick a winner."
-    };
-
-    if (selectedBreakdown.length) {
-      const leftCompatibility = getLibraryCompatibilitySummary(leftDevice, selectedBreakdown);
-      const rightCompatibility = getLibraryCompatibilitySummary(rightDevice, selectedBreakdown);
-      const leftFormFactorSummary = getLibraryFormFactorSummary(leftCompatibility);
-      const rightFormFactorSummary = getLibraryFormFactorSummary(rightCompatibility);
-      metrics.push({
-        label: "Selected Library",
-        leftValue: formatFitScore(leftCompatibility.ratio * 100),
-        rightValue: formatFitScore(rightCompatibility.ratio * 100),
-        winner: compareNumericLead(leftCompatibility.ratio, rightCompatibility.ratio),
-        weight: 3,
-        note: "Current selected systems with screen, controls, touch, software, and form factor counted when relevant."
-      });
-
-      formFactorMetric = {
-        label: "Form Factor",
-        leftValue: formatFormFactorLabel(leftDevice.formFactor),
-        rightValue: formatFormFactorLabel(rightDevice.formFactor),
-        winner: leftFormFactorSummary && rightFormFactorSummary
-          ? compareNumericLead(leftFormFactorSummary.ratio, rightFormFactorSummary.ratio)
-          : "tie",
-        weight: leftFormFactorSummary && rightFormFactorSummary ? 2 : 0,
-        note: leftFormFactorSummary && rightFormFactorSummary
-          ? "Current selected systems care about clamshell or dual screen shape, so form factor can break the tie."
-          : "Shape is preference driven, so this row does not pick a winner."
-      };
-    }
-
-    metrics.push(
-      {
-        label: "Power Tier",
-        leftValue: getComputeFloorLabel(leftDevice.computeRank),
-        rightValue: getComputeFloorLabel(rightDevice.computeRank),
-        winner: compareNumericLead(leftDevice.computeRank, rightDevice.computeRank),
-        weight: 4,
-        note: "Higher tier means more raw headroom."
-      },
-      {
-        label: "RAM",
-        leftValue: `${leftDevice.ram}GB`,
-        rightValue: `${rightDevice.ram}GB`,
-        winner: compareNumericLead(leftDevice.ram, rightDevice.ram),
-        weight: 2,
-        note: "More RAM helps multitasking and heavier Android loads."
-      },
-      {
-        label: "Storage",
-        leftValue: formatSize(leftDevice.storage),
-        rightValue: formatSize(rightDevice.storage),
-        winner: compareNumericLead(leftDevice.storage, rightDevice.storage),
-        weight: 1,
-        note: "Internal storage only."
-      },
-      {
-        label: "Screen",
-        leftValue: formatDeviceScreenLabel(leftDevice),
-        rightValue: formatDeviceScreenLabel(rightDevice),
-        winner: compareNumericLead(
-          (leftTraits.bigScreen + leftTraits.retroScreen + leftTraits.dualScreen) / 3,
-          (rightTraits.bigScreen + rightTraits.retroScreen + rightTraits.dualScreen) / 3
-        ),
-        weight: 2,
-        note: "General screen utility for mixed handheld use."
-      },
-      {
-        label: "Controls",
-        leftValue: formatDeviceControlLabel(leftDevice),
-        rightValue: formatDeviceControlLabel(rightDevice),
-        winner: compareNumericLead(
-          (leftTraits.sticks + leftTraits.dpad) / 2,
-          (rightTraits.sticks + rightTraits.dpad) / 2
-        ),
-        weight: 2,
-        note: "General control flexibility, not one genre only."
-      },
-      {
-        label: "Portability",
-        leftValue: leftTraits.portability >= 0.75 ? "Easy carry" : leftTraits.portability >= 0.55 ? "Mid carry" : "Larger carry",
-        rightValue: rightTraits.portability >= 0.75 ? "Easy carry" : rightTraits.portability >= 0.55 ? "Mid carry" : "Larger carry",
-        winner: compareNumericLead(leftTraits.portability, rightTraits.portability),
-        weight: 1,
-        note: "Higher portability means easier day to day carry."
-      },
-      {
-        label: "Battery Fit",
-        leftValue: leftTraits.battery >= 0.78 ? "Strong" : leftTraits.battery >= 0.62 ? "Good" : "Average",
-        rightValue: rightTraits.battery >= 0.78 ? "Strong" : rightTraits.battery >= 0.62 ? "Good" : "Average",
-        winner: compareNumericLead(leftTraits.battery, rightTraits.battery),
-        weight: 1,
-        note: "Directional long session comfort only."
-      },
-      {
-        label: "Software Fit",
-        leftValue: formatDeviceSoftwareLabel(leftDevice),
-        rightValue: formatDeviceSoftwareLabel(rightDevice),
-        winner: compareNumericLead(leftTraits.software, rightTraits.software),
-        weight: 1,
-        note: "Directional maturity estimate from the profile layer."
-      },
-      formFactorMetric,
-      {
-        label: "Live Price",
-        leftValue: getComparisonPriceLabel(leftDevice),
-        rightValue: getComparisonPriceLabel(rightDevice),
-        winner: comparePriceLead(leftDevice, rightDevice),
-        weight: 1,
-        note: "Lower live price wins when both prices exist."
-      }
-    );
-
-    return metrics;
-  }
-
-  function compareNumericLead(leftValue, rightValue) {
-    if (leftValue === rightValue) {
-      return "tie";
-    }
-
-    return leftValue > rightValue ? "left" : "right";
-  }
-
-  function comparePriceLead(leftDevice, rightDevice) {
-    const leftPrice = getValidPrice(leftDevice);
-    const rightPrice = getValidPrice(rightDevice);
-
-    if (leftPrice === null || rightPrice === null || leftPrice === rightPrice) {
-      return "tie";
-    }
-
-    return leftPrice < rightPrice ? "left" : "right";
-  }
-
-  function getDirectCompareVerdict(leftPoints, rightPoints, differentLane) {
-    const gap = Math.abs(leftPoints - rightPoints);
-
-    if (gap >= 5) {
-      return differentLane ? "Clear lead across different lanes" : "Clear lead";
-    }
-
-    if (gap >= 2) {
-      return differentLane ? "Modest lead across different lanes" : "Modest lead";
-    }
-
-    return differentLane ? "Close but different lanes" : "Close match";
-  }
-
-  function buildDirectCompareHeadline(winnerSide, winningDevice, leftDevice, rightDevice) {
-    if (winnerSide === "tie" || !winningDevice) {
-      return `${leftDevice.name} and ${rightDevice.name} are very close on paper.`;
-    }
-
-    return `${winningDevice.name} has the stronger overall spec profile.`;
-  }
-
-  function buildDirectCompareSummary(winnerSide, leftDevice, rightDevice, differentLane) {
-    const cheaperSide = comparePriceLead(leftDevice, rightDevice);
-    const cheaperDevice = cheaperSide === "left" ? leftDevice : cheaperSide === "right" ? rightDevice : null;
-
-    if (winnerSide === "tie") {
-      let tieSummary = "These two land very close on raw specs, so shape, software lane, and price matter more than the small paper gap.";
-      if (differentLane) {
-        tieSummary += " They also sit in different handheld lanes, so this is directional rather than one to one.";
-      }
-      return tieSummary;
-    }
-
-    const winningDevice = winnerSide === "left" ? leftDevice : rightDevice;
-    let summary = `${winningDevice.name} comes out ahead on compute tier, RAM, and storage overall.`;
-
-    if (cheaperDevice) {
-      if (cheaperDevice.id === winningDevice.id) {
-        summary += ` It also carries the lower live price right now.`;
-      } else {
-        summary += ` ${cheaperDevice.name} is the cheaper option if price matters more than raw headroom.`;
-      }
-    }
-
-    if (differentLane) {
-      summary += " These two sit in different handheld lanes, so treat the result as directional.";
-    }
-
-    return summary;
-  }
-
-  function buildDirectCompareNotes(leftDevice, rightDevice, metrics, winnerSide, differentLane) {
-    const notes = [];
-    const libraryMetric = metrics.find((metric) => metric.label === "Selected Library");
-    const powerMetric = metrics.find((metric) => metric.label === "Power Tier");
-    const ramMetric = metrics.find((metric) => metric.label === "RAM");
-    const formFactorMetric = metrics.find((metric) => metric.label === "Form Factor");
-    const priceMetric = metrics.find((metric) => metric.label === "Live Price");
-    const selectedBreakdown = buildSelectedSystemBreakdown();
-
-    if (libraryMetric && libraryMetric.winner !== "tie") {
-      const libraryLeader = libraryMetric.winner === "left" ? leftDevice : rightDevice;
-      notes.push(`${libraryLeader.name} fits your currently selected systems more cleanly.`);
-    }
-
-    if (formFactorMetric && formFactorMetric.weight > 0 && formFactorMetric.winner !== "tie") {
-      const formFactorLeader = formFactorMetric.winner === "left" ? leftDevice : rightDevice;
-      if (selectedBreakdown.some((entry) => entry.id === "ds" || entry.id === "3ds")) {
-        notes.push(`${formFactorLeader.name} fits DS or 3DS more naturally because the form factor is closer to a true dual screen layout.`);
-      } else {
-        notes.push(`${formFactorLeader.name} matches your selected library's form factor needs more naturally.`);
-      }
-    }
-
-    if (powerMetric && powerMetric.winner !== "tie") {
-      const powerLeader = powerMetric.winner === "left" ? leftDevice : rightDevice;
-      notes.push(`${powerLeader.name} has the higher power tier.`);
-    }
-
-    if (ramMetric && ramMetric.winner !== "tie") {
-      const ramLeader = ramMetric.winner === "left" ? leftDevice : rightDevice;
-      notes.push(`${ramLeader.name} carries more RAM for heavier multitasking.`);
-    }
-
-    if (priceMetric && priceMetric.winner !== "tie") {
-      const priceLeader = priceMetric.winner === "left" ? leftDevice : rightDevice;
-      notes.push(`${priceLeader.name} has the lower live price from the current pool.`);
-    }
-
-    if (differentLane) {
-      notes.push("These sit in different handheld lanes, so the result is directional rather than like for like.");
-    }
-
-    const leftAccuracyNote = getPoolAccuracyNote(leftDevice);
-    const rightAccuracyNote = getPoolAccuracyNote(rightDevice);
-    if (leftAccuracyNote) {
-      notes.push(leftAccuracyNote);
-    }
-    if (rightAccuracyNote) {
-      notes.push(rightAccuracyNote);
-    }
-
-    if (winnerSide === "tie") {
-      notes.push("This is close enough that form factor and software preference should break the tie.");
-    }
-
-    return dedupeStrings(notes).slice(0, 6);
   }
 
   function getActiveFitModel(breakdown) {
@@ -3599,880 +1917,6 @@
     return `${getRamTargetByRank(rank, fitModel)}GB`;
   }
 
-  function analyzeStorage(breakdown, fitModel) {
-    const libraryTotals = breakdown.reduce((totals, entry) => {
-      totals.low += entry.lowTotal;
-      totals.avg += entry.avgTotal;
-      totals.high += entry.highTotal;
-      return totals;
-    }, { low: 0, avg: 0, high: 0 });
-
-    const fitProfile = getFitModelProfile(fitModel);
-    const reserveScale = fitProfile.reserveScale || {};
-    const internalNeed = fitProfile.internalNeed || {};
-    const osReserve = state.advanced.osReserveGb * (reserveScale.os || 1);
-    const appReserve = state.advanced.appReserveGb * (reserveScale.app || 1);
-    const cacheBase = state.advanced.cacheBaseGb * (reserveScale.cacheBase || 1);
-    const cachePerHundred = state.advanced.cachePerHundredGb * (reserveScale.cachePerHundred || 1);
-    const safetyBase = RULES.clamp(
-      state.advanced.safetyBufferPct + (reserveScale.safetyShift || 0),
-      reserveScale.safetyMin || 20,
-      reserveScale.safetyMax || 35
-    );
-    const safetyLow = RULES.clamp(
-      safetyBase + RULES.storageThresholds.minimumLikelySafetyShift,
-      reserveScale.safetyMin || 20,
-      reserveScale.safetyMax || 35
-    );
-    const safetyHigh = RULES.clamp(
-      safetyBase + RULES.storageThresholds.comfortableUpperSafetyShift,
-      reserveScale.safetyMin || 20,
-      reserveScale.safetyMax || 35
-    );
-
-    const cacheLow = cacheBase + ((libraryTotals.low / 100) * cachePerHundred * 0.8);
-    const cacheAvg = cacheBase + ((libraryTotals.avg / 100) * cachePerHundred);
-    const cacheHigh = cacheBase + ((libraryTotals.high / 100) * cachePerHundred * 1.1);
-    const sdFriendlyTotals = breakdown.reduce((totals, entry) => {
-      if (!isSdFriendlyStorageEntry(entry)) {
-        return totals;
-      }
-
-      totals.low += entry.lowTotal;
-      totals.avg += entry.avgTotal;
-      totals.high += entry.highTotal;
-      return totals;
-    }, { low: 0, avg: 0, high: 0 });
-
-    const minimumLikely = (libraryTotals.low + osReserve + appReserve + cacheLow) * (1 + (safetyLow / 100));
-    const expectedAverage = (libraryTotals.avg + osReserve + appReserve + cacheAvg) * (1 + (safetyBase / 100));
-    const comfortableUpper = (libraryTotals.high + osReserve + appReserve + cacheHigh) * (1 + (safetyHigh / 100));
-    const sdCardSizeGb = state.useSdCard === "yes" ? state.sdCardSizeGb : 0;
-    const internalCoreNeed = osReserve
-      + appReserve
-      + cacheAvg
-      + (internalNeed.coreBase || 0)
-      + Math.min(internalNeed.coreMax || 24, libraryTotals.avg * (internalNeed.coreFactor || 0.12));
-    const internalComfortNeed = osReserve
-      + appReserve
-      + cacheHigh
-      + (internalNeed.comfortBase || 0)
-      + Math.min(internalNeed.comfortMax || 32, libraryTotals.high * (internalNeed.comfortFactor || 0.15));
-
-    return {
-      fitModel,
-      libraryTotals,
-      reserves: {
-        osReserve,
-        appReserve,
-        cacheLow,
-        cacheAvg,
-        cacheHigh,
-        safetyLow,
-        safetyBase,
-        safetyHigh
-      },
-      sdCardSizeGb,
-      sdFriendlyTotals,
-      sdFriendlyShare: libraryTotals.avg > 0 ? (sdFriendlyTotals.avg / libraryTotals.avg) : 0,
-      internalCoreNeed,
-      internalComfortNeed,
-      minimumLikely,
-      expectedAverage,
-      comfortableUpper
-    };
-  }
-
-  function analyzePerformance(breakdown, fitModel) {
-    if (!breakdown.length) {
-      return {
-        fitModel,
-        computeFloorRank: 1,
-        minimumRamRank: 1,
-        recommendedRamRank: 1,
-        minimumRam: getRamTargetByRank(1, fitModel),
-        recommendedRam: getRamTargetByRank(1, fitModel),
-        ramScore: 1,
-        bumpReasons: [],
-        futureProofBump: false
-      };
-    }
-
-    let computeFloorRank = 1;
-    let ramScoreTotal = 0;
-    let ramScoreWeight = 0;
-    let peakPressure = 0;
-    const bumpReasons = [];
-
-    breakdown.forEach((entry) => {
-      const performanceUsageBand = getPerformanceUsageBand(entry);
-      const performanceScale = getPerformanceUsageScale(entry);
-      const adjustedComputeRank = performanceUsageBand === "edge" && entry.computeRank === 4 ? 3 : entry.computeRank;
-      computeFloorRank = Math.max(computeFloorRank, adjustedComputeRank);
-
-      const roleIntensity = getRoleIntensity(performanceUsageBand);
-      const scale = performanceScale;
-      const effectiveRamScore = 1 + ((entry.performanceWeight - 1) * roleIntensity);
-      ramScoreTotal += effectiveRamScore * scale;
-      ramScoreWeight += scale;
-    });
-
-    const ramScore = ramScoreWeight ? (ramScoreTotal / ramScoreWeight) : 1;
-    const minimumRamRank = RULES.ramTierRankFromScore(ramScore);
-    const minimumTierWeight = getTierWeightByRank(minimumRamRank);
-
-    breakdown.forEach((entry) => {
-      const performanceUsageBand = getPerformanceUsageBand(entry);
-      const performanceScale = getPerformanceUsageScale(entry);
-      const pressure = Math.max(0, entry.performanceWeight - minimumTierWeight)
-        * RULES.usageWeight(performanceUsageBand)
-        * performanceScale;
-
-      if (pressure > peakPressure) {
-        peakPressure = pressure;
-      }
-
-      if (pressure > RULES.performanceThresholds.bumpPressure) {
-        bumpReasons.push(entry);
-      }
-    });
-
-    let recommendedRamRank = minimumRamRank;
-    let futureProofBump = false;
-
-    if (peakPressure > RULES.performanceThresholds.bumpPressure) {
-      recommendedRamRank += 1;
-    }
-
-    if (state.futureProofBias >= 75 && minimumRamRank < 4 && isNearNextRamThreshold(ramScore, minimumRamRank)) {
-      recommendedRamRank += 1;
-      futureProofBump = true;
-    }
-
-    recommendedRamRank = RULES.clamp(recommendedRamRank, minimumRamRank, 4);
-
-    return {
-      fitModel,
-      computeFloorRank,
-      minimumRamRank,
-      recommendedRamRank,
-      minimumRam: getRamTargetByRank(minimumRamRank, fitModel),
-      recommendedRam: getRamTargetByRank(recommendedRamRank, fitModel),
-      ramScore,
-      bumpReasons: dedupeEntriesById(bumpReasons),
-      futureProofBump
-    };
-  }
-
-  function scoreDevices(breakdown, storage, performance, accuracy) {
-    const dualScreenNeed = calculateDualScreenNeed(breakdown);
-    const budgetWeight = (100 - state.futureProofBias) / 100;
-    const futureWeight = state.futureProofBias / 100;
-    const retroLiteModel = performance.fitModel === "retro-lite";
-    const candidateDevices = getRecommendationDevicePool();
-    const priceContext = getPriceContext(candidateDevices);
-
-    const scored = candidateDevices.map((device) => {
-      const strengths = [];
-      const cautions = [];
-      let rankScore = 0;
-      const totalStoragePool = getDeviceStoragePool(device, storage);
-      const sdCardMode = storage.sdCardSizeGb > 0;
-
-      const computeDelta = device.computeRank - performance.computeFloorRank;
-      if (computeDelta < 0) {
-        rankScore -= 130 + (Math.abs(computeDelta) * 35);
-        cautions.push("Falls below the performance floor for your heaviest systems.");
-      } else if (computeDelta === 0) {
-        rankScore += 42;
-        strengths.push("Matches the performance floor.");
-      } else {
-        rankScore += (computeDelta === 1 ? 28 : 22) + (futureWeight * 12) - (budgetWeight * Math.max(0, computeDelta - 1) * 6);
-        strengths.push(computeDelta === 1 ? "Adds useful performance headroom." : "Carries a lot of performance headroom.");
-        if (computeDelta > 1 && budgetWeight > 0.55) {
-          cautions.push("Carries more performance than your library strictly needs.");
-        }
-      }
-
-      const ramDeltaFromRecommended = device.ram - performance.recommendedRam;
-      if (ramDeltaFromRecommended >= 0) {
-        rankScore += 34 - Math.min(12, ramDeltaFromRecommended / 2);
-        strengths.push(device.ram === performance.recommendedRam ? "Lines up with the recommended RAM tier." : "Keeps extra RAM headroom.");
-      } else if (device.ram >= performance.minimumRam) {
-        rankScore += 10;
-        cautions.push("Meets the minimum RAM tier, but not the recommended tier.");
-      } else {
-        rankScore -= 95;
-        cautions.push("Drops below the minimum RAM tier.");
-      }
-
-      if (device.storage < storage.internalCoreNeed) {
-        rankScore -= 24;
-        cautions.push("Internal storage is tight even before leaning on an SD card.");
-      }
-
-      if (sdCardMode) {
-        if (totalStoragePool >= storage.comfortableUpper) {
-          rankScore += 12;
-          strengths.push("Your total storage pool covers the comfortable upper estimate.");
-        } else if (totalStoragePool >= storage.expectedAverage) {
-          rankScore += 8;
-          cautions.push("Current planned storage fits, but the upper range may still feel tight.");
-        } else if (totalStoragePool >= storage.minimumLikely) {
-          rankScore += 3;
-          cautions.push("Meets the likely minimum, but you will manage installs sooner.");
-        } else {
-          rankScore -= 30;
-          cautions.push("Current planned storage still falls short of the likely minimum.");
-        }
-
-        if (device.storage >= storage.internalCoreNeed) {
-          rankScore += 4;
-          strengths.push("Internal storage still leaves enough room for core daily use.");
-        }
-
-        const internalOvershootPenalty = getSdOvershootPenalty(device, storage, performance);
-        if (internalOvershootPenalty > 0) {
-          rankScore -= internalOvershootPenalty;
-          cautions.push("Carries more internal storage than this setup needs once the SD card is counted.");
-        }
-      } else if (totalStoragePool >= storage.comfortableUpper) {
-        rankScore += 28;
-        strengths.push("Internal storage covers the comfortable upper estimate.");
-      } else if (totalStoragePool >= storage.expectedAverage) {
-        rankScore += 16;
-        cautions.push("Average use fits internally, but the upper range may lean on a card.");
-      } else if (totalStoragePool >= storage.minimumLikely) {
-        rankScore += 8;
-        cautions.push("Meets the likely minimum, but you will manage installs sooner.");
-      } else {
-        rankScore -= 30;
-        cautions.push("Internal storage falls short of the likely minimum.");
-      }
-
-      const currentStoreStorageAdjustment = getCurrentStoreStorageAdjustment(device);
-      rankScore += currentStoreStorageAdjustment.rankScore;
-      if (currentStoreStorageAdjustment.note) {
-        cautions.push(currentStoreStorageAdjustment.note);
-      }
-
-      const experienceNotes = buildExperienceNotes(getExperienceFitBreakdown(device, accuracy));
-      experienceNotes.positives.forEach((note) => strengths.push(note));
-      experienceNotes.cautions.forEach((note) => cautions.push(note));
-
-      const clearsCoreFloor = device.computeRank >= performance.computeFloorRank
-        && device.ram >= performance.minimumRam;
-      const preferenceWeight = clearsCoreFloor ? 1.4 : 1;
-
-      if (state.brandPreference !== "any") {
-        if (getDeviceBrandId(device) === state.brandPreference) {
-          rankScore += Math.round(24 * preferenceWeight);
-          strengths.push(`Matches your ${getBrandName(state.brandPreference)} brand preference.`);
-        } else {
-          rankScore -= Math.round(9 * preferenceWeight);
-          cautions.push(`Misses your preferred ${getBrandName(state.brandPreference)} brand.`);
-        }
-      }
-
-      if (state.formFactor === "horizontal") {
-        if (device.formFactor === "horizontal") {
-          rankScore += Math.round(10 * preferenceWeight);
-          strengths.push("Matches your horizontal preference.");
-        } else {
-          rankScore -= Math.round(4 * preferenceWeight);
-          cautions.push("Misses your preferred form factor.");
-        }
-      }
-
-      if (state.formFactor === "vertical") {
-        if (device.formFactor === "vertical") {
-          rankScore += Math.round(10 * preferenceWeight);
-          strengths.push("Matches your vertical preference.");
-        } else {
-          rankScore -= Math.round(4 * preferenceWeight);
-          cautions.push("Misses your preferred form factor.");
-        }
-      }
-
-      if (state.formFactor === "clamshell") {
-        if (device.formFactor === "clamshell") {
-          rankScore += Math.round(12 * preferenceWeight);
-          strengths.push("Matches your clamshell preference.");
-        } else {
-          rankScore -= Math.round(5 * preferenceWeight);
-          cautions.push("Misses your preferred form factor.");
-        }
-      }
-
-      if (dualScreenNeed > 0.15) {
-        if (device.dualScreen) {
-          rankScore += 18 * dualScreenNeed;
-          strengths.push("Dual screens help your DS or 3DS mix.");
-        } else {
-          rankScore -= 10 * dualScreenNeed;
-          cautions.push("A second screen would help for DS or 3DS.");
-        }
-      }
-
-      rankScore += getPriceAffordability(device, priceContext) * 30 * budgetWeight;
-
-      if (device.positioning === "balanced" && budgetWeight > 0.45 && performance.computeFloorRank === 3) {
-        rankScore += 6;
-      }
-
-      if (device.positioning === "premium" && futureWeight > 0.65) {
-        rankScore += 8;
-      }
-
-      if (device.positioning === "dual-screen" && state.formFactor === "clamshell") {
-        rankScore += 6;
-      }
-
-      if (retroLiteModel) {
-        if (device.computeRank <= 2) {
-          rankScore += 10;
-          strengths.push("Stays in a lighter retro power class.");
-        } else {
-          rankScore -= 18;
-          cautions.push("Carries heavier Android style headroom than this retro lane really needs.");
-        }
-
-        if (device.ram > 4) {
-          rankScore -= Math.min(10, 2 + ((device.ram - 4) * 0.75));
-        }
-      }
-
-      const meetsMinimumCore = device.computeRank >= performance.computeFloorRank && device.ram >= performance.minimumRam;
-      const meetsRecommendedCore = meetsMinimumCore && device.ram >= performance.recommendedRam;
-      const fitBreakdown = buildFitScoreBreakdown(
-        device,
-        storage,
-        performance,
-        accuracy,
-        totalStoragePool,
-        dualScreenNeed,
-        budgetWeight,
-        futureWeight,
-        priceContext,
-        breakdown
-      );
-      const compatibilityStrength = buildCompatibilityStrengthLine(fitBreakdown.compatibility);
-      const compatibilityCaution = buildCompatibilityCautionLine(fitBreakdown.compatibility);
-      if (compatibilityStrength) {
-        strengths.push(compatibilityStrength);
-      }
-      if (compatibilityCaution) {
-        cautions.push(compatibilityCaution);
-      }
-
-      return {
-        device,
-        score: fitBreakdown.total,
-        rankScore,
-        fitBreakdown,
-        compatibility: fitBreakdown.compatibility,
-        strengths: dedupeStrings(strengths).slice(0, 4),
-        cautions: dedupeStrings(cautions).slice(0, 4),
-        meetsMinimumCore,
-        meetsRecommendedCore
-      };
-    }).sort((left, right) => {
-      if (right.score !== left.score) {
-        return right.score - left.score;
-      }
-
-      return right.rankScore - left.rankScore;
-    });
-
-    const recommendedPool = scored.filter((item) => item.meetsRecommendedCore);
-    const minimumPool = scored.filter((item) => item.meetsMinimumCore);
-    const bestPool = recommendedPool.length ? recommendedPool : minimumPool.length ? minimumPool : scored;
-    const recommendationSelection = selectRecommendedCandidate(
-      bestPool,
-      minimumPool.length ? minimumPool : scored
-    );
-    const recommended = recommendationSelection.candidate;
-    const optionalFitPool = (minimumPool.length ? minimumPool : scored).filter((candidate) => {
-      return getDeviceStoragePool(candidate.device, storage) >= storage.expectedAverage
-        && candidate.device.storage >= storage.internalCoreNeed
-        && (!recommended || candidate.device.id !== recommended.device.id);
-    });
-
-    return {
-      scored,
-      recommended,
-      preferenceApplied: recommendationSelection.preferenceApplied,
-      preferenceReason: recommendationSelection.reason,
-      optionalFit: getOptionalFit(recommended, optionalFitPool),
-      budgetAlternative: getBudgetAlternative(recommended, minimumPool.length ? minimumPool : scored),
-      futureProofOption: getFutureProofOption(recommended, minimumPool.length ? minimumPool : scored, performance.computeFloorRank),
-      topCandidates: buildTopCandidates(recommended, minimumPool.length ? minimumPool : scored)
-    };
-  }
-
-  function buildFitScoreBreakdown(device, storage, performance, accuracy, totalStoragePool, dualScreenNeed, budgetWeight, futureWeight, priceContext, breakdown) {
-    const performanceBreakdown = getPerformanceFitPoints(device, performance, budgetWeight, futureWeight, breakdown);
-    const performanceScore = performanceBreakdown.total;
-    const ramScore = getRamFitPoints(device, performance, budgetWeight, futureWeight);
-    const storageScore = getStorageFitPoints(device, storage, performance, totalStoragePool);
-    const valueScore = getValueFitPoints(device, performance, budgetWeight, futureWeight, priceContext);
-    const preferenceScore = getPreferenceFitPoints(device, dualScreenNeed);
-    const experienceScore = getExperienceFitBreakdown(device, accuracy).total;
-    const total = RULES.clamp(
-      performanceScore + ramScore + storageScore + valueScore + preferenceScore + experienceScore,
-      0,
-      100
-    );
-
-    return {
-      performance: performanceScore,
-      performanceBase: performanceBreakdown.base,
-      performanceCompatibility: performanceBreakdown.compatibilityScore,
-      compatibility: performanceBreakdown.compatibility,
-      ram: ramScore,
-      storage: storageScore,
-      value: valueScore,
-      preference: preferenceScore,
-      experience: experienceScore,
-      total
-    };
-  }
-
-  function isSdFriendlyStorageEntry(entry) {
-    if (!entry || entry.type !== "system") {
-      return false;
-    }
-
-    if (["android", "switch", "wii-u", "ps3"].includes(entry.id)) {
-      return false;
-    }
-
-    if (entry.avgPerGame <= 1.5) {
-      return true;
-    }
-
-    if (entry.avgPerGame <= 4 && entry.computeRank <= 3) {
-      return true;
-    }
-
-    return entry.avgPerGame <= 8 && entry.computeRank <= 2;
-  }
-
-  function findSdSavingsPaths(breakdown, storage, performance, scoring) {
-    if (storage.sdCardSizeGb || !breakdown.length || !scoring.recommended) {
-      return [];
-    }
-
-    if (storage.sdFriendlyShare < 0.55 || storage.sdFriendlyTotals.avg < 96) {
-      return [];
-    }
-
-    const currentDevice = scoring.recommended.device;
-    const sdOptions = [128, 256, 512, 1024, 2048];
-    const savingsByDevice = new Map();
-
-    for (const sdCardSizeGb of sdOptions) {
-      const hypotheticalStorage = { ...storage, sdCardSizeGb };
-      const hypotheticalScoring = scoreDevices(breakdown, hypotheticalStorage, performance, analyzeAccuracy(breakdown));
-      const cheaperCandidates = hypotheticalScoring.scored
-        .filter((candidate) => {
-          return candidate.device.priceUsd < currentDevice.priceUsd
-            && candidate.meetsMinimumCore
-            && candidate.device.storage >= hypotheticalStorage.internalCoreNeed
-            && getDeviceStoragePool(candidate.device, hypotheticalStorage) >= hypotheticalStorage.expectedAverage
-            && candidate.score >= 60;
-        })
-        .sort((left, right) => {
-          if (left.device.priceUsd !== right.device.priceUsd) {
-            return left.device.priceUsd - right.device.priceUsd;
-          }
-
-          return right.score - left.score;
-        });
-
-      cheaperCandidates.forEach((candidate) => {
-        if (savingsByDevice.has(candidate.device.id)) {
-          return;
-        }
-
-        savingsByDevice.set(candidate.device.id, {
-          candidate,
-          sdCardSizeGb,
-          savingsUsd: Math.max(0, currentDevice.priceUsd - candidate.device.priceUsd)
-        });
-      });
-    }
-
-    return [...savingsByDevice.values()]
-      .sort((left, right) => {
-        if (left.candidate.device.priceUsd !== right.candidate.device.priceUsd) {
-          return left.candidate.device.priceUsd - right.candidate.device.priceUsd;
-        }
-
-        if (left.sdCardSizeGb !== right.sdCardSizeGb) {
-          return left.sdCardSizeGb - right.sdCardSizeGb;
-        }
-
-        return right.candidate.score - left.candidate.score;
-      })
-      .slice(0, 3);
-  }
-
-  function buildDisplayScoreBreakdown(fitBreakdown) {
-    const parts = [
-      { key: "performance", value: fitBreakdown.performance, max: FIT_SCORE_WEIGHTS.performance },
-      { key: "ram", value: fitBreakdown.ram, max: FIT_SCORE_WEIGHTS.ram },
-      { key: "storage", value: fitBreakdown.storage, max: FIT_SCORE_WEIGHTS.storage },
-      { key: "value", value: fitBreakdown.value, max: FIT_SCORE_WEIGHTS.value },
-      { key: "preference", value: fitBreakdown.preference, max: FIT_SCORE_WEIGHTS.preference },
-      { key: "experience", value: fitBreakdown.experience, max: FIT_SCORE_WEIGHTS.experience }
-    ].map((part) => ({
-      ...part,
-      points: Math.floor(part.value),
-      fraction: part.value - Math.floor(part.value)
-    }));
-
-    let remaining = Math.round(fitBreakdown.total) - parts.reduce((sum, part) => sum + part.points, 0);
-
-    if (remaining > 0) {
-      [...parts]
-        .sort((left, right) => right.fraction - left.fraction)
-        .forEach((part) => {
-          if (remaining > 0 && part.points < part.max) {
-            part.points += 1;
-            remaining -= 1;
-          }
-        });
-    } else if (remaining < 0) {
-      [...parts]
-        .sort((left, right) => left.fraction - right.fraction)
-        .forEach((part) => {
-          if (remaining < 0 && part.points > 0) {
-            part.points -= 1;
-            remaining += 1;
-          }
-        });
-    }
-
-    return {
-      performance: parts.find((part) => part.key === "performance").points,
-      ram: parts.find((part) => part.key === "ram").points,
-      storage: parts.find((part) => part.key === "storage").points,
-      value: parts.find((part) => part.key === "value").points,
-      preference: parts.find((part) => part.key === "preference").points,
-      experience: parts.find((part) => part.key === "experience").points,
-      total: Math.round(fitBreakdown.total)
-    };
-  }
-
-  function hasCurrentStoreStorageChange(device) {
-    return Boolean(
-      device
-      && device.currentBatchLabel
-      && device.storageSpec
-      && device.priorStorageSpec
-      && device.storageSpec !== device.priorStorageSpec
-    );
-  }
-
-  function getCurrentStoreStorageAdjustment(device) {
-    if (!hasCurrentStoreStorageChange(device)) {
-      return {
-        storageScore: 0,
-        valueScore: 0,
-        rankScore: 0,
-        note: ""
-      };
-    }
-
-    return {
-      storageScore: -1,
-      valueScore: -1,
-      rankScore: -6,
-      note: `Current ${device.currentBatchLabel} listing uses ${device.storageSpec}. In real use this is mostly a transfer and install tradeoff, not a major emulation hit.`
-    };
-  }
-
-  function getBasePerformanceFitPoints(device, performance, budgetWeight, futureWeight) {
-    const delta = device.computeRank - performance.computeFloorRank;
-    const retroLiteModel = performance.fitModel === "retro-lite";
-    if (delta < 0) {
-      return 0;
-    }
-
-    if (delta === 0) {
-      return retroLiteModel ? 27 : 26;
-    }
-
-    if (delta === 1) {
-      if (retroLiteModel) {
-        return RULES.clamp(27 + futureWeight - (budgetWeight * 3), 21, 29);
-      }
-
-      return FIT_SCORE_WEIGHTS.performance;
-    }
-
-    if (retroLiteModel) {
-      return RULES.clamp(
-        20 + futureWeight - (budgetWeight * Math.min(8, delta * 3)),
-        10,
-        22
-      );
-    }
-
-    return RULES.clamp(
-      28 + (futureWeight * 1.5) - (budgetWeight * Math.min(5, (delta - 1) * 2.5)),
-      22,
-      FIT_SCORE_WEIGHTS.performance
-    );
-  }
-
-  function getPerformanceFitPoints(device, performance, budgetWeight, futureWeight, breakdown) {
-    const baseScore = getBasePerformanceFitPoints(device, performance, budgetWeight, futureWeight);
-    const compatibility = getLibraryCompatibilitySummary(device, breakdown);
-
-    if (baseScore <= 0 || !breakdown.length) {
-      return {
-        total: baseScore,
-        base: baseScore,
-        compatibilityScore: baseScore,
-        compatibility
-      };
-    }
-
-    const compatibilityScore = compatibility.ratio * FIT_SCORE_WEIGHTS.performance;
-    return {
-      total: RULES.clamp((baseScore * 0.62) + (compatibilityScore * 0.38), 0, FIT_SCORE_WEIGHTS.performance),
-      base: baseScore,
-      compatibilityScore,
-      compatibility
-    };
-  }
-
-  function getRamFitPoints(device, performance, budgetWeight, futureWeight) {
-    const retroLiteModel = performance.fitModel === "retro-lite";
-    if (device.ram < performance.minimumRam) {
-      return 0;
-    }
-
-    if (device.ram < performance.recommendedRam) {
-      const span = Math.max(1, performance.recommendedRam - performance.minimumRam);
-      const closeness = (device.ram - performance.minimumRam) / span;
-      if (retroLiteModel) {
-        return RULES.clamp(10 + (closeness * 10), 10, 18);
-      }
-
-      return RULES.clamp(12 + (closeness * 8), 12, 20);
-    }
-
-    if (device.ram === performance.recommendedRam) {
-      return FIT_SCORE_WEIGHTS.ram;
-    }
-
-    const overshoot = device.ram - performance.recommendedRam;
-    if (retroLiteModel) {
-      return RULES.clamp(
-        18 - Math.min(8, overshoot * 1.2) + (futureWeight * 0.5) - (budgetWeight * Math.min(2, overshoot / 2)),
-        10,
-        FIT_SCORE_WEIGHTS.ram
-      );
-    }
-
-    return RULES.clamp(
-      19 - Math.min(3, overshoot / 6) + Math.min(1, futureWeight) - (budgetWeight * Math.min(1.5, overshoot / 16)),
-      16,
-      FIT_SCORE_WEIGHTS.ram
-    );
-  }
-
-  function getStorageFitPoints(device, storage, performance, totalStoragePool) {
-    const retroLiteModel = storage.fitModel === "retro-lite";
-    const sdCardMode = storage.sdCardSizeGb > 0;
-    let points = 0;
-
-    if (sdCardMode) {
-      if (totalStoragePool >= storage.comfortableUpper) {
-        points = FIT_SCORE_WEIGHTS.storage;
-      } else if (totalStoragePool >= storage.expectedAverage) {
-        points = retroLiteModel ? 18 : 16;
-      } else if (totalStoragePool >= storage.minimumLikely) {
-        points = retroLiteModel ? 14 : 11;
-      } else {
-        const ratio = storage.minimumLikely ? (totalStoragePool / storage.minimumLikely) : 0;
-        const scaledMax = retroLiteModel ? 14 : 11;
-        points = scaledMax * Math.max(0, Math.min(1, ratio));
-      }
-
-      if (device.storage < storage.internalCoreNeed) {
-        points -= retroLiteModel ? 2 : 5;
-      }
-
-      const overshootPenalty = getSdOvershootPenalty(device, storage, performance);
-      if (overshootPenalty > 0) {
-        points -= Math.min(4, overshootPenalty / 4);
-      }
-    } else {
-      if (totalStoragePool >= storage.comfortableUpper) {
-        points = FIT_SCORE_WEIGHTS.storage;
-      } else if (totalStoragePool >= storage.expectedAverage) {
-        points = retroLiteModel ? 17 : 15;
-      } else if (totalStoragePool >= storage.minimumLikely) {
-        points = retroLiteModel ? 12 : 9;
-      } else {
-        const ratio = storage.minimumLikely ? (totalStoragePool / storage.minimumLikely) : 0;
-        const scaledMax = retroLiteModel ? 12 : 9;
-        points = scaledMax * Math.max(0, Math.min(1, ratio));
-      }
-
-      if (device.storage < storage.internalCoreNeed) {
-        points -= retroLiteModel ? 1.5 : 4;
-      }
-    }
-
-    points += getCurrentStoreStorageAdjustment(device).storageScore;
-
-    return RULES.clamp(points, 0, FIT_SCORE_WEIGHTS.storage);
-  }
-
-  function getValueFitPoints(device, performance, budgetWeight, futureWeight, priceContext) {
-    const retroLiteModel = performance.fitModel === "retro-lite";
-    const baseValue = getPriceAffordability(device, priceContext) * FIT_SCORE_WEIGHTS.value;
-    if (retroLiteModel) {
-      const lighterDeviceBonus = device.computeRank <= 2 ? 1.5 : 0;
-      const heavyAndroidPenalty = device.computeRank >= 3 ? 2.5 + (budgetWeight * 1.5) : 0;
-      return RULES.clamp(
-        (baseValue * (0.9 + (budgetWeight * 0.25))) + 1.5 + lighterDeviceBonus - (futureWeight * 0.5) - heavyAndroidPenalty + getCurrentStoreStorageAdjustment(device).valueScore,
-        2,
-        FIT_SCORE_WEIGHTS.value
-      );
-    }
-
-    return RULES.clamp(
-      (baseValue * (0.55 + (budgetWeight * 0.45))) + (futureWeight * 1.5) + getCurrentStoreStorageAdjustment(device).valueScore,
-      1,
-      FIT_SCORE_WEIGHTS.value
-    );
-  }
-
-  function getPreferenceFitPoints(device, dualScreenNeed) {
-    let points = 0;
-
-    if (state.brandPreference === "any") {
-      points += 4;
-    } else if (getDeviceBrandId(device) === state.brandPreference) {
-      points += 6;
-    } else {
-      points += 1;
-    }
-
-    if (state.formFactor === "no-preference") {
-      points += 3;
-    } else if (device.formFactor === state.formFactor) {
-      points += 3;
-    } else {
-      points += 0.5;
-    }
-
-    if (dualScreenNeed > 0.15) {
-      if (device.dualScreen) {
-        points += Math.min(1.5, dualScreenNeed * 3);
-      } else {
-        points -= Math.min(2.5, dualScreenNeed * 4);
-      }
-    }
-
-    return RULES.clamp(points, 0, FIT_SCORE_WEIGHTS.preference);
-  }
-
-  function compareCurrentDevice(currentDevice, recommendedCandidate, performance, storage, dualScreenNeed) {
-    if (!currentDevice || !recommendedCandidate) {
-      return null;
-    }
-
-    const currentClass = getComparisonClass(currentDevice);
-    const recommendedClass = getComparisonClass(recommendedCandidate.device);
-    const differentLane = currentClass !== recommendedClass;
-
-    const minimumFit = currentDevice.computeRank >= performance.computeFloorRank
-      && currentDevice.ram >= performance.minimumRam;
-    const recommendedFit = currentDevice.computeRank >= performance.computeFloorRank
-      && currentDevice.ram >= performance.recommendedRam
-      && getDeviceStoragePool(currentDevice, storage) >= storage.expectedAverage
-      && currentDevice.storage >= storage.internalCoreNeed;
-
-    let improvementScore = Math.max(0, recommendedCandidate.device.computeRank - currentDevice.computeRank) * 2;
-    if ((recommendedCandidate.device.ram - currentDevice.ram) >= 4) {
-      improvementScore += 1;
-    }
-    if ((recommendedCandidate.device.storage - currentDevice.storage) >= 128) {
-      improvementScore += 1;
-    }
-    if (state.formFactor !== "no-preference" && currentDevice.formFactor !== state.formFactor && recommendedCandidate.device.formFactor === state.formFactor) {
-      improvementScore += 2;
-    }
-    if (!currentDevice.dualScreen && recommendedCandidate.device.dualScreen && dualScreenNeed > 0.35) {
-      improvementScore += 1;
-    }
-    if (differentLane) {
-      improvementScore -= 1;
-    }
-
-    let classification = "sidegrade";
-    if (differentLane && minimumFit && recommendedFit) {
-      classification = "different lane";
-    } else if (recommendedFit && improvementScore <= 1) {
-      classification = "not worth upgrading";
-    } else if (!minimumFit && improvementScore >= 4) {
-      classification = "major upgrade";
-    } else if (improvementScore >= 2) {
-      classification = "moderate upgrade";
-    }
-
-    if (minimumFit && recommendedFit && state.formFactor === "no-preference" && !differentLane) {
-      classification = "not worth upgrading";
-    }
-
-    return {
-      currentDevice,
-      recommendedDevice: recommendedCandidate.device,
-      classification,
-      differentLane,
-      currentClass,
-      recommendedClass,
-      minimumFit,
-      recommendedFit,
-      shouldKeepCurrent: classification === "not worth upgrading",
-      explanation: buildComparisonExplanation(currentDevice, recommendedCandidate.device, classification, minimumFit, recommendedFit)
-    };
-  }
-
-  function buildComparisonExplanation(currentDevice, recommendedDevice, classification, minimumFit, recommendedFit) {
-    const estimatedLead = currentDevice.estimatedProfile
-      ? "This uses a family-level estimate for your current device. "
-      : "";
-
-    if (classification === "different lane") {
-      return `${estimatedLead}${currentDevice.name} and ${recommendedDevice.name} sit in different handheld lanes. Treat this as a direction change in use style and value, not a strict same-lane upgrade.`;
-    }
-
-    if (classification === "not worth upgrading") {
-      return `${estimatedLead}${currentDevice.name} already covers your current needs well enough. Any gain from ${recommendedDevice.name} is smaller than the cost unless you want a different form factor or more headroom on purpose.`;
-    }
-
-    if (classification === "major upgrade") {
-      return `${estimatedLead}${recommendedDevice.name} is a clear step up in both capability and headroom. Your current ${currentDevice.name} misses enough of the performance or RAM target that the jump is meaningful.`;
-    }
-
-    if (classification === "moderate upgrade") {
-      return `${estimatedLead}${recommendedDevice.name} gives you useful headroom over ${currentDevice.name}, but the jump is more about comfort and flexibility than a complete class change.`;
-    }
-
-    if (minimumFit && !recommendedFit) {
-      return `${estimatedLead}${currentDevice.name} is still workable, but ${recommendedDevice.name} better matches the recommended tier and storage comfort target.`;
-    }
-
-    return `${estimatedLead}${recommendedDevice.name} changes the experience more in shape or comfort than raw capability.`;
-  }
   function renderSnapshot(analysis) {
     if (!analysis.hasActiveLibrary) {
       if (state.format === "simple") {
@@ -4561,7 +2005,7 @@
           <span class="mini-tag">${escapeHtml(ramLabel)}</span>
         </div>
         <div class="kpi">${analysis.performance.recommendedRam}GB</div>
-        <div class="result-copy">Minimum acceptable is ${analysis.performance.minimumRam}GB.</div>
+        <div class="result-copy">Minimum acceptable is ${formatRamAmount(analysis.performance.minimumRam)}.</div>
       </div>
       <div class="snapshot-card">
         <div class="summary-card-top">
@@ -4729,8 +2173,12 @@
           ["Verdict", analysis.verdict],
           ["Confidence", analysis.confidence.label],
           ["Left Device", analysis.leftDevice.name],
-          ["Right Device", analysis.rightDevice.name]
+          ["Left listing", getListingNote(analysis.leftDevice)],
+          ["Right Device", analysis.rightDevice.name],
+          ["Right listing", getListingNote(analysis.rightDevice)]
         ])}
+        ${renderEvidence(analysis.leftDevice)}
+        ${renderEvidence(analysis.rightDevice)}
         ${renderSimpleTerminalSection("Paper Specs", analysis.metrics.map((metric) => {
           return [metric.label, `${metric.leftValue} | ${metric.rightValue}`];
         }))}
@@ -4757,12 +2205,15 @@
           <span class="story-chip">${escapeHtml(formatDeviceScreenLabel(device))}</span>
           <span class="story-chip">${escapeHtml(formatDeviceControlLabel(device))}</span>
           <span class="story-chip">${escapeHtml(formatDeviceSoftwareLabel(device))}</span>
-          <span class="story-chip">${device.ram}GB RAM</span>
-          <span class="story-chip">${formatSize(device.storage)} storage</span>
+          <span class="story-chip">${formatRamCapacity(device)} RAM</span>
+          <span class="story-chip">${formatDeviceStorage(device)}</span>
           ${renderDeviceFeatureChips(device, 2)}
+          ${renderMarketTags(device)}
           <span class="story-chip">${escapeHtml(getComparisonPriceLabel(device))}</span>
         </div>
-        ${accuracyNote ? `<p class="story-choice-copy">${escapeHtml(accuracyNote)}</p>` : `<p class="story-choice-copy">Live pool device with direct sheet data.</p>`}
+        ${renderListingSource(device)}
+        ${renderEvidence(device)}
+        ${accuracyNote && !device.storeStatus ? `<p class="story-choice-copy">${escapeHtml(accuracyNote)}</p>` : ""}
       </article>
     `;
   }
@@ -4839,7 +2290,7 @@
       ? `Keep your current ${formatDeviceDisplayName(analysis.currentComparison.currentDevice)}`
       : formatDeviceDisplayName(recommendedDevice);
     const recommendedBody = analysis.keepCurrent && analysis.currentComparison
-      ? `${analysis.currentComparison.currentDevice.name} already covers your current needs well enough. If you still want to buy a new device, ${recommendedDevice.name} is the closest current fit.`
+      ? analysis.currentComparison.explanation
       : buildRecommendedBody(analysis, recommendedCandidate);
     const optionalFitCopy = buildOptionalFitCopy(analysis.scoring.optionalFit, analysis.storage);
     const sdCardCopy = buildSdCardCopy(analysis.storage);
@@ -4889,14 +2340,17 @@
                 <span class="story-chip">${escapeHtml(formatDeviceScreenLabel(displayDevice))}</span>
                 <span class="story-chip">${escapeHtml(formatDeviceControlLabel(displayDevice))}</span>
                 <span class="story-chip">${escapeHtml(formatDeviceSoftwareLabel(displayDevice))}</span>
-                <span class="story-chip">${displayDevice.ram}GB RAM</span>
-                <span class="story-chip">${formatSize(displayDevice.storage)} storage</span>
+                <span class="story-chip">${formatRamCapacity(displayDevice)} RAM</span>
+                <span class="story-chip">${formatDeviceStorage(displayDevice)}</span>
                 ${displayDevice.storageSpec ? `<span class="story-chip">${escapeHtml(displayDevice.storageSpec)}</span>` : ""}
                 ${renderDeviceFeatureChips(displayDevice, 3)}
+                ${renderMarketTags(displayDevice)}
                 <span class="story-chip">${escapeHtml(priceLabel)}</span>
                 ${getDeviceTraitProfile(displayDevice).touch ? `<span class="story-chip">Touch</span>` : ""}
                 ${displayDevice.preOrder ? `<span class="story-chip">Pre-order</span>` : ""}
               </div>
+              ${renderListingSource(displayDevice)}
+              ${renderEvidence(displayDevice)}
               ${preferenceCopy ? `<p class="story-subnote">${escapeHtml(preferenceCopy)}</p>` : ""}
               ${optionalFitCopy ? `<p class="story-subnote">${escapeHtml(optionalFitCopy)}</p>` : ""}
               ${sdCardCopy ? `<p class="story-subnote">${escapeHtml(sdCardCopy)}</p>` : ""}
@@ -4915,7 +2369,7 @@
           ${renderStoryMetricCard("Experience Fit", formatFitScore(experiencePercent), analysis.accuracy.summary)}
           ${renderStoryMetricCard("Confidence", analysis.confidence.label, analysis.confidence.summary)}
           ${renderStoryMetricCard("Recommended RAM", `${analysis.performance.recommendedRam}GB`, buildRamExplanation(analysis.performance))}
-          ${renderStoryMetricCard("Minimum RAM", `${analysis.performance.minimumRam}GB`, "This is the lowest tier that still makes sense.")}
+          ${renderStoryMetricCard("Minimum RAM", `${formatRamAmount(analysis.performance.minimumRam)}`, "This is the lowest tier that still makes sense.")}
               ${renderStoryMetricCard("Expected Storage", formatSize(analysis.storage.expectedAverage), buildStorageNote(analysis.storage))}
               ${renderStoryMetricCard("Comfortable Upper", formatSize(analysis.storage.comfortableUpper), `${formatSize(analysis.storage.minimumLikely)} is the likely minimum.`)}
         </section>
@@ -4941,7 +2395,7 @@
             </div>
             <div class="story-meter-grid">
               ${renderStoryMeterCard("Performance headroom", performancePercent, `The device clears a ${getComputeFloorLabel(analysis.performance.computeFloorRank).toLowerCase()} requirement.`)}
-              ${renderStoryMeterCard("RAM fit", ramPercent, `Target is ${analysis.performance.recommendedRam}GB. Minimum acceptable is ${analysis.performance.minimumRam}GB.`)}
+              ${renderStoryMeterCard("RAM fit", ramPercent, `Target is ${analysis.performance.recommendedRam}GB. Minimum acceptable is ${formatRamAmount(analysis.performance.minimumRam)}.`)}
               ${renderStoryMeterCard("Storage comfort", storagePercent, `Comfort target is ${formatSize(analysis.storage.comfortableUpper)} and the current storage pool is ${formatSize(getDeviceStoragePool(displayDevice, analysis.storage))}.`)}
               ${renderStoryMeterCard("Experience fit", experiencePercent, analysis.accuracy.summary)}
             </div>
@@ -5032,14 +2486,17 @@
           ["Best Fit", context.recommendedTitle],
           ["Experience Fit", formatFitScore((getExperienceFitBreakdown(context.displayDevice, analysis.accuracy).total / FIT_SCORE_WEIGHTS.experience) * 100)],
           ["Confidence", analysis.confidence.label],
-          ["Price", context.priceLabel],
+          ["Price (USD)", context.priceLabel],
+          ["Listing", getListingNote(context.displayDevice)],
           ["Recommended RAM", `${analysis.performance.recommendedRam}GB`],
-          ["Minimum RAM", `${analysis.performance.minimumRam}GB`],
+          ["Minimum RAM", `${formatRamAmount(analysis.performance.minimumRam)}`],
           ["Expected Storage", formatSize(analysis.storage.expectedAverage)],
           ["Comfortable Upper", formatSize(analysis.storage.comfortableUpper)],
           ["Performance Floor", getComputeFloorLabel(analysis.performance.computeFloorRank)],
           [renderInfoLabel("Performance Score", FIT_SCORE_INFO), formatFitScore(context.recommendedCandidate.score), true]
         ])}
+        ${renderListingSource(context.displayDevice)}
+        ${renderEvidence(context.displayDevice)}
         ${renderSimpleTerminalSection("Alternative Paths", [
           ["Budget Alternative", analysis.scoring.budgetAlternative ? analysis.scoring.budgetAlternative.device.name : "None"],
           ["Future Proof Option", analysis.scoring.futureProofOption ? analysis.scoring.futureProofOption.device.name : "None"],
@@ -5147,7 +2604,22 @@
     return notes;
   }
 
+  function playabilityWarning(candidate) {
+    const entries = candidate?.compatibility.entries || [];
+    if (entries.some(entry => entry.id === "pc") && getComparisonClass(candidate.device) !== "windows-handheld") {
+      return "No native PC fit here. Check game support through a compatibility layer or streaming before buying.";
+    }
+    const limited = entries.filter(entry => entry.playability.limited);
+    const unknown = entries.filter(entry => !entry.playability.grade);
+    return [
+      limited.length ? "Expect limitations on " + formatJoinedList(limited.map(entry => entry.name)) + "." : "",
+      unknown.length ? "Hardware estimate only for " + formatJoinedList(unknown.map(entry => entry.name)) + "." : ""
+    ].filter(Boolean).join(" ");
+  }
+
   function buildRecommendedBody(analysis, recommendedCandidate) {
+    const warning = playabilityWarning(recommendedCandidate);
+    if (warning) return warning + " Check the playability table and reports for your games.";
     const systemSummary = analysis.headlineSystems.join(", ");
     const storageSummary = `your expected storage lands around ${formatSize(analysis.storage.expectedAverage)}`;
     const ramSummary = `the recommended RAM tier is ${analysis.performance.recommendedRam}GB`;
@@ -5163,8 +2635,11 @@
 
   function buildStoryHeadline(analysis, recommendedCandidate, displayDevice) {
     if (analysis.keepCurrent && analysis.currentComparison) {
-      return `${displayDevice.name} already matches your real library well enough. The tool does not see a strong reason to spend more unless you want a different shape or extra headroom on purpose.`;
+      return "The available evidence gives little reason to replace " + displayDevice.name + ".";
     }
+
+    const warning = playabilityWarning(recommendedCandidate);
+    if (warning) return "Check game compatibility before buying " + recommendedCandidate.device.name + ".";
 
     if (state.useCaseLane !== "any") {
       if (analysis.fitModel === "retro-lite") {
@@ -5175,7 +2650,7 @@
     }
 
     if (analysis.scoring.preferenceApplied && analysis.scoring.preferenceReason) {
-      return `${recommendedCandidate.device.name} clears the hard requirements and your preference mix helped decide the final pick.`;
+      return analysis.scoring.preferenceReason;
     }
 
     if (analysis.accuracy.primarySignals.length) {
@@ -5360,16 +2835,19 @@
             <span class="story-choice-label">Current</span>
             <h4>${escapeHtml(formatDeviceDisplayName(comparison.currentDevice))}</h4>
             <div class="story-chip-row">
-              <span class="story-chip">${comparison.currentDevice.ram}GB RAM</span>
-              <span class="story-chip">${formatSize(comparison.currentDevice.storage)} storage</span>
+              ${renderMarketTags(comparison.currentDevice)}
+              <span class="story-chip">${formatRamCapacity(comparison.currentDevice)} RAM</span>
+              <span class="story-chip">${formatDeviceStorage(comparison.currentDevice)}</span>
             </div>
+            ${renderEvidence(comparison.currentDevice)}
           </article>
           <article class="story-choice-card story-choice-card-accent">
             <span class="story-choice-label">Recommended</span>
             <h4>${escapeHtml(formatDeviceDisplayName(comparison.recommendedDevice))}</h4>
             <div class="story-chip-row">
-              <span class="story-chip">${comparison.recommendedDevice.ram}GB RAM</span>
-              <span class="story-chip">${formatSize(comparison.recommendedDevice.storage)} storage</span>
+              ${renderMarketTags(comparison.recommendedDevice)}
+              <span class="story-chip">${formatRamCapacity(comparison.recommendedDevice)} RAM</span>
+              <span class="story-chip">${formatDeviceStorage(comparison.recommendedDevice)}</span>
             </div>
           </article>
         </div>
@@ -5388,12 +2866,15 @@
         <span class="story-choice-label">${escapeHtml(title)}</span>
         <h4>${escapeHtml(formatDeviceDisplayName(candidate.device))}</h4>
         <div class="story-chip-row">
-          <span class="story-chip story-chip-accent">${candidate.device.ram}GB RAM</span>
-          <span class="story-chip">${formatSize(candidate.device.storage)} storage</span>
+          <span class="story-chip story-chip-accent">${formatRamCapacity(candidate.device)} RAM</span>
+          <span class="story-chip">${formatDeviceStorage(candidate.device)}</span>
           ${candidate.device.storageSpec ? `<span class="story-chip">${escapeHtml(candidate.device.storageSpec)}</span>` : ""}
           ${renderDeviceFeatureChips(candidate.device, 1)}
+          ${renderMarketTags(candidate.device)}
           ${candidate.device.preOrder ? `<span class="story-chip">Pre-order</span>` : ""}
         </div>
+        ${renderListingSource(candidate.device)}
+        ${renderEvidence(candidate.device)}
         <p class="story-choice-copy">${escapeHtml(subtitle)}</p>
         <div class="story-list compact-story-list">
           ${candidate.strengths.slice(0, 2).map((item) => `<div>${escapeHtml(item)}</div>`).join("")}
@@ -5412,12 +2893,14 @@
           </div>
         <h4>${escapeHtml(formatDeviceDisplayName(candidate.device))}</h4>
         <div class="story-chip-row">
-          <span class="story-chip">${candidate.device.ram}GB RAM</span>
-          <span class="story-chip">${formatSize(candidate.device.storage)} storage</span>
+          <span class="story-chip">${formatRamCapacity(candidate.device)} RAM</span>
+          <span class="story-chip">${formatDeviceStorage(candidate.device)}</span>
           ${candidate.device.storageSpec ? `<span class="story-chip">${escapeHtml(candidate.device.storageSpec)}</span>` : ""}
           ${renderDeviceFeatureChips(candidate.device, 1)}
+          ${renderMarketTags(candidate.device)}
           ${candidate.device.preOrder ? `<span class="story-chip">Pre-order</span>` : ""}
         </div>
+        ${renderListingSource(candidate.device)}
         <p class="story-rank-copy">${escapeHtml(candidate.strengths[0] || "Solid overall fit.")}</p>
       </article>
     `;
@@ -5427,7 +2910,8 @@
     const recommendedTier = RULES.getTierByRank(performance.recommendedRamRank);
     const minimumTier = RULES.getTierByRank(performance.minimumRamRank);
     const recommendedRamLabel = formatRamTierLabel(performance.recommendedRamRank, performance.fitModel);
-    const minimumRamLabel = formatRamTierLabel(performance.minimumRamRank, performance.fitModel);
+    const minimumRamLabel = formatRamAmount(performance.minimumRam);
+    if (performance.minimumRam < 1) return "Some dedicated retro handhelds run these systems with 128 MB. The recommended target leaves room for other software.";
     if (performance.fitModel === "retro-lite") {
       if (performance.recommendedRamRank === performance.minimumRamRank) {
         return `${recommendedRamLabel} is the honest fit for this lighter retro lane. The tool is using a lower RAM model here because these handhelds are SD first and not built around Android style multitasking.`;
@@ -5448,7 +2932,7 @@
       return "This run is using the lighter retro storage model. It assumes Linux style overhead, smaller app needs, and much more SD first storage behavior than the Android side of the pool.";
     }
 
-    const maxCurrentStorage = Math.max(...recommendableDevices.map((device) => device.storage));
+    const maxCurrentStorage = Math.max(...getRecommendationDevicePool().map((device) => device.storage));
     if (storage.comfortableUpper > maxCurrentStorage) {
       return storage.sdCardSizeGb
         ? "Your comfortable upper estimate is larger than the biggest current internal option, so this assumes removable storage is part of the plan."
@@ -5473,7 +2957,7 @@
 
     lines.push(selectedSystemText);
     lines.push(`The storage model points to ${formatSize(analysis.storage.expectedAverage)} as the expected average and ${formatSize(analysis.storage.comfortableUpper)} as the comfortable upper range.`);
-    lines.push(`The RAM model lands on ${analysis.performance.recommendedRam}GB, with ${analysis.performance.minimumRam}GB as the minimum acceptable tier.`);
+    lines.push(`The RAM model lands on ${analysis.performance.recommendedRam}GB, with ${formatRamAmount(analysis.performance.minimumRam)} as the minimum acceptable tier.`);
     if (analysis.fitModel === "retro-lite") {
       lines.push("This library stays in the lighter retro fit model, so RAM and storage checks are scaled for SD first retro handhelds instead of heavier Android overhead.");
     }
@@ -5484,7 +2968,7 @@
       if (state.formFactor !== "no-preference") {
         lines.push(`${getUseCaseLaneName(state.useCaseLane)} is active, but ${formatFormFactorLabel(state.formFactor).toLowerCase()} stays a hard pool filter when it is selected.`);
       } else {
-        lines.push(`${getUseCaseLaneName(state.useCaseLane)} is active, so the live pool is filtered to that lane first.`);
+        lines.push(`${getUseCaseLaneName(state.useCaseLane)} is active, so the catalog is filtered to that lane first.`);
       }
     }
     if (analysis.storage.sdCardSizeGb) {
@@ -5539,7 +3023,7 @@
   function buildBumpedSection(analysis) {
     const bumpNames = analysis.performance.bumpReasons.map((entry) => entry.name);
     const recommendedTier = formatRamTierLabel(analysis.performance.recommendedRamRank, analysis.performance.fitModel);
-    const minimumTier = formatRamTierLabel(analysis.performance.minimumRamRank, analysis.performance.fitModel);
+    const minimumTier = formatRamAmount(analysis.performance.minimumRam);
 
     if (!bumpNames.length && !analysis.performance.futureProofBump) {
       return "";
@@ -5608,8 +3092,8 @@
             <h3>${escapeHtml(title)}</h3>
             <div class="tag-row">
               <span class="tag is-accent">${escapeHtml(formatDeviceDisplayName(candidate.device))}</span>
-              <span class="tag">${candidate.device.ram}GB RAM</span>
-              <span class="tag">${formatSize(candidate.device.storage)} storage</span>
+              <span class="tag">${formatRamCapacity(candidate.device)} RAM</span>
+              <span class="tag">${formatDeviceStorage(candidate.device)}</span>
             </div>
           </div>
         </div>
@@ -5629,7 +3113,7 @@
           <div>
             <h3>${escapeHtml(formatDeviceDisplayName(candidate.device))}</h3>
             <div class="mini-meta">
-              <span class="mini-tag">${candidate.device.ram}GB</span>
+              <span class="mini-tag">${formatRamCapacity(candidate.device)}</span>
               <span class="mini-tag">${formatSize(candidate.device.storage)}</span>
             </div>
           </div>
@@ -5643,31 +3127,15 @@
     `;
   }
 
-  function getBudgetAlternative(recommended, pool) {
-    if (!pool.length) {
-      return recommended;
-    }
-
-    const sorted = [...pool].sort((left, right) => {
-      const leftPrice = getValidPrice(left.device) ?? Number.MAX_SAFE_INTEGER;
-      const rightPrice = getValidPrice(right.device) ?? Number.MAX_SAFE_INTEGER;
-      if (leftPrice !== rightPrice) {
-        return leftPrice - rightPrice;
-      }
-      return right.rankScore - left.rankScore;
-    });
-
-    return sorted.find((candidate) => !recommended || candidate.device.id !== recommended.device.id) || sorted[0];
-  }
-
   function getRecommendationDevicePool() {
     return getRecommendationDevicePoolFor(state.useCaseLane, state.formFactor);
   }
 
-  function getRecommendationDevicePoolFor(useCaseLaneId, formFactor) {
+  function getRecommendationDevicePoolFor(useCaseLaneId, formFactor, includeUsed = state?.includeUsed) {
+    const devices = includeUsed ? combinedDevices : recommendableDevices;
     let pool = useCaseLaneId === "any"
-      ? recommendableDevices
-      : recommendableDevices.filter((device) => getDeviceUseCaseLane(device) === useCaseLaneId);
+      ? devices
+      : devices.filter((device) => getDeviceUseCaseLane(device) === useCaseLaneId);
 
     if (formFactor && formFactor !== "no-preference") {
       const laneMatches = pool.filter((device) => device.formFactor === formFactor);
@@ -5675,20 +3143,10 @@
         return laneMatches;
       }
 
-      const globalMatches = recommendableDevices.filter((device) => device.formFactor === formFactor);
+      const globalMatches = devices.filter((device) => device.formFactor === formFactor);
       if (globalMatches.length) {
         return globalMatches;
       }
-    }
-
-    return pool;
-  }
-
-  function getVisibleRecommendationPool() {
-    let pool = getRecommendationDevicePoolFor(state.useCaseLane, state.formFactor);
-
-    if (state.brandPreference !== "any") {
-      pool = pool.filter((device) => getDeviceBrandId(device) === state.brandPreference);
     }
 
     return pool;
@@ -5727,58 +3185,26 @@
     return selectedLane ? selectedLane.name : "Selected lane";
   }
 
-  function getPreferredBrandOptions(useCaseLaneId, formFactor) {
+  function getPreferredBrandOptions(useCaseLaneId, formFactor, includeUsed) {
     const preferredLaneId = useCaseLaneId || (state ? state.useCaseLane : RULES.appDefaults.useCaseLane);
     const preferredFormFactor = formFactor || (state ? state.formFactor : RULES.appDefaults.formFactor);
     const liveBrandIds = new Set(
-      getRecommendationDevicePoolFor(preferredLaneId, preferredFormFactor)
+      getRecommendationDevicePoolFor(preferredLaneId, preferredFormFactor, includeUsed)
         .map((device) => getDeviceBrandId(device))
     );
     return (RULES.brands || []).filter((brand) => liveBrandIds.has(brand.id));
   }
 
   function updatePreferencePoolNote() {
-    if (!elements.preferencePoolNote) {
-      return;
-    }
-
-    const visiblePool = getVisibleRecommendationPool();
-    if (!visiblePool.length) {
-      elements.preferencePoolNote.hidden = true;
-      elements.preferencePoolNote.textContent = "";
-      return;
-    }
-
-    const brandIds = [...new Set(visiblePool.map((device) => getDeviceBrandId(device)))];
-    const deviceCount = visiblePool.length;
-    const brandCount = brandIds.length;
-    const filterParts = [];
-
-    if (state.useCaseLane !== "any") {
-      filterParts.push(getUseCaseLaneName(state.useCaseLane));
-    }
-
-    if (state.formFactor !== "no-preference") {
-      filterParts.push(formatFormFactorLabel(state.formFactor));
-    }
-
-    if (state.brandPreference !== "any") {
-      filterParts.push(getBrandName(state.brandPreference));
-    }
-
-    let message = `Matching your filters: ${deviceCount} device${deviceCount === 1 ? "" : "s"} across ${brandCount} brand${brandCount === 1 ? "" : "s"}.`;
-
-    if (filterParts.length) {
-      message += ` Active filters: ${filterParts.join(", ")}.`;
-    }
-
-    if (state.brandPreference === "any" && brandCount <= 4) {
-      message += ` Brands in play: ${brandIds.map((brandId) => getBrandName(brandId)).join(", ")}.`;
-    }
-
+    const matches = (device) =>
+      (state.useCaseLane === "any" || getDeviceUseCaseLane(device) === state.useCaseLane)
+      && (state.formFactor === "no-preference" || device.formFactor === state.formFactor)
+      && (state.brandPreference === "any" || getDeviceBrandId(device) === state.brandPreference);
+    const live = recommendableDevices.filter(matches).length;
+    const used = usedDevices.filter(matches).length;
+    elements.resaleWarning.hidden = !state.includeUsed;
     elements.preferencePoolNote.hidden = false;
-    elements.preferencePoolNote.textContent = message;
-    elements.preferencePoolNote.classList.toggle("is-warning", deviceCount <= 2);
+    elements.preferencePoolNote.textContent = "Live stock " + live + " | Used Market " + used;
   }
 
   function getOwnedDeviceOptions(brandId) {
@@ -5786,16 +3212,12 @@
       return [];
     }
 
-    if (brandId === "ayn") {
-      return DEVICES
-        .filter((device) => getDeviceBrandId(device) === "ayn")
-        .map((device) => ({
-          id: device.id,
-          name: device.name
-        }));
-    }
-
-    return ownedDevicesByBrand[brandId] ? [...ownedDevicesByBrand[brandId]] : [];
+    const models = DEVICES
+      .filter((device) => getDeviceBrandId(device) === brandId)
+      .map(({ id, name }) => ({ id, name }));
+    // Preserve ownership-only fallback IDs and put each brand's Other entry last.
+    return dedupeEntriesById([...models, ...(ownedDevicesByBrand[brandId] || [])])
+      .sort((a, b) => Number(a.id.endsWith("-other")) - Number(b.id.endsWith("-other")));
   }
 
   function getOwnedDeviceById(brandId, deviceId) {
@@ -5857,13 +3279,107 @@
     return labels[compareClass] || "Mixed";
   }
 
+  function formatRamCapacity(device) {
+    return formatRamAmount(device.ram);
+  }
+
+  function formatRamAmount(gb) {
+    return gb < 1 ? `${Math.round(gb * 1024)}MB` : `${gb}GB`;
+  }
+
+  function formatDeviceStorage(device) {
+    return `${formatSize(device.storage)} ${device.cardStorage ? "card" : "storage"}`;
+  }
+
+  function initResearch() {
+    const brand = document.getElementById("researchBrand");
+    const model = document.getElementById("researchDevice");
+    const content = document.getElementById("researchContent");
+    const profiles = [...DEVICES, ...snapshot.future.filter((item) => !item.id && !DEVICES.some(
+      (device) => device.brand === item.brand && device.name === item.name
+    ))];
+    populateBrandSelect(brand, "Select a company");
+    function updateModels() {
+      content.replaceChildren();
+      model.disabled = !brand.value;
+      model.replaceChildren(new Option(brand.value ? "Select a device" : "Select a company first", ""));
+      const devices = profiles.filter((item) => item.brand === brand.value)
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      for (const device of devices) model.add(new Option(device.name, device.id || device.storeUrl));
+    }
+    brand.addEventListener("change", updateModels);
+    model.addEventListener("change", () => {
+      const device = profiles.find((item) => (item.id || item.storeUrl) === model.value);
+      content.innerHTML = device ? renderEvidence(device, true) : "";
+    });
+    updateModels();
+  }
+
+  function renderResaleExample() {
+    const item = snapshot.resaleExample;
+    const price = usdFormatter.format(item.askingUsd);
+    const difference = usdFormatter.format(item.newUsd - item.askingUsd);
+    return resaleWarning + " On " + item.checkedOn + ', an <a href="' + escapeHtml(item.url)
+      + '" target="_blank" rel="noopener noreferrer">open-box ' + escapeHtml(item.olderLabel) + '</a> was listed at '
+      + price + '. A <a href="' + escapeHtml(item.newUrl)
+      + '" target="_blank" rel="noopener noreferrer">new Odin 3 Base</a> was '
+      + usdFormatter.format(item.newUsd) + ', just ' + difference + ' more before shipping and tax.';
+  }
+
+  function visibleUsedOffer(device) {
+    return state.includeUsed || state.ownsDevice === "yes" || state.mode === "compated"
+      ? snapshot.used[device.id] : null;
+  }
+
+  function renderMarketTags(device) {
+    if (!device) return "";
+    const tags = [];
+    if (device.available) tags.push("Still available");
+    if (visibleUsedOffer(device)) tags.push("Used Market");
+    if (!tags.length) tags.push(device.storeStatus || "Availability unknown");
+    return tags.map((tag) => '<span class="story-chip">' + escapeHtml(tag) + '</span>').join(" ");
+  }
+
+  function showSelectionStatus(element, device) {
+    element.hidden = !device;
+    element.innerHTML = renderMarketTags(device) + " " + escapeHtml(getPoolAccuracyNote(device) || "");
+  }
+
+  function getListingNote(device) {
+    if (device.usedOffer) return "Used Market, asking price checked " + snapshot.checkedOn + ". " + resaleWarning;
+    const retail = device.storeStatus
+      ? device.storeStatus + ", " + device.storeCheckedOn
+      : "No verified store listing";
+    const used = visibleUsedOffer(device);
+    return used
+      ? retail + ". Used Market asking price " + usdFormatter.format(used.priceUsd) + ". " + resaleWarning
+      : retail;
+  }
+
+  function renderListingSource(device) {
+    const retail = deviceMap.get(device.id) || device;
+    const used = visibleUsedOffer(device);
+    const links = [];
+    if (retail.storeUrl && (!device.usedOffer || retail.available)) {
+      links.push('<a href="' + escapeHtml(retail.storeUrl) + '" target="_blank" rel="noopener noreferrer">Official source'
+        + (retail.available ? " " + escapeHtml(getComparisonPriceLabel(retail)) : "") + "</a>");
+    }
+    if (used) {
+      links.push('<a href="' + escapeHtml(used.url) + '" target="_blank" rel="noopener noreferrer">Used Market '
+        + usdFormatter.format(used.priceUsd) + "</a>");
+    }
+    if (!links.length) return "";
+    return '<p class="story-choice-copy">Checked ' + snapshot.checkedOn + '. ' + links.join(" | ") + '</p>'
+      + (used ? '<p class="hint-text">' + resaleWarning + '</p>' : "");
+  }
+
   function getComparisonPriceLabel(device) {
     const price = getValidPrice(device);
     if (price !== null) {
       return usdFormatter.format(price);
     }
 
-    return device && livePoolDeviceIds.has(device.id) ? "Price unavailable" : "No live price";
+    return device?.familyFromUsd ? `Family from ${usdFormatter.format(device.familyFromUsd)}` : "Price unavailable";
   }
 
   function getResolvedDeviceSelection(brandId, deviceId) {
@@ -5912,19 +3428,26 @@
   }
 
   function getPoolAccuracyNote(device) {
+    if (device?.storeStatus && !device.available && !snapshot.used[device.id]) {
+      const estimate = device.specConfidence === "documented" ? "" : " Some specs are missing or estimated.";
+      return `${device.name}, ${getListingNote(device)}. Comparison only.${estimate}`;
+    }
+    if (device?.specConfidence === "profile") {
+      return `${device.name} uses estimated specifications.`;
+    }
     if (!device || device.inLivePool) {
       return "";
     }
 
     if (device.estimatedProfile) {
-      return `${device.name} is not in the live pool. This compare uses collected profile data and data could be incorrect.`;
+      return `${device.name} is not in the catalog. This compare uses collected profile data and data could be incorrect.`;
     }
 
     if (device.catalogGenerated) {
-      return `${device.name} is not in the live pool. This compare uses collected sheet data and data could be incorrect.`;
+      return `${device.name} is comparison only. Check Device research for sources and missing specs.`;
     }
 
-    return `${device.name} is not in the live pool. Current data could be incorrect.`;
+    return `${device.name} is not in the catalog. Current data could be incorrect.`;
   }
 
   function getCurrentComparisonDevice() {
@@ -5970,179 +3493,13 @@
 
     if (!currentDevice.inLivePool) {
       if (currentDevice.catalogGenerated) {
-        return `Current handheld noted: ${getOwnedDeviceLabel()}. It is outside the live pool, so this uses collected sheet data and current data could be incorrect.`;
+        return `Current handheld noted: ${getOwnedDeviceLabel()}. It is outside the catalog, so this uses collected sheet data and current data could be incorrect.`;
       }
 
-      return `Current handheld noted: ${getOwnedDeviceLabel()}. It is outside the live pool, so current data could be incorrect.`;
+      return `Current handheld noted: ${getOwnedDeviceLabel()}. It is outside the catalog, so current data could be incorrect.`;
     }
 
     return "";
-  }
-
-  function getSdOvershootPenalty(device, storage, performance) {
-    if (!storage.sdCardSizeGb || device.storage < storage.internalCoreNeed) {
-      return 0;
-    }
-
-    const baselineInternalTarget = Math.max(128, Math.ceil(storage.internalCoreNeed / 64) * 64);
-    const overshoot = Math.max(0, device.storage - baselineInternalTarget);
-    const lowDemandProfile = performance.computeFloorRank <= 2 && performance.recommendedRam <= 12;
-    const scale = lowDemandProfile ? 1.15 : 0.7;
-
-    return Math.min(18, Math.round((overshoot / 128) * 3 * scale));
-  }
-
-  function selectRecommendedCandidate(pool, fallbackPool) {
-    const baseline = pool[0] || null;
-    if (!baseline) {
-      return {
-        candidate: baseline,
-        preferenceApplied: false,
-        reason: ""
-      };
-    }
-
-    let candidate = baseline;
-    let preferenceApplied = false;
-    let reason = "";
-    let workingPool = pool;
-    const minimumFallbackPool = fallbackPool && fallbackPool.length ? fallbackPool : pool;
-
-    if (state.brandPreference !== "any") {
-      let preferredBrandCandidates = pool.filter((entry) => getDeviceBrandId(entry.device) === state.brandPreference);
-      let usedMinimumBrandFallback = false;
-
-      if (!preferredBrandCandidates.length) {
-        preferredBrandCandidates = minimumFallbackPool.filter((entry) => {
-          return getDeviceBrandId(entry.device) === state.brandPreference
-            && entry.meetsMinimumCore;
-        });
-        usedMinimumBrandFallback = preferredBrandCandidates.length > 0;
-      }
-
-      const preferredBrandTop = preferredBrandCandidates[0] || null;
-
-      if (preferredBrandTop && preferredBrandTop.device.id !== candidate.device.id) {
-        const brandOverrideWindow = getBrandOverrideWindow(usedMinimumBrandFallback);
-        if (preferredBrandTop.score >= candidate.score - brandOverrideWindow) {
-          candidate = preferredBrandTop;
-          workingPool = preferredBrandCandidates;
-          preferenceApplied = true;
-          reason = usedMinimumBrandFallback
-            ? `${getBrandName(state.brandPreference)} preference kept the final pick on ${preferredBrandTop.device.name} because it still clears the minimum fit without forcing a jump to ${baseline.device.name}.`
-            : `${getBrandName(state.brandPreference)} preference tipped the final pick toward ${preferredBrandTop.device.name} over ${baseline.device.name}.`;
-        }
-      } else if (preferredBrandTop) {
-        workingPool = preferredBrandCandidates;
-      }
-    }
-
-    if (state.formFactor !== "no-preference") {
-      const preferredFormCandidates = workingPool.filter((entry) => entry.device.formFactor === state.formFactor);
-      const preferredFormTop = preferredFormCandidates[0] || null;
-
-      if (preferredFormTop && preferredFormTop.device.id !== candidate.device.id) {
-        const formOverrideWindow = getFormFactorOverrideWindow();
-        if (preferredFormTop.score >= candidate.score - formOverrideWindow) {
-          const previousName = candidate.device.name;
-          const previousReason = reason;
-          candidate = preferredFormTop;
-          preferenceApplied = true;
-          reason = previousReason
-            ? `${previousReason} ${formatFormFactorLabel(state.formFactor)} preference then pushed the final pick to ${preferredFormTop.device.name}.`
-            : `${formatFormFactorLabel(state.formFactor)} preference tipped the final pick toward ${preferredFormTop.device.name} over ${previousName}.`;
-        }
-      }
-    }
-
-    return {
-      candidate,
-      preferenceApplied,
-      reason
-    };
-  }
-
-  function buildTopCandidates(recommended, pool) {
-    const candidates = [];
-
-    if (recommended) {
-      candidates.push(recommended);
-    }
-
-    pool.forEach((candidate) => {
-      const exists = candidates.some((item) => item.device.id === candidate.device.id);
-      if (!exists && candidates.length < 3) {
-        candidates.push(candidate);
-      }
-    });
-
-    return candidates.slice(0, 3);
-  }
-
-  function getOptionalFit(recommended, pool) {
-    if (!pool.length) {
-      return null;
-    }
-
-    const sorted = [...pool].sort((left, right) => {
-      const leftPrice = getValidPrice(left.device) ?? Number.MAX_SAFE_INTEGER;
-      const rightPrice = getValidPrice(right.device) ?? Number.MAX_SAFE_INTEGER;
-      if (leftPrice !== rightPrice) {
-        return leftPrice - rightPrice;
-      }
-
-      return right.rankScore - left.rankScore;
-    });
-
-    return sorted.find((candidate) => !recommended || candidate.device.id !== recommended.device.id) || null;
-  }
-
-  function getDeviceStoragePool(device, storage) {
-    return device.storage + (storage.sdCardSizeGb || 0);
-  }
-
-  function getFutureProofOption(recommended, pool, computeFloorRank) {
-    if (!pool.length) {
-      return recommended;
-    }
-
-    const sorted = [...pool].sort((left, right) => {
-      const leftValue = (left.device.computeRank * 100) + (left.device.ram * 5) + left.device.storage;
-      const rightValue = (right.device.computeRank * 100) + (right.device.ram * 5) + right.device.storage;
-
-      if (leftValue !== rightValue) {
-        return rightValue - leftValue;
-      }
-
-      return right.rankScore - left.rankScore;
-    });
-
-    const futureProof = sorted.find((candidate) => candidate.device.computeRank >= computeFloorRank && (!recommended || candidate.device.id !== recommended.device.id));
-    return futureProof || sorted[0];
-  }
-
-  function getBrandOverrideWindow(usedMinimumBrandFallback) {
-    if (state.brandPreference !== "any") {
-      return usedMinimumBrandFallback ? 34 : 24;
-    }
-
-    return 0;
-  }
-
-  function getFormFactorOverrideWindow() {
-    if (state.formFactor === "clamshell") {
-      return 14;
-    }
-
-    if (state.formFactor === "vertical") {
-      return 12;
-    }
-
-    if (state.formFactor === "horizontal") {
-      return 12;
-    }
-
-    return 0;
   }
 
   function formatFormFactorLabel(formFactor) {
@@ -6245,7 +3602,7 @@
       return `${getUseCaseLaneName(state.useCaseLane)} does not honestly cover ${formatJoinedList(analysis.laneSupport.blocked)}. Pick a stronger lane or remove those systems.`;
     }
 
-    return "No supported recommendation was found from the current live pool for these inputs.";
+    return "No supported recommendation was found from the current catalog for these inputs.";
   }
 
   function createEmptyScoring() {
@@ -6544,35 +3901,9 @@
     return traits;
   }
 
-  function getHardwareSourceTrust(device) {
-    if (!device) {
-      return 0.55;
-    }
-
-    if (device.specConfidence === "profile") {
-      return 0.55;
-    }
-
-    if (device.catalogSource === "official") {
-      return 0.92;
-    }
-
-    if (device.catalogSource === "collected") {
-      return 0.76;
-    }
-
-    return 0.98;
-  }
-
-  function getSourceFreshness(sourceCheckedOn, sourceTrust) {
-    if (!sourceCheckedOn) {
-      return sourceTrust >= 0.9 ? 0.72 : 0.56;
-    }
-
-    const parsed = Date.parse(sourceCheckedOn);
-    if (!Number.isFinite(parsed)) {
-      return sourceTrust >= 0.9 ? 0.72 : 0.56;
-    }
+  function getSourceFreshness(sourceCheckedOn) {
+    const parsed = Date.parse(sourceCheckedOn || "");
+    if (!Number.isFinite(parsed)) return 0;
 
     const ageDays = Math.max(0, (Date.now() - parsed) / 86400000);
     return RULES.clamp(1 - (ageDays / 540), 0.45, 1);
@@ -6824,14 +4155,6 @@
       };
     }
 
-    const osFamily = getDeviceOsFamily(device);
-    if (osFamily === "Windows") {
-      return {
-        known: true,
-        value: true
-      };
-    }
-
     return {
       known: false,
       value: null
@@ -7003,17 +4326,9 @@
       }
     }
 
-    const sourceTrust = getHardwareSourceTrust(device);
-    const sourceFreshness = getSourceFreshness(device.sourceCheckedOn, sourceTrust);
-    if (sourceTrust < 0.7) {
-      software -= 0.08;
-    }
-
-    if (sourceFreshness < 0.7) {
-      software -= 0.05;
-    }
-
-    const hardwareCoverage = RULES.clamp(fieldCount / 10, 0, 1);
+    // Missing citations lower confidence, not software quality or hardware fit.
+    const sourceFreshness = getSourceFreshness(device.sourceCheckedOn);
+    const hardwareCoverage = device.evidence?.coverage || 0;
     return {
       bigScreen: RULES.clamp(bigScreen, 0, 1),
       retroScreen: RULES.clamp(retroScreen, 0, 1),
@@ -7027,9 +4342,8 @@
       touchKnown: touchData.known,
       hardwareFieldCount: fieldCount,
       hardwareCoverage,
-      sourceTrust,
       sourceFreshness,
-      hardwareBlend: RULES.clamp(hardwareCoverage * sourceTrust, 0, 1),
+      hardwareBlend: RULES.clamp(fieldCount / 10, 0, 1),
       sourceCheckedOn: device.sourceCheckedOn || null
     };
   }
@@ -7067,6 +4381,7 @@
     }
 
     Object.assign(traits, DEVICE_TRAIT_OVERRIDES[device.id] || {});
+    if (typeof device.touchscreen === "boolean") traits.touch = device.touchscreen;
 
     return {
       ...traits,
@@ -7074,8 +4389,7 @@
       touch: Boolean(traits.touch),
       hardwareCoverage: hardwareTraits ? hardwareTraits.hardwareCoverage : 0,
       hardwareFieldCount: hardwareTraits ? hardwareTraits.hardwareFieldCount : 0,
-      sourceTrust: hardwareTraits ? hardwareTraits.sourceTrust : getHardwareSourceTrust(device),
-      sourceFreshness: hardwareTraits ? hardwareTraits.sourceFreshness : getSourceFreshness(device.sourceCheckedOn, getHardwareSourceTrust(device)),
+      sourceFreshness: hardwareTraits ? hardwareTraits.sourceFreshness : getSourceFreshness(device.sourceCheckedOn),
       hardwareBlend: hardwareTraits ? hardwareTraits.hardwareBlend : 0,
       sourceCheckedOn: hardwareTraits ? hardwareTraits.sourceCheckedOn : (device.sourceCheckedOn || null)
     };
@@ -7324,6 +4638,8 @@
   function getSystemTouchCompatibilityRatio(device, profile) {
     const touchData = getTouchscreenData(device);
 
+    if (!touchData.known && ["required", "prefer"].includes(profile.touchNeed)) return 0.5;
+
     if (profile.touchNeed === "required") {
       return touchData.value ? 1 : 0.12;
     }
@@ -7411,7 +4727,8 @@
     const formFactorRatio = getSystemFormFactorCompatibilityRatio(device, profile);
     const softwareRatio = getSystemSoftwareCompatibilityRatio(traits, profile);
     const portabilityRatio = getScalarFitRatio(traits.portability, profile.portabilityTarget);
-    const ratio = profile.formFactorNeed
+    const playability = window.Playability.get(device.id, entry.id);
+    const hardwareRatio = profile.formFactorNeed
       ? RULES.clamp(
         (screenRatio * 0.24)
         + (controlsRatio * 0.22)
@@ -7441,7 +4758,8 @@
       formFactorRatio,
       softwareRatio,
       portabilityRatio,
-      ratio,
+      playability,
+      ratio: hardwareRatio * playability.factor,
       weight: getCompatibilityEntryWeight(entry),
       formFactorRelevant: Boolean(profile.formFactorNeed)
     };
@@ -7702,8 +5020,8 @@
     if (currentDevice && !currentDevice.inLivePool) {
       score -= 4;
       notes.push(currentDevice.specConfidence === "profile"
-        ? "Current device comparison still uses a collected profile because that device is outside the live pool."
-        : "Current device comparison uses collected sheet data because that device is outside the live pool.");
+        ? "Current device comparison still uses a collected profile because that device is outside the catalog."
+        : "Current device comparison uses collected sheet data because that device is outside the catalog.");
     }
 
     if (!experimentalSystems.length && breakdown.length <= 3) {
@@ -7714,16 +5032,16 @@
       score += 2;
     }
 
-    if (recommendedTraits && recommendedTraits.hardwareCoverage >= 0.72 && recommendedTraits.sourceTrust >= 0.9 && recommendedTraits.sourceFreshness >= 0.9) {
+    if (recommendedTraits && recommendedTraits.hardwareCoverage >= 0.72 && recommendedTraits.sourceFreshness >= 0.9) {
       score += 3;
     } else if (recommendedTraits && recommendedTraits.hardwareCoverage < 0.42) {
       score -= 6;
-      notes.push(`${recommendedCandidate.device.name} still uses lighter hardware detail than the newest catalog entries.`);
+      notes.push(`${recommendedCandidate.device.name} has sources for fewer than half of the hardware categories.`);
     }
 
     if (recommendedTraits && recommendedTraits.sourceFreshness < 0.75) {
       score -= 3;
-      notes.push(`${recommendedCandidate.device.name} uses older checked data than the newest refreshed listings.`);
+      notes.push(`${recommendedCandidate.device.name} has older or undated hardware details.`);
     }
 
     if (recommendedCompatibility && recommendedCompatibility.ratio >= 0.82) {
@@ -7739,13 +5057,21 @@
       score -= 2;
     }
 
+    const warning = playabilityWarning(recommendedCandidate);
+    if (warning) {
+      score = Math.min(score, 65);
+      notes.unshift(warning);
+    } else if (recommendedCompatibility?.entries.some(entry => !entry.playability.review)) {
+      score = Math.min(score, 80);
+      notes.unshift("Some playability grades rely on community estimates without an independent game test.");
+    }
     score = RULES.clamp(score - (accuracy.confidenceRisk * 10), 40, 96);
 
     return {
       score,
       label: buildConfidenceLabel(score),
       notes: notes.slice(0, 3),
-      summary: notes[0] || "Inputs line up well with the current live pool, so confidence stays solid for this result."
+      summary: notes[0] || "Inputs line up well with the current catalog, so confidence stays solid for this result."
     };
   }
 
@@ -7758,15 +5084,15 @@
     if (!leftDevice.inLivePool) {
       score -= 10;
       notes.push(leftDevice.specConfidence === "profile"
-        ? `${leftDevice.name} is outside the live pool and uses a collected profile estimate.`
-        : `${leftDevice.name} is outside the live pool and uses collected sheet data.`);
+        ? `${leftDevice.name} is outside the catalog and uses a collected profile estimate.`
+        : `${leftDevice.name} is outside the catalog and uses collected sheet data.`);
     }
 
     if (!rightDevice.inLivePool) {
       score -= 10;
       notes.push(rightDevice.specConfidence === "profile"
-        ? `${rightDevice.name} is outside the live pool and uses a collected profile estimate.`
-        : `${rightDevice.name} is outside the live pool and uses collected sheet data.`);
+        ? `${rightDevice.name} is outside the catalog and uses a collected profile estimate.`
+        : `${rightDevice.name} is outside the catalog and uses collected sheet data.`);
     }
 
     if (differentLane) {
@@ -7776,12 +5102,12 @@
 
     if (leftTraits && leftTraits.hardwareCoverage < 0.42) {
       score -= 5;
-      notes.push(`${leftDevice.name} still uses lighter hardware detail than the newest catalog entries.`);
+      notes.push(`${leftDevice.name} has sources for fewer than half of the hardware categories.`);
     }
 
     if (rightTraits && rightTraits.hardwareCoverage < 0.42) {
       score -= 5;
-      notes.push(`${rightDevice.name} still uses lighter hardware detail than the newest catalog entries.`);
+      notes.push(`${rightDevice.name} has sources for fewer than half of the hardware categories.`);
     }
 
     if (leftTraits && leftTraits.sourceFreshness < 0.75) {
@@ -7832,6 +5158,7 @@
   }
 
   function formatDeviceControlLabel(device) {
+    if (device.stickType) return device.stickType + " sticks";
     if (device.hallSticks && device.analogTriggers) {
       return "Hall sticks + analog";
     }
@@ -8003,6 +5330,8 @@
       format: state.format,
       mode: state.mode,
       ownsDevice: state.ownsDevice,
+      includeUsed: state.includeUsed,
+      showFuture: state.showFuture,
       currentBrand: state.currentBrand,
       currentDeviceId: state.currentDeviceId,
       compareLeftBrand: state.compareLeftBrand,
@@ -8086,10 +5415,13 @@ Total = ${scoreBreakdown.total}/100`;
         `Verdict: ${analysis.verdict}`,
         `Confidence: ${analysis.confidence.label}`,
         `Left Device: ${analysis.leftDevice.name}`,
+        `Left listing: ${getListingNote(analysis.leftDevice)}`,
         `Right Device: ${analysis.rightDevice.name}`,
+        `Right listing: ${getListingNote(analysis.rightDevice)}`,
         ""
       ];
 
+      lines.push(...exportEvidence(analysis.leftDevice), ...exportEvidence(analysis.rightDevice));
       lines.push("Paper Specs");
       analysis.metrics.forEach((metric) => {
         lines.push(`- ${metric.label}: ${metric.leftValue} vs ${metric.rightValue}`);
@@ -8126,8 +5458,11 @@ Total = ${scoreBreakdown.total}/100`;
     lines.push("");
     lines.push(`Recommended Device: ${analysis.keepCurrent && analysis.currentComparison ? `Keep your current ${formatDeviceDisplayName(analysis.currentComparison.currentDevice)}` : formatDeviceDisplayName(recommendedCandidate.device)}`);
     lines.push(`Confidence: ${analysis.confidence.label}`);
-    lines.push(`Local Price: ${getRecommendedPriceLabel(analysis, recommendedCandidate.device)}`);
-    lines.push(`Estimated RAM Need: ${analysis.performance.recommendedRam}GB recommended, ${analysis.performance.minimumRam}GB minimum acceptable`);
+    lines.push(`Price (USD): ${getRecommendedPriceLabel(analysis, recommendedCandidate.device)}`);
+    if (!analysis.keepCurrent) {
+      lines.push(`Listing: ${getListingNote(recommendedCandidate.device)}`, recommendedCandidate.device.storeUrl);
+    }
+    lines.push(`Estimated RAM Need: ${analysis.performance.recommendedRam}GB recommended, ${formatRamAmount(analysis.performance.minimumRam)} minimum acceptable`);
     lines.push(`Estimated Storage Need: ${formatSize(analysis.storage.minimumLikely)} minimum likely, ${formatSize(analysis.storage.expectedAverage)} expected average, ${formatSize(analysis.storage.comfortableUpper)} comfortable upper`);
     if (analysis.ownershipNote) {
       lines.push(`Current Handheld: ${getOwnedDeviceLabel()}`);
@@ -8166,6 +5501,8 @@ Total = ${scoreBreakdown.total}/100`;
     lines.push(`Budget Alternative: ${analysis.scoring.budgetAlternative ? formatDeviceDisplayName(analysis.scoring.budgetAlternative.device) : "None"}`);
     lines.push(`Future Proof Option: ${analysis.scoring.futureProofOption ? formatDeviceDisplayName(analysis.scoring.futureProofOption.device) : "None"}`);
     lines.push(...currentSection);
+    lines.push(...exportEvidence(recommendedCandidate.device));
+    if (analysis.currentComparison) lines.push(...exportEvidence(analysis.currentComparison.currentDevice));
 
     return lines.join("\n");
   }
@@ -8340,7 +5677,7 @@ Total = ${scoreBreakdown.total}/100`;
       return "Price not set";
     }
 
-    return usdFormatter.format(device.priceUsd);
+    return (device.usedOffer ? "Used " : "") + usdFormatter.format(device.priceUsd);
   }
 
   function getRecommendedPriceLabel(analysis, device) {
@@ -8356,6 +5693,7 @@ Total = ${scoreBreakdown.total}/100`;
       return "Your current device already fits this setup, so the tool does not see a needed new purchase.";
     }
 
+    if (device.usedOffer) return "Used Market asking price checked " + snapshot.checkedOn + ". " + resaleWarning;
     const brandName = getBrandName(getDeviceBrandId(device));
     const batchStorageNote = hasCurrentStoreStorageChange(device)
       ? ` Current ${device.currentBatchLabel} listing shows ${device.storageSpec} instead of the earlier ${device.priorStorageSpec} spec. On paper that is slower, but for most people the practical hit is mostly installs, transfers, and other large file work. Emulator and game performance are usually affected much less than people are making it sound.`

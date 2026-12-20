@@ -23,15 +23,13 @@ The goal is simple. Pick what you actually play, estimate the storage you really
 - Shows a best fit, cheaper alternatives, and future proof options
 - Explains when an upgrade is probably not worth it
 
-## Included Files
+## Playability
 
-- `index.html`
-- `changelog.html`
-- `styles.css`
-- `app.js`
-- `devices.js`
-- `systems.js`
-- `rules.js`
+Open **Device research** and expand **Playability by system** for any handheld. Selected systems appear first. The [coverage report](PLAYABILITY.md) lists review and owner samples by model and explains how grades affect recommendations. Blank cells mean the evidence is missing.
+
+## Project Files
+
+Browse the [handheld catalog and sources](CATALOG.md), [file tree](INDEX.md#file-tree), [device update guide](INDEX.md#device-updates) or [code map](INDEX.md#code-map).
 
 ## Run It Locally
 
@@ -51,5 +49,9 @@ http://localhost:8000
 
 - The tool uses local config files for supported devices and systems
 - It is meant to be honest, not just push the most expensive model
-- The live recommendation pool currently covers official AYN, Retroid, ANBERNIC, AYANEO, Powkiddy, and Miyoo handhelds
+- The [December 2026 store review](CATALOG.md) covers 17 brands. Live stock counts eligible store listings. Used Market counts configurations with a recorded resale offer. A device can appear in both.
+- Select **Include used market** to rank used offers alongside new ones. Sellers can inflate asking prices. Compare [recent sales and new prices](CATALOG.md#used-market) before buying.
+- Open **Device research** in the footer to look up any model. Results and exports use the same four sections, **Company | User Reports | Hardware Reports | Other**. Earlier profiles may contain estimates. Owner reports never affect scores.
+- Select **Show Future Devices** to see published specifications and manufacturer links separately from purchase results.
+- Prices are USD snapshots. Stock and shipping vary by region. Announced models, backorders and uncertain listings are excluded from purchase recommendations.
 - Xbox and PS3 are still very early use cases and should not be the only reason to buy a device

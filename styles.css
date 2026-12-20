@@ -1963,6 +1963,108 @@ body:not([data-format="simple"]) .section-summary {
   background: var(--panel-strong);
 }
 
+.hardware-details {
+  margin: 12px 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hardware-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.grade-table {
+  margin-block: 1rem;
+}
+
+.grade-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.grade-table th,
+.grade-table td {
+  padding: 0.38rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.grade-table th:first-child {
+  text-align: left;
+  width: 40%;
+}
+
+.grade-table tbody th {
+  font-weight: 500;
+}
+
+.hardware-details dl {
+  margin: 0;
+}
+
+.hardware-details dl > div {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+.hardware-details dt {
+  font-weight: 600;
+}
+
+.hardware-details dd {
+  margin: 2px 0 0;
+}
+
+.hardware-details small {
+  display: block;
+  margin-top: 3px;
+}
+
+.hardware-details h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+#resaleWarning a,
+.hardware-details a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.toggle-row + .toggle-row,
+#futureDevices {
+  margin-top: 12px;
+}
+
+#futureList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#futureList li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  line-height: 1.5;
+}
+
+#futureList a,
+.story-choice-copy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#futureList a,
+#preferencePoolNote {
+  font-weight: 600;
+}
+
 .toggle-row input {
   width: 20px;
   height: 20px;
@@ -3571,7 +3673,6 @@ body:has(.intro:not([hidden])) .theme-picker-block:first-child { display: none; 
 }
 
 .start-actions button { min-height: 50px; font-weight: 700; }
-.start-actions span { margin-left: 14px; font-size: 1.2rem; }
 .results-tools { justify-content: end; margin-bottom: 12px; }
 .results-tools button { padding: 8px 12px; font-size: .9rem; }
 .site-footer {

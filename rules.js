@@ -227,8 +227,6 @@
       { id: "gpd-xd-plus", name: "XD Plus" },
       { id: "gpd-xp", name: "XP" },
       { id: "gpd-xp-plus", name: "XP Plus" },
-      { id: "gpd-micro-pc", name: "MicroPC" },
-      { id: "gpd-micro-pc-2", name: "MicroPC 2" },
       { id: "gpd-win", name: "WIN" },
       { id: "gpd-win-2", name: "WIN 2" },
       { id: "gpd-win-3", name: "WIN 3" },
@@ -243,10 +241,7 @@
       { id: "gpd-other", name: "Other GPD device" }
     ],
     kinhank: [
-      { id: "kinhank-super-console-k", name: "Super Console K" },
-      { id: "kinhank-super-console-x2-pro", name: "Super Console X2 Pro" },
-      { id: "kinhank-super-console-x5-pro", name: "Super Console X5 Pro" },
-      { id: "kinhank-other", name: "Other Kinhank device" }
+      { id: "kinhank-other", name: "Other Kinhank handheld" }
     ],
     "logitech-g": [
       { id: "logitech-g-cloud", name: "G Cloud" },
@@ -285,7 +280,6 @@
       { id: "onexplayer-other", name: "Other ONEXPLAYER device" }
     ],
     powkiddy: [
-      { id: "powkiddy-a12", name: "A12" },
       { id: "powkiddy-rgb10", name: "RGB10" },
       { id: "powkiddy-rgb10-max", name: "RGB10 Max" },
       { id: "powkiddy-rgb10-max-2", name: "RGB10 Max 2" },
@@ -295,7 +289,6 @@
       { id: "powkiddy-rgb20-pro", name: "RGB20 Pro" },
       { id: "powkiddy-rgb20sx", name: "RGB20SX" },
       { id: "powkiddy-rgb30", name: "RGB30" },
-      { id: "powkiddy-rgb55", name: "RGB55" },
       { id: "powkiddy-x18s", name: "X18S" },
       { id: "powkiddy-x28", name: "X28" },
       { id: "powkiddy-x35s", name: "X35S" },
@@ -385,7 +378,6 @@
       fallback: { compareClass: "windows-handheld", computeRank: 4, ram: 16, storage: 512, formFactor: "horizontal", dualScreen: false },
       profiles: [
         { ids: ["gpd-xd-plus", "gpd-xp", "gpd-xp-plus"], compareClass: "android-retro", computeRank: 2, ram: 4, storage: 128, formFactor: "horizontal", dualScreen: false },
-        { ids: ["gpd-micro-pc", "gpd-micro-pc-2"], compareClass: "windows-handheld", computeRank: 1, ram: 8, storage: 256, formFactor: "horizontal", dualScreen: false },
         { ids: ["gpd-win", "gpd-win-2"], compareClass: "windows-handheld", computeRank: 3, ram: 8, storage: 256, formFactor: "horizontal", dualScreen: false },
         { ids: ["gpd-win-3", "gpd-win-4", "gpd-win-4-2025", "gpd-win-mini", "gpd-win-mini-2025", "gpd-win-max", "gpd-win-max-2", "gpd-win-max-2-2025", "gpd-win-5"], compareClass: "windows-handheld", computeRank: 4, ram: 16, storage: 512, formFactor: "horizontal", dualScreen: false }
       ]
@@ -461,6 +453,8 @@
     format: "default",
     mode: "",
     ownsDevice: "no",
+    includeUsed: false,
+    showFuture: false,
     currentBrand: "",
     currentDeviceId: "",
     compareLeftBrand: "",
