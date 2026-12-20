@@ -2,9 +2,9 @@
 
 [Live Site](https://chimeragaming.github.io/Which2Buy/)
 
-> <img src="./warning.svg" alt="⚠" width="22" height="22" align="center"> **AI-assisted project**
+> <img src="./warning.svg" alt="⚠" width="22" height="22" align="center"> **AI assistance since v2.0**
 >
-> I’m a software engineer and have been writing code since 2009. I use unpaid (Bro i'm so broke...)  AI tools to help design the Which2Buy interface and write and test code.
+> I’m a software developer with over 15 years of experience. I’ve been writing code since 2009, and I do all the coding for Which2Buy myself. Before v2.0, I worked on the project without AI assistance. Starting with v2.0, I use free AI tools to help with research, audit the information and update the writing.
 
 I made this for people trying to figure out which handheld actually makes sense without getting pushed straight to the most expensive option.
 
