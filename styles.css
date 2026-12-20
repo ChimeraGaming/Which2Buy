@@ -1996,7 +1996,7 @@ body:not([data-format="simple"]) .section-summary {
 
 .grade-table th:first-child {
   text-align: left;
-  width: 40%;
+  width: 30%;
 }
 
 .grade-table tbody th {

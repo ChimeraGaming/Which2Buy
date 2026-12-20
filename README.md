@@ -25,7 +25,7 @@ The goal is simple. Pick what you actually play, estimate the storage you really
 
 ## Playability
 
-Open **Device research** and expand **Playability by system** for any handheld. Selected systems appear first. The [coverage report](PLAYABILITY.md) lists review and owner samples by model and explains how grades affect recommendations. Blank cells mean the evidence is missing.
+Open **Device research** and expand **Playability by system** for any handheld. Selected systems appear first. The [coverage report](PLAYABILITY.md) separates gameplay samples, community ratings, pooled session logs and hardware predictions. Check **Other** for the reasoning behind estimates. N/A means the recorded software environment lacks a suitable native workload.
 
 ## Project Files
 

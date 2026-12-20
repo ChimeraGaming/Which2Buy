@@ -9,8 +9,8 @@ window.createResearch = function ({
     const selected = new Set(getState()?.selectedSystems);
     return [...systems].sort((a, b) => Number(selected.has(b.id)) - Number(selected.has(a.id)))
       .map(({ id, name }) => {
-        const { community, review, owner } = get(device.id, id);
-        return [name, community, review, owner];
+        const { community, review, owner, logs, estimate } = get(device.id, id);
+        return [name, community, review, owner, logs ? logs + " log" : estimate];
       });
   }
 
@@ -23,7 +23,9 @@ window.createResearch = function ({
     return `<details class="grade-table">
       <summary>Playability by system</summary>
       <p>${legend} Selected systems appear first. Review and owner grades describe the games sampled. See the reports below for settings and sources.</p>
-      <table><thead><tr><th>System</th><th>Chart</th><th>Review</th><th>Owner</th></tr></thead>
+      <p>Est. is a hardware prediction. N/A means the recorded software lacks a native environment for that workload. See Other for the reasons.</p>
+      ${details(device.id)?.gameNative ? "<p>The PC grade marked log uses pooled GameNative sessions. See User Reports for the test threshold.</p>" : ""}
+      <table><thead><tr><th>System</th><th>Chart</th><th>Review</th><th>Owner</th><th>Est.</th></tr></thead>
       <tbody>${rows}</tbody></table>
     </details>`;
   }
@@ -36,6 +38,26 @@ window.createResearch = function ({
       other.push({
         title: "Community estimate", text: chart.model + " family ratings can include projections. Individual configurations may differ.",
         source: chart.url ? "Handheld Database" : "Handhelds community chart", url: chart.url || sheet, date: checkedOn
+      });
+    }
+    const predictions = new Map();
+    for (const { id, name } of systems) {
+      const { reason, estimate } = get(device.id, id);
+      if (!reason) continue;
+      if (!predictions.has(reason)) predictions.set(reason, []);
+      predictions.get(reason).push(name + " " + estimate);
+    }
+    for (const [reason, grades] of predictions) {
+      other.push({ title: grades.join(", "), text: reason, source: "Hardware estimate" });
+    }
+    if (data.gameNative) {
+      const { model, good, total, through, grade, percent, example, rate, url } = data.gameNative;
+      users.push({
+        title: "PC through GameNative (" + grade + ")",
+        text: `${model} pooled results for 180 days through ${through}. GameNative rated ${good} of ${total} games Great or Works. `
+          + `${percent}% of sessions exceeded one minute at 15 fps or more. For ${example}, only ${rate}% met that threshold. `
+          + "Players often choose lighter games. Memory, settings and drivers vary. These figures do not affect ranking.",
+        source: "GameNative session logs", url, date: checkedOn
       });
     }
     for (const row of [...data.reviews, ...data.owners]) {
@@ -154,7 +176,8 @@ window.createResearch = function ({
   function exportEvidence(device) {
     const lines = ["", device.name + " hardware", evidenceSummary(device)];
     if (device.id && !device.id.endsWith("-other")) {
-      lines.push("", legend, "System | Chart | Review | Owner");
+      lines.push("", legend, "Estimates use hardware. N/A means outside the recorded software environment. Log indicates pooled GameNative sessions.",
+        "System | Chart | Review | Owner | Estimate");
       for (const row of gradeRows(device)) lines.push(row.map(cell => cell || "").join(" | "));
     }
     for (const group of evidenceSections(device)) {

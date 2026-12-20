@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.6.5.2";
+  const APP_VERSION = "v.2.0";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -31,6 +31,7 @@
   const resaleWarning = "Asking prices on eBay and other secondhand sites can be inflated. Check recent sold prices and compare the total with a newer model.";
   const hardware = window.HardwareEvidence;
   const DEVICES = buildDeviceCatalog(window.DevicesData || []);
+  window.Playability.indexHardware(DEVICES);
 
   const systemMap = new Map(SYSTEMS.map((system) => [system.id, system]));
   const deviceMap = new Map(DEVICES.map((device) => [device.id, device]));
@@ -2613,7 +2614,7 @@
     const unknown = entries.filter(entry => !entry.playability.grade);
     return [
       limited.length ? "Expect limitations on " + formatJoinedList(limited.map(entry => entry.name)) + "." : "",
-      unknown.length ? "Hardware estimate only for " + formatJoinedList(unknown.map(entry => entry.name)) + "." : ""
+      unknown.length ? "No broad compatibility grade for " + formatJoinedList(unknown.map(entry => entry.name)) + "." : ""
     ].filter(Boolean).join(" ");
   }
 
@@ -5408,7 +5409,7 @@ Total = ${scoreBreakdown.total}/100`;
   function buildExportText(analysis) {
     if (analysis.mode === "compated") {
       const lines = [
-        "Which Handheld Should I Buy?",
+        "Which Handheld Should I Buy? " + APP_VERSION,
         "",
         "Compare Devices",
         `Headline: ${analysis.headline}`,
@@ -5438,7 +5439,7 @@ Total = ${scoreBreakdown.total}/100`;
 
     const lines = [];
     if (!analysis.scoring.recommended) {
-      lines.push("Which Handheld Should I Buy?");
+      lines.push("Which Handheld Should I Buy? " + APP_VERSION);
       lines.push("");
       lines.push(buildNoSupportedMatchMessage(analysis));
       return lines.join("\n");
@@ -5454,7 +5455,7 @@ Total = ${scoreBreakdown.total}/100`;
       ]
       : [];
 
-    lines.push("Which Handheld Should I Buy?");
+    lines.push("Which Handheld Should I Buy? " + APP_VERSION);
     lines.push("");
     lines.push(`Recommended Device: ${analysis.keepCurrent && analysis.currentComparison ? `Keep your current ${formatDeviceDisplayName(analysis.currentComparison.currentDevice)}` : formatDeviceDisplayName(recommendedCandidate.device)}`);
     lines.push(`Confidence: ${analysis.confidence.label}`);

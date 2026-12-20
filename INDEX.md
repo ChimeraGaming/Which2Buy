@@ -11,7 +11,7 @@ Which2Buy/
 ├── index.html              Forms and release notes
 ├── styles.css              Layout and themes
 ├── app.js                  State, catalog assembly and interface
-├── changelog.html          Older release notes
+├── changelog.html          Standalone release notes
 │
 ├── systems.js              Game systems and sizes
 ├── devices.js              Base handheld models
@@ -21,7 +21,7 @@ Which2Buy/
 ├── playability-data.js     Grades and session sources
 │
 ├── profiles.js             Presets and legacy overrides
-├── playability.js          Grade lookup and score limits
+├── playability.js          Grades, predictions and score limits
 ├── storage.js              Storage and SD estimates
 ├── scoring.js              Ranking and alternatives
 ├── comparison.js           Comparisons and upgrade value
@@ -136,7 +136,7 @@ Search [index.html](index.html) by element ID.
 | Current release notes | `changelogSection` |
 | Roadmap | `roadmapSection` |
 
-The masthead and Canyon Dust styles are near the end of [styles.css](styles.css). The [standalone changelog](changelog.html) contains older releases.
+The masthead and Canyon Dust styles are near the end of [styles.css](styles.css). Keep the [standalone changelog](changelog.html), home page release notes, asset versions and `APP_VERSION` aligned.
 
 ### Application logic
 
@@ -216,6 +216,7 @@ Search [app.js](app.js) unless a row names another file.
 | System requirements | `profiles.js` `SYSTEM_COMPATIBILITY_PROFILES` |
 | Device characteristics | `getDeviceTraitProfile` |
 | Grades and samples | `playability.js` `get`, `research.js` `gradeTable`, `addPlayability` |
+| Hardware predictions | `playability.js` `indexHardware`, `estimate`. GameNative aggregates live in `playability-data.js` and stay outside scoring. |
 | System fit | `getSystemCompatibilityDetails` |
 | Recommendation confidence | `analyzeRecommendationConfidence` |
 | Comparison confidence | `analyzeCompareConfidence` |

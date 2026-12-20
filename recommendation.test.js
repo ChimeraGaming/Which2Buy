@@ -55,11 +55,29 @@ function run() {
     }
   }
 
+  const logged = new Set();
+  for (const sample of data.gameNative) {
+    assert(sample.good >= 0 && sample.good <= sample.total && sample.total > 0);
+    assert(sample.rate >= 0 && sample.rate <= 100 && sample.percent >= 0 && sample.percent <= 100);
+    assert(sample.example && Number.isFinite(Date.parse(sample.through)));
+    assert.equal(new URL(sample.url).origin, "https://gamenative.app");
+    for (const id of sample.ids) {
+      assert(ids.has(id) && !logged.has(id), id);
+      logged.add(id);
+      assert.match(get(id, "pc").logs, /^[BCD]$/);
+      assert.equal(get(id, "pc").grade, null);
+    }
+  }
   const cells = named.flatMap(device => SYSTEMS.map(system => get(device.id, system.id)));
   assert.equal(cells.length, 5221);
   for (const cell of cells) {
     assert(cell.factor > 0 && cell.factor <= 1);
     if (!cell.grade) assert.equal(cell.factor, 1);
+    if (cell.estimate) {
+      assert.match(cell.estimate, /^([ABCDF]|N\/A)$/);
+      assert(cell.reason && !cell.community && !cell.review && !cell.owner && !cell.logs);
+      assert.equal(cell.grade, null);
+    }
     if (cell.grade !== cell.community) assert.equal(cell.grade, cell.review);
   }
   assert.equal(get("thor-lite", "ps2").community, "B");
@@ -67,10 +85,18 @@ function run() {
   assert.equal(get("thor-pro", "xbox").owner, "D");
   assert.equal(get("thor-pro", "xbox").grade, null);
   assert(cells.some(cell => cell.grade !== cell.community && cell.limited));
+  assert.equal(get("rog-ally-z1", "android").estimate, "N/A");
+  assert.equal(get("odin3-max", "pc").logs, "B");
+  assert.equal(get("anbernic-rg-vita-pro", "pc").logs, "D");
+  assert.equal(get("anbernic-rg35xx-h", "sega-cd").owner, "C");
+  assert.equal(get("ayn-other", "pc").estimate, null);
+  const blank = cells.filter(c => !c.owner && !c.review && !c.community && !c.logs && !c.estimate);
+  assert.equal(blank.length, 0, "Check for coverage gaps and update PLAYABILITY.md");
   console.log("Pairs", cells.length, "chart", cells.filter(c => c.community).length,
     "review", cells.filter(c => c.review).length, "owner", cells.filter(c => c.owner).length,
     "direct", cells.filter(c => c.owner || c.review).length,
-    "blank", cells.filter(c => !c.owner && !c.review && !c.community).length);
+    "logs", logged.size, "predicted", cells.filter(c => c.estimate && c.estimate !== "N/A").length,
+    "outside platform", cells.filter(c => c.estimate === "N/A").length, "blank", blank.length);
 
   assert.equal(usedDevices.length, Object.keys(snapshot.used).length);
   assert(!normalizeState({ ...RULES.cloneDefaults(), ownsDevice: "yes", includeUsed: true }).includeUsed);
