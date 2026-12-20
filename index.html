@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A GitHub Pages tool that recommends the best current handheld fit based on your systems, storage needs, performance tier, form factor, and upgrade value.">
   <meta name="twitter:image" content="https://chimeragaming.github.io/Which2Buy/Which2Buy.png">
   <meta name="twitter:image:alt" content="Which Handheld Should I Buy preview image">
-  <link rel="stylesheet" href="styles.css?v=2.0.1">
+  <link rel="stylesheet" href="styles.css?v=2.0.4">
 </head>
 <body data-theme="canyon-dust" data-format="default">
   <div class="theme-atmosphere" aria-hidden="true"></div>
@@ -354,12 +354,19 @@
                 <p class="section-kicker">Step 3</p>
                 <h2>Systems</h2>
               </div>
-              <div id="systemSelector" class="system-selector" aria-live="polite"></div>
+              <div id="systemTags" class="system-tags" role="group" aria-label="Select systems by workload">
+                <span>Tags</span>
+                <button type="button" data-tier="light" aria-pressed="false">Low End</button>
+                <button type="button" data-tier="mid" aria-pressed="false">Medium</button>
+                <button type="button" data-tier="high" aria-pressed="false">High End</button>
+                <button type="button" data-tier="all" aria-pressed="false">All</button>
+                <span id="systemCount" aria-live="polite"></span>
+              </div>
+              <div id="systemSelector" class="system-selector"></div>
               <p id="systemLaneNote" class="hint-text" hidden></p>
               <p class="hint-text">
-                Pick the systems you actually plan to keep installed.<br>
-                PC uses exact sizes instead of averages.<br>
-                Xbox &amp; PS3 are highly alpha stage atm (DO NOT BUY IF YOU ONLY PLAN TO USE THESE)
+                Combine tags or select individual systems. Choose 2D Arcade for classics like Metal Slug and 3D Arcade for NAOMI games like Toy Fighter. Count each game once.
+                PC uses actual install sizes. Xbox and PS3 emulation is experimental.
               </p>
             </section>
 
@@ -409,9 +416,17 @@
                 <span>Lean future proof</span>
               </label>
               <input id="futureProofRange" type="range" min="0" max="100" step="5">
-              <p class="hint-text">
-                Lower values keep the tool strict about buying only what you need. Higher values add more headroom when the fit is close.
-              </p>
+              <label class="toggle-row" for="budgetToggle">
+                <input type="checkbox" id="budgetToggle" aria-controls="budgetField">
+                Enter a budget in USD
+              </label>
+              <div id="budgetField" hidden>
+                <label class="field" for="budgetUsd">
+                  <span>Budget ($ USD)</span>
+                  <input type="number" id="budgetUsd" min="0.01" step="0.01" inputmode="decimal" placeholder="250" aria-describedby="budgetHint">
+                </label>
+              </div>
+              <p id="budgetHint" class="hint-text" aria-live="polite"></p>
             </section>
 
             <section class="section-block advanced-block">
@@ -518,10 +533,14 @@
           <button id="exportButton" class="secondary-button" type="button">Export results</button>
         </div>
         <div class="results-frame">
-          <div class="section-heading compact-heading">
-            <p id="resultsKicker" class="section-kicker">Results</p>
-            <h2 id="resultsTitle">Scorecard</h2>
+          <div class="scorecard-heading compact-heading">
+            <div class="section-heading">
+              <p id="resultsKicker" class="section-kicker">Results</p>
+              <h2 id="resultsTitle">Scorecard</h2>
+            </div>
+            <button id="explainScore" class="primary-button" type="button" aria-expanded="false" aria-controls="scoreExplanation" hidden>I don't know what this means. Explain it to me.</button>
           </div>
+          <p id="scoreExplanation" aria-live="polite" hidden></p>
           <div id="resultsContent" class="results-content">
             <div class="empty-state">
               Pick a few systems and enter your library details to generate a recommendation.
@@ -558,9 +577,11 @@
               <summary>2.0 - Handheld research and recommendations</summary>
               <div class="changelog-group-body changelog-body">
                 <p>December 19, 2026</p>
-                <p>Browse 227 handheld configurations across 23 systems. Compare gameplay reports, session logs and hardware estimates. Each estimate includes a reason.</p>
+                <p>Browse 227 handheld configurations across 24 systems. Compare gameplay reports, session logs and hardware estimates. Each estimate includes a reason.</p>
+                <p>2D Arcade and 3D Arcade now have separate game counts, storage estimates and hardware requirements. Existing Arcade counts stay under 2D Arcade.</p>
                 <p>Check battery life, fan noise, sleep behavior and firmware notes where available. Compare live stock and used listings, or browse future devices separately.</p>
                 <p>Recommendations account for playability limits. Budget alternatives must cost less and preserve graded system performance.</p>
+                <p>Select systems by workload or choose All. Set a USD limit for your main pick. Only the future proof option can exceed it. Use the Scorecard button for a brief explanation.</p>
               </div>
             </details>
 
@@ -1161,18 +1182,18 @@
     </footer>
   </div>
 
-  <script src="systems.js?v=2.0" defer></script>
+  <script src="systems.js?v=2.0.7" defer></script>
   <script src="devices.js?v=2.0" defer></script>
-  <script src="rules.js?v=2.0" defer></script>
+  <script src="rules.js?v=2.0.3" defer></script>
   <script src="catalog.js?v=2.0" defer></script>
   <script src="hardware.js?v=2.0" defer></script>
-  <script src="playability-data.js?v=2.0" defer></script>
-  <script src="playability.js?v=2.0" defer></script>
-  <script src="profiles.js?v=2.0" defer></script>
+  <script src="playability-data.js?v=2.0.7" defer></script>
+  <script src="playability.js?v=2.0.7" defer></script>
+  <script src="profiles.js?v=2.0.7" defer></script>
   <script src="storage.js?v=2.0" defer></script>
-  <script src="scoring.js?v=2.0" defer></script>
+  <script src="scoring.js?v=2.0.4" defer></script>
   <script src="comparison.js?v=2.0" defer></script>
   <script src="research.js?v=2.0" defer></script>
-  <script src="app.js?v=2.0" defer></script>
+  <script src="app.js?v=2.0.7" defer></script>
 </body>
 </html>

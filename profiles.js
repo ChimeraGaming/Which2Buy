@@ -22,7 +22,8 @@
     saturn: { screenBig: 0.46, screenRetro: 0.62, dualScreen: 0, sticks: 0.42, dpad: 0.68, portability: 0.58, battery: 0.52, software: 0.42, touch: 0, confidenceRisk: 0.34 },
     "sega-cd": { screenBig: 0.28, screenRetro: 0.84, dualScreen: 0, sticks: 0.18, dpad: 0.92, portability: 0.76, battery: 0.62, software: 0.14, touch: 0, confidenceRisk: 0.12 },
     genesis: { screenBig: 0.18, screenRetro: 0.95, dualScreen: 0, sticks: 0.12, dpad: 0.96, portability: 0.84, battery: 0.7, software: 0.12, touch: 0, confidenceRisk: 0.08 },
-    arcade: { screenBig: 0.44, screenRetro: 0.6, dualScreen: 0, sticks: 0.52, dpad: 0.68, portability: 0.6, battery: 0.5, software: 0.3, touch: 0, confidenceRisk: 0.28 },
+    arcade: { screenBig: 0.3, screenRetro: 0.9, dualScreen: 0, sticks: 0.2, dpad: 0.95, portability: 0.72, battery: 0.6, software: 0.2, touch: 0, confidenceRisk: 0.14 },
+    "arcade-3d": { screenBig: 0.58, screenRetro: 0.54, dualScreen: 0, sticks: 0.8, dpad: 0.52, portability: 0.48, battery: 0.48, software: 0.55, touch: 0, confidenceRisk: 0.32 },
     android: { screenBig: 0.62, screenRetro: 0.24, dualScreen: 0, sticks: 0.74, dpad: 0.42, portability: 0.44, battery: 0.58, software: 0.62, touch: 0.18, confidenceRisk: 0.26 },
     pc: { screenBig: 0.74, screenRetro: 0.12, dualScreen: 0, sticks: 0.9, dpad: 0.2, portability: 0.24, battery: 0.66, software: 0.82, touch: 0.08, confidenceRisk: 0.38 }
   };
@@ -37,7 +38,8 @@
     n64: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.2, portabilityTarget: 0.66, analogNeed: true },
     dreamcast: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.3, portabilityTarget: 0.58, analogNeed: true },
     saturn: { screenTarget: "retro-balanced", controlTarget: "dpad-balanced", touchNeed: "none", softwareNeed: 0.42, portabilityTarget: 0.58, analogNeed: false },
-    arcade: { screenTarget: "retro-balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.3, portabilityTarget: 0.6, analogNeed: false },
+    arcade: { screenTarget: "retro-balanced", controlTarget: "dpad", touchNeed: "none", softwareNeed: 0.2, portabilityTarget: 0.72, analogNeed: false },
+    "arcade-3d": { screenTarget: "retro-balanced", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.55, portabilityTarget: 0.48, analogNeed: true },
     ds: { screenTarget: "dual", controlTarget: "dpad", touchNeed: "required", softwareNeed: 0.28, portabilityTarget: 0.64, analogNeed: false, formFactorNeed: "clamshell-prefer" },
     "3ds": { screenTarget: "dual-large", controlTarget: "balanced", touchNeed: "required", softwareNeed: 0.72, portabilityTarget: 0.56, analogNeed: true, formFactorNeed: "clamshell-strong" },
     psp: { screenTarget: "wide", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.24, portabilityTarget: 0.72, analogNeed: false },

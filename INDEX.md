@@ -201,7 +201,7 @@ Search [app.js](app.js) unless a row names another file.
 | --- | --- |
 | Filter candidates | `getRecommendationDevicePoolFor` |
 | Weight score factors | `FIT_SCORE_WEIGHTS` |
-| Rank devices | `scoring.js` `scoreDevices` |
+| Rank devices and enforce the USD limit | `scoring.js` `scoreDevices` |
 | Explain the score | `scoring.js` `buildFitScoreBreakdown` |
 | Choose a model | `scoring.js` `selectRecommendedCandidate` |
 | Check upgrade value | `comparison.js` `compareCurrentDevice` |
@@ -241,6 +241,7 @@ Search [app.js](app.js) unless a row names another file.
 | --- | --- |
 | Default snapshot | `renderSnapshot` |
 | Default recommendation | `renderResults` |
+| Short scorecard explanation | `explainScore` |
 | Default comparison | `renderCompareResults` |
 | Simple snapshot | `renderSimpleSnapshot` |
 | Simple recommendation | `renderSimpleResults` |

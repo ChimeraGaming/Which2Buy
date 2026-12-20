@@ -222,6 +222,7 @@ window.PlayabilityData = {
     {"ids":["ayaneo-pocket-vert"],"model":"AYANEO Pocket VERT","good":27,"total":30,"through":"November 22, 2026","percent":82,"url":"https://gamenative.app/will-it-run/ayaneo-pocket-vert/","example":"Stardew Valley","rate":46}
   ],
   reviews: [
+    {"id":"anbernic-rg-sp","grades":{"arcade":"A","arcade-3d":"A"},"note":"The RG SP reviewer reported smooth play in Red Earth on CPS3 and Toy Fighter on NAOMI. These examples do not cover NAOMI 2.","url":"https://gbatemp.net/review/anbernic-rg-sp.2742/"},
     {"id":"anbernic-rg-arc-s","grades":{"arcade":"A"},"note":"The RG ARC review found full speed across Capcom CPS1, CPS2 and CPS3 games.","url":"https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare"},
     {"id":"anbernic-rg-vita-pro","grades":{"vita":"B"},"note":"Gravity Rush ran well in Vita3K with working gyroscope controls.","url":"https://retrohandhelds.gg/anbernic-rg-vita-pro-first-impressions/"},
     {"id":"anbernic-rg351mp","grades":{"arcade":"B"},"note":"Neo Geo and CPS2 worked well in MAME, including the familiar slowdown in Metal Slug.","url":"https://retrohandhelds.gg/rg351mp-review/"},
@@ -354,6 +355,7 @@ window.PlayabilityData = {
     {"id":"onexplayer-x2-mini-pro","grades":{"pc":"A"},"note":"ETA Prime tested SteamOS on the Max 388. Forza Horizon 6 exceeded 90 fps at 1200p High and 30 W without FSR.","url":"https://www.notebookcheck.net/OneXPlayer-X2-Mini-Pro-handheld-console-with-SteamOS-tested-in-AAA-games.1388362.0.html"}
   ],
   owners: [
+    {"id":"retroid-pocket-5","grades":{"arcade-3d":"A"},"note":"A Pocket 5 owner reported 60 fps in Asian Dynamite on NAOMI using Flycast.","url":"https://www.reddit.com/r/retroid/comments/1qo8m8m/retroid_pocket_5_asian_dynamite_aka_dynamite_cop/"},
     {"id":"ayaneo-pocket-s2-pro","grades":{"gamecube":"C"},"note":"A Pro owner reported intermittent failures in Wind Waker, Viewtiful Joe and Mario Sunshine in Dolphin even after changing renderers.","url":"https://www.reddit.com/r/ayaneo/comments/1n5x9h3/pocket_s2_pro_disappointing_so_far/"},
     {"id":"anbernic-rg552","grades":{"android":"B"},"note":"An owner ran Call of Duty Mobile on Low after preloading shaders.","url":"https://www.reddit.com/r/SBCGaming/comments/uuc9y8"},
     {"id":"ayaneo-pocket-ds","grades":{"android":"B"},"note":"The player reported a steady 40 fps in Arknights Endfield in gaming mode, including the laboratory area.","url":"https://note.com/yohta07/n/n33105289a8e8?hl=en"},

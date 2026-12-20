@@ -17,9 +17,21 @@ function run() {
   const named = DEVICES.filter(device => !device.id.endsWith("-other"));
   const ids = new Set(named.map(device => device.id));
   const systems = new Set(SYSTEMS.map(system => system.id));
+  const grouped = ["light", "mid", "high"].flatMap(systemsForTag);
+  assert.equal(grouped.length, systems.size);
+  assert.deepEqual(new Set(grouped), systems);
+  assert.deepEqual(new Set(systemsForTag("all")), systems);
+  const budgetBias = budgetUsd => normalizeState({
+    ...RULES.cloneDefaults(), futureProofBias: 35, useBudget: true, budgetUsd
+  }).futureProofBias;
+  assert.equal(budgetBias(1), 0);
+  assert.equal(budgetBias(10000), 100);
+  assert.equal(budgetBias(null), 35);
   assert.equal(ids.size, 227);
   assert.equal(DEVICES.length, deviceMap.size);
-  assert.equal(systems.size, 23);
+  assert.equal(systems.size, 24);
+  assert(systemsForTag("light").includes("arcade"));
+  assert(systemsForTag("mid").includes("arcade-3d"));
   assert.equal(new Set(data.systems).size, 17);
   for (const system of data.systems) assert(systems.has(system));
   const matches = new Set();
@@ -69,7 +81,12 @@ function run() {
     }
   }
   const cells = named.flatMap(device => SYSTEMS.map(system => get(device.id, system.id)));
-  assert.equal(cells.length, 5221);
+  assert.equal(cells.length, 5448);
+  assert.equal(get("anbernic-rg-sp", "arcade-3d").review, "A");
+  assert.equal(get("retroid-pocket-5", "arcade").owner, "C");
+  assert.equal(get("retroid-pocket-5", "arcade-3d").owner, "A");
+  assert.equal(get("anbernic-rg-vita", "arcade-3d").estimate, "C");
+  assert.equal(get("anbernic-rg-vita", "arcade").estimate, "B");
   for (const cell of cells) {
     assert(cell.factor > 0 && cell.factor <= 1);
     if (!cell.grade) assert.equal(cell.factor, 1);
@@ -119,6 +136,64 @@ function run() {
     assert(output.includes("System | Chart | Review | Owner"));
   }
 
+  const withBudget = (budgetUsd, includeUsed = false) => {
+    state = normalizeState({
+      ...RULES.cloneDefaults(), mode: "recommendation", selectedSystems: ["nes"],
+      systems: { nes: { count: 10 } }, useBudget: true, budgetUsd, includeUsed
+    });
+    return analyzeState();
+  };
+  for (const includeUsed of [false, true]) {
+    const cheapest = Math.min(...withBudget(10000, includeUsed).scoring.scored.map(item => item.device.priceUsd));
+    const exact = withBudget(cheapest, includeUsed);
+    assert.equal(exact.scoring.recommended.device.priceUsd, cheapest);
+    assert(exact.scoring.topCandidates.every(item => item.device.priceUsd <= cheapest));
+    assert(exact.scoring.futureProofOption.device.priceUsd > cheapest);
+    assert.match(buildExportText(exact), /over budget/);
+    assert.equal(explainScore(exact).split("\n").length, 2);
+    const below = withBudget(cheapest - 0.01, includeUsed);
+    assert.equal(below.scoring.recommended, null);
+    assert.equal(below.scoring.topCandidates.length, 0);
+    assert.match(buildExportText(below), /No matching handheld/);
+  }
+
+  state = normalizeState({
+    ...RULES.cloneDefaults(), mode: "recommendation", useBudget: true, budgetUsd: 200,
+    selectedSystems: ["psp", "dreamcast", "arcade"],
+    systems: { psp: { count: 12 }, dreamcast: { count: 8 }, arcade: { count: 35 } }
+  });
+  const example = analyzeState();
+  const explanation = explainScore(example);
+  assert.match(explanation, /\$99\.99 of your \$200/);
+  assert.match(explanation, /RG405M/);
+  assert.match(explanation, /\$20 less/);
+  assert.match(explanation, /PSP, Dreamcast, and 2D Arcade/);
+  assert.doesNotMatch(explanation, /3D Arcade|NAOMI/i);
+  assert.equal(state.systems.arcade.count, 35);
+  assert(!state.selectedSystems.includes("arcade-3d"));
+  assert.doesNotMatch(playabilityWarning(example.scoring.recommended), /No broad compatibility grade/);
+  const arcade = example.scoring.recommended.compatibility.entries.find(entry => entry.id === "arcade");
+  arcade.playability = { grade: "F", limited: true, factor: 0.05 };
+  assert.match(explainScore(example), /Arcade games may not run/);
+
+  function arcadeLibrary(selectedSystems) {
+    state = normalizeState({
+      ...RULES.cloneDefaults(), mode: "recommendation", useBudget: true, budgetUsd: 200,
+      selectedSystems, systems: { arcade: { count: 35 }, "arcade-3d": { count: 10 } }
+    });
+    return analyzeState();
+  }
+  const classic = arcadeLibrary(["arcade"]);
+  const polygon = arcadeLibrary(["arcade-3d"]);
+  const mixed = arcadeLibrary(["arcade", "arcade-3d"]);
+  assert(classic.performance.computeFloorRank < polygon.performance.computeFloorRank);
+  assert.equal(mixed.performance.computeFloorRank, polygon.performance.computeFloorRank);
+  assert.deepEqual(mixed.breakdown.map(item => item.count), [35, 10]);
+  assert(mixed.storage.expectedAverage > classic.storage.expectedAverage);
+  assert.match(explainScore(mixed), /NAOMI 2/);
+  assert.match(buildExportText(mixed), /3D Arcade/);
+  assert(mixed.scoring.recommended.device.priceUsd <= 200);
+
   let cases = 0;
   let used = 0;
   for (const system of SYSTEMS) {
@@ -132,6 +207,9 @@ function run() {
           });
           const analysis = analyzeState();
           const pick = analysis.scoring.recommended;
+          const explanation = explainScore(analysis);
+          assert.equal(explanation.split("\n").length, 2);
+          assert.doesNotMatch(explanation, /undefined|NaN|% match/);
           cases++;
           if (!pick) {
             assert(!analysis.hasActiveLibrary || analysis.laneSupport.blocked.length || !getRecommendationDevicePool().length);

@@ -20,7 +20,9 @@
     { id: "saturn", name: "Saturn", lowGb: 0.4, avgGb: 0.8, highGb: 1.2, performanceTier: "high", performanceWeight: 3.0, dualScreenWeight: 0, retroFocusedSupport: "limited" },
     { id: "sega-cd", name: "Sega CD", lowGb: 0.3, avgGb: 0.5, highGb: 0.7, performanceTier: "light", performanceWeight: 1.1, dualScreenWeight: 0, retroFocusedSupport: "supported" },
     { id: "genesis", name: "Genesis", lowGb: 0.002, avgGb: 0.004, highGb: 0.008, performanceTier: "light", performanceWeight: 1.0, dualScreenWeight: 0, retroFocusedSupport: "supported" },
-    { id: "arcade", name: "Arcade", lowGb: 0.05, avgGb: 0.25, highGb: 1.2, performanceTier: "mid", performanceWeight: 2.4, dualScreenWeight: 0, retroFocusedSupport: "limited" },
+    // Keep the legacy ID for saved libraries and reports about classic arcade games.
+    { id: "arcade", name: "2D Arcade", lowGb: 0.005, avgGb: 0.04, highGb: 0.15, performanceTier: "light", performanceWeight: 1.2, dualScreenWeight: 0, retroFocusedSupport: "supported" },
+    { id: "arcade-3d", name: "3D Arcade", lowGb: 0.05, avgGb: 0.5, highGb: 1.2, performanceTier: "mid", performanceWeight: 2.5, dualScreenWeight: 0, retroFocusedSupport: "limited" },
     { id: "android", name: "Android", lowGb: 0.6, avgGb: 4.0, highGb: 12.0, performanceTier: "high", performanceWeight: 2.9, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     {
       id: "pc",

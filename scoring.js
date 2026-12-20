@@ -103,7 +103,7 @@ window.createScoring = function ({
     const candidateDevices = getRecommendationDevicePool();
     const priceContext = getPriceContext(candidateDevices);
 
-    const scored = candidateDevices.map((device) => {
+    const allScores = candidateDevices.map((device) => {
       const strengths = [];
       const cautions = [];
       let rankScore = 0;
@@ -321,6 +321,12 @@ window.createScoring = function ({
       return right.rankScore - left.rankScore;
     });
 
+    // Apply the ceiling before brand overrides, fallback selection and ranking.
+    const budget = state.useBudget ? state.budgetUsd : null;
+    const scored = budget ? allScores.filter(item =>
+      item.meetsMinimumCore && (getValidPrice(item.device) ?? Infinity) <= budget
+    ) : allScores;
+
     // Prefer a documented fit when one clears the recommended hardware targets.
     const qualified = scored.filter(item => item.meetsRecommendedCore);
     const covered = qualified.filter(item => item.compatibility.entries.every(({ playability }) =>
@@ -336,6 +342,11 @@ window.createScoring = function ({
     );
     const recommended = recommendationSelection.candidate;
     const alternatives = minimumPool.filter(item => item !== recommended && preservesPlayability(item, recommended));
+    const futurePool = budget ? allScores.filter(item => item.meetsMinimumCore && getValidPrice(item.device)
+      && item !== recommended && (!recommended || preservesPlayability(item, recommended))) : alternatives;
+    const futureProofOption = recommended
+      ? getFutureProofOption(recommended, futurePool, performance.computeFloorRank)
+      : futurePool[0] || null;
     const optionalFitPool = alternatives.filter((candidate) => {
       return getDeviceStoragePool(candidate.device, storage) >= storage.expectedAverage
         && candidate.device.storage >= storage.internalCoreNeed
@@ -349,7 +360,9 @@ window.createScoring = function ({
       preferenceReason: recommendationSelection.reason,
       optionalFit: getOptionalFit(recommended, optionalFitPool),
       budgetAlternative: getOptionalFit(recommended, optionalFitPool.filter(item => item.device.priceUsd < recommended.device.priceUsd)),
-      futureProofOption: getFutureProofOption(recommended, alternatives, performance.computeFloorRank),
+      futureProofOption,
+      budget,
+      overBudget: Boolean(budget && futureProofOption && futureProofOption.device.priceUsd > budget),
       topCandidates: buildTopCandidates(recommended, alternatives)
     };
   }

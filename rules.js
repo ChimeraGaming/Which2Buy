@@ -473,6 +473,8 @@
     useSdCard: "no",
     sdCardSizeGb: 512,
     futureProofBias: 50,
+    useBudget: false,
+    budgetUsd: null,
     advancedMode: false,
     selectedSystems: [],
     systems: {},

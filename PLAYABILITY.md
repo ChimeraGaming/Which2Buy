@@ -2,9 +2,9 @@
 
 Checked December 19, 2026. [System totals](#system-totals) | [Handhelds](#handhelds) | [Source records](playability-data.js)
 
-The catalog has **227 named configurations** across 23 systems. Of 5,221 combinations, **308 have gameplay reports** across 132 configurations. Twelve have both review and owner evidence. Another 3,285 have only chart estimates. Generic ownership choices are excluded.
+The catalog has **227 named configurations** across 24 systems. Of 5,448 combinations, **311 have gameplay reports** across 133 configurations. Twelve have both review and owner evidence. Another 3,285 have only chart estimates. Generic ownership choices are excluded.
 
-Of the 1,717 previous gaps, 89 gained a review or user report and 58 more gained pooled PC session evidence. Hardware predictions cover 1,401. The remaining 169 are outside the recorded software environment. Direct verification remains incomplete.
+Hardware predictions cover 1,625 combinations. Another 169 are outside the recorded software environment. Direct verification remains incomplete.
 
 ## Reading the grades
 
@@ -28,7 +28,9 @@ Of the 1,717 previous gaps, 89 gained a review or user report and 58 more gained
 
 **Hardware predictions** are labeled Est. in the app. They only fill otherwise empty combinations. They do not change scores. For charted consoles, [the estimator](playability.js) uses the weakest matching processor grade, capped at B or at C for demanding Android targets. Other cases use processor class, RAM and OS. A modern handheld PC estimate assumes reduced settings. The early Atom WIN and Core m3 WIN 2 have separate limits. Estimated grades can be wrong for a specific title.
 
-- [Sega CD](https://docs.libretro.com/library/genesis_plus_gx/) assumes working firmware and disc audio. [Arcade](https://docs.libretro.com/guides/core-list/) is scoped to classic 2D boards and compatible ROM sets. The RG351MP and RG35XX H reports illustrate how core choice affects results.
+- [Sega CD](https://docs.libretro.com/library/genesis_plus_gx/) assumes working firmware and disc audio. [2D Arcade](https://docs.libretro.com/guides/core-list/) is scoped to classic 2D boards and compatible ROM sets. The RG351MP and RG35XX H reports illustrate how core choice affects results.
+- **3D Arcade** targets NAOMI at native resolution in [Flycast](https://github.com/flyinghead/flycast). NAOMI 2 is more demanding. Modern PC arcade games are excluded. A low compute tier, less than 1 GB of RAM or a D/F Dreamcast chart grade gives a D estimate. High or Enthusiast models with at least 4 GB and an A or missing Dreamcast grade get B. Other estimates are C. These are planning assumptions. Only the two linked game samples are direct evidence.
+- **Recommendations** use a light workload and D-pad preference for 2D, a medium workload and analog controls for 3D. Storage budgets assume 40 MB per 2D game and 500 MB per 3D game on average. Actual sizes vary. Existing `arcade` counts stay in 2D. The new `arcade-3d` count starts at zero.
 - [Vita3K](https://vita3k.org/faq.html), [xemu](https://xemu.app/docs/about/) and [hakuX](https://github.com/rfandango/hakuX/blob/master/README.md) depend on graphics support, emulator build and game. Predictions for Vita and original Xbox are capped at C. The estimates exclude streaming and one-off ports.
 - [GameNative](https://gamenative.app/will-it-run/) aggregates actual PC game sessions on Android. The 42 model reports cover 59 configurations. One has a separate user report too. Matching editions share results where RAM and storage are pooled. The dates in [the data](playability-data.js) end each rolling 180-day window. A session counts after more than one minute at 15 fps or higher. Players often choose lighter titles. Our log grade is B if at least 80% of games with sufficient data were rated Great or Works, C from 50% and D below 50%. These thresholds are editorial. Logs never change scores.
 
@@ -58,10 +60,11 @@ Chart, review, owner and log counts overlap. Hardware predictions and N/A only a
 | Saturn | 204 | 4 | 3 | 0 | 22 | 0 | 0 |
 | Sega CD | 0 | 1 | 10 | 0 | 216 | 0 | 0 |
 | Genesis | 204 | 5 | 1 | 0 | 21 | 0 | 0 |
-| Arcade | 0 | 8 | 9 | 0 | 210 | 0 | 0 |
+| 2D Arcade | 0 | 9 | 9 | 0 | 209 | 0 | 0 |
+| 3D Arcade | 0 | 1 | 1 | 0 | 225 | 0 | 0 |
 | Android | 0 | 19 | 4 | 0 | 85 | 119 | 0 |
 | PC | 0 | 28 | 3 | 59 | 88 | 50 | 0 |
-| **Total** | 3458 | 221 | 99 | 59 | 1401 | 169 | 0 |
+| **Total** | 3458 | 223 | 100 | 59 | 1625 | 169 | 0 |
 
 ## Handhelds
 
@@ -72,7 +75,7 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 
 | Model | Chart | Review | Owner | PC logs | Sessions |
 | --- | ---: | --- | --- | --- | --- |
-| CubeXX | 17 | [N64 C, Dreamcast C, PSP C](https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cubexx-review/) | [Arcade A](https://www.reddit.com/r/ANBERNIC/comments/1gxop52/rg_cube_xx_is_choppy/), [Sega CD B, Genesis B, Saturn C](https://www.reddit.com/r/ANBERNIC/comments/1jml06x) |  |  |
+| CubeXX | 17 | [N64 C, Dreamcast C, PSP C](https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cubexx-review/) | [2D Arcade A](https://www.reddit.com/r/ANBERNIC/comments/1gxop52/rg_cube_xx_is_choppy/), [Sega CD B, Genesis B, Saturn C](https://www.reddit.com/r/ANBERNIC/comments/1jml06x) |  |  |
 | RG 35 | 17 | [N64 C, Dreamcast C](https://retrododo.com/anbernic-rg-35-review/) |  |  |  |
 | RG 476H | 17 | [PSP A, Dreamcast A, N64 A](https://retrohandhelds.gg/anbernic-rg476h-review) |  | [248/311](https://gamenative.app/will-it-run/anbernic-rg-476h/) |  |
 | RG 477M 12GB/256GB | 17 | [GameCube B](https://retrododo.com/anbernic-rg477m-review/) | [Vita C](https://www.reddit.com/r/ANBERNIC/comments/1n1esut/psvita_emulator_on_anbernic/), [GameCube B](https://www.reddit.com/r/ANBERNIC/comments/1rd7v69/could_i_get_some_feedback_from_477m/) | [269/331](https://gamenative.app/will-it-run/anbernic-rg477m/) |  |
@@ -86,15 +89,15 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | RG 55G1 4GB/64GB | 17 |  | [GameCube B, Wii B](https://www.reddit.com/r/ANBERNIC/comments/1yiubhf/the_rg55g1_is_honestly_quite_underrated_mini/) |  |  |
 | RG 55G1 8GB/128GB | 17 |  |  |  |  |
 | RG ARC-D | 17 | [Saturn C](https://gbatemp.net/review/anbernic-rg-arc-d.2415/) |  |  |  |
-| RG ARC-S | 17 | [Arcade A](https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare), [Saturn C](https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare) | [Sega CD B](https://www.reddit.com/r/RG35XX/comments/10vgy08/neogeo_cd_games_working_for_anyone/), [Saturn C](https://www.reddit.com/r/ANBERNIC/comments/1u57066/streets_of_rage_2_on_the_rg_arc_s/) |  |  |
+| RG ARC-S | 17 | [2D Arcade A](https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare), [Saturn C](https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare) | [Sega CD B](https://www.reddit.com/r/RG35XX/comments/10vgy08/neogeo_cd_games_working_for_anyone/), [Saturn C](https://www.reddit.com/r/ANBERNIC/comments/1u57066/streets_of_rage_2_on_the_rg_arc_s/) |  |  |
 | RG Cube | 17 | [Android C](https://gbatemp.net/review/anbernic-rg-cube.2523/), [PS2 B, GameCube B](https://retrohandhelds.gg/anbernic-rg-cube-review) |  | [126/167](https://gamenative.app/will-it-run/anbernic-rgcube/) |  |
 | RG DDS 12GB/256GB | 17 |  |  |  |  |
 | RG DDS 8GB/128GB | 17 | [3DS B](https://www.geeky-gadgets.com/anbernic-rg-dds-console-review/) | [3DS B](https://www.reddit.com/r/ANBERNIC/comments/1yon3o8/my_initial_thoughts_on_rg_dds_vs_the_retroid/) |  |  |
 | RG DS | 17 | [DS B](https://www.androidauthority.com/anbernic-rg-ds-review-3623951/) | [DS B, Dreamcast D](https://www.reddit.com/r/SBCGaming/comments/1poysj3/rg_ds_first_impressions/) |  | [Power and Software](https://www.androidauthority.com/anbernic-rg-ds-review-3623951/) |
 | RG DS Plus | 17 | [N64 C, Dreamcast C, PSP C](https://retrohandhelds.gg/anbernic-rg-ds-plus-review/) |  |  |  |
-| RG Rotate | 17 |  | [Arcade B](https://www.reddit.com/r/SBCGaming/comments/1tiwyct/my_impressions_of_the_anbernic_rg_rotate_metal/) | [63/113](https://gamenative.app/will-it-run/anbernic-rg-rotate/) |  |
+| RG Rotate | 17 |  | [2D Arcade B](https://www.reddit.com/r/SBCGaming/comments/1tiwyct/my_impressions_of_the_anbernic_rg_rotate_metal/) | [63/113](https://gamenative.app/will-it-run/anbernic-rg-rotate/) |  |
 | RG Slide | 17 | [PS2 B](https://retrododo.com/anbernic-rg-slide-review-in-progress-a-psp-go-like-android-handheld/) |  | [210/279](https://gamenative.app/will-it-run/anbernic-rg-slide/) |  |
-| RG SP | 17 |  |  |  |  |
+| RG SP | 17 | [2D Arcade A, 3D Arcade A](https://gbatemp.net/review/anbernic-rg-sp.2742/) |  |  |  |
 | RG VITA | 17 |  |  |  |  |
 | RG VITA Pro | 17 | [Vita B](https://retrohandhelds.gg/anbernic-rg-vita-pro-first-impressions/) | [PS2 C](https://www.reddit.com/r/ANBERNIC/comments/1tjw1we/new_rg_vita_pro_busted_screen/) | [11/42](https://gamenative.app/will-it-run/anbernic-rg-vita-pro/) |  |
 | RG280V | 17 | [PS1 B](https://retrododo.com/rg280v/) |  |  |  |
@@ -103,15 +106,15 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | RG34XX | 17 |  |  |  |  |
 | RG34XXSP | 17 |  |  |  | [Software](https://retrohandhelds.gg/anbernic-rg34xxsp-review/) |
 | RG351M | 17 | [N64 B, PS1 A](https://gbatemp.net/review/anbernic-rg351m.1794/) | [GB / GBC / GBA A](https://www.reddit.com/r/ANBERNIC/comments/1vd5uei/the_rg351m_is_still_my_favorite_handheld_for_gba/) |  |  |
-| RG351MP | 17 | [Arcade B](https://retrohandhelds.gg/rg351mp-review/) | [Sega CD B](https://www.reddit.com/r/RG351/comments/rkyvqy), [PS1 A](https://www.reddit.com/r/SBCGaming/comments/1qfx6mp/is_the_anbernic_rg351mp_still_worth_it_in_2026/) |  |  |
-| RG351P | 17 | [Arcade B](https://retrohandhelds.gg/rg351p-rg351m-review/), [SNES A, Genesis A, GB / GBC / GBA A](https://retrohandhelds.gg/rg351p-rg351m-review/) |  |  | [Power](https://retrohandhelds.gg/rg351p-rg351m-review/) |
+| RG351MP | 17 | [2D Arcade B](https://retrohandhelds.gg/rg351mp-review/) | [Sega CD B](https://www.reddit.com/r/RG351/comments/rkyvqy), [PS1 A](https://www.reddit.com/r/SBCGaming/comments/1qfx6mp/is_the_anbernic_rg351mp_still_worth_it_in_2026/) |  |  |
+| RG351P | 17 | [2D Arcade B](https://retrohandhelds.gg/rg351p-rg351m-review/), [SNES A, Genesis A, GB / GBC / GBA A](https://retrohandhelds.gg/rg351p-rg351m-review/) |  |  | [Power](https://retrohandhelds.gg/rg351p-rg351m-review/) |
 | RG351V | 17 | [Dreamcast D, DS D](https://retrododo.com/rg351v/) | [Sega CD B](https://www.reddit.com/r/rg351v/comments/n1akl4) |  | [Power](https://retrododo.com/rg351v/) |
-| RG353M | 17 | [PSP B](https://retrododo.com/rg353m/) | [Sega CD C](https://www.reddit.com/r/ANBERNIC/comments/zplpqp), [Vita B](https://www.reddit.com/r/ANBERNIC/comments/1n1esut/psvita_emulator_on_anbernic/), [Arcade B](https://www.reddit.com/r/RG353M/comments/18zye1l) |  |  |
+| RG353M | 17 | [PSP B](https://retrododo.com/rg353m/) | [Sega CD C](https://www.reddit.com/r/ANBERNIC/comments/zplpqp), [Vita B](https://www.reddit.com/r/ANBERNIC/comments/1n1esut/psvita_emulator_on_anbernic/), [2D Arcade B](https://www.reddit.com/r/RG353M/comments/18zye1l) |  |  |
 | RG353P | 17 | [N64 A, Dreamcast B, PS1 A, PSP B](https://retrododo.com/anbernic-rg353p/) |  |  | [Power](https://retrododo.com/anbernic-rg353p/) |
 | RG353PS | 17 | [DS B](https://www.timeextension.com/news/2023/06/review-anbernic-rg353ps-decent-emulation-for-under-usd100) |  |  | [Software](https://www.timeextension.com/news/2023/06/review-anbernic-rg353ps-decent-emulation-for-under-usd100) |
 | RG353V | 17 |  |  |  |  |
 | RG353VS | 17 |  |  |  |  |
-| RG35XX | 17 |  | [Arcade C](https://www.reddit.com/r/RG35XX/comments/1aeliks) |  |  |
+| RG35XX | 17 |  | [2D Arcade C](https://www.reddit.com/r/RG35XX/comments/1aeliks) |  |  |
 | RG35XX (2024) | 17 | [PSP C](https://retrohandhelds.gg/anbernic-rg35xx-2024-review/) |  |  |  |
 | RG35XX H | 17 | [Dreamcast C, PSP C, PS1 B](https://www.timeextension.com/reviews/anbernic-rg35xx-h-third-times-a-charm) | [Sega CD C](https://www.reddit.com/r/RG35XX_H/comments/1sssvfz/3_metre_hdmi/) |  |  |
 | RG35XX Plus | 17 | [Dreamcast B](https://retrododo.com/anbernic-rg35xx-plus-review/) | [Sega CD B](https://www.reddit.com/r/RG35XX_Plus/comments/1q0bns3/dont_starve_working_on_the_plus/) |  | [Software](https://retrododo.com/anbernic-rg35xx-plus-review/) |
@@ -121,7 +124,7 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | RG405V | 17 |  |  |  |  |
 | RG406H | 17 | [GameCube B](https://retrohandhelds.gg/anbernic-rg406h-review/) |  | [91/110](https://gamenative.app/will-it-run/anbernic-rg-406h/) | [Power](https://retrohandhelds.gg/anbernic-rg406h-review/) |
 | RG406V | 17 |  | [Sega CD B](https://www.reddit.com/r/ANBERNIC/comments/1i7808h), [Vita C, GameCube B, PS2 B](https://www.reddit.com/r/ANBERNIC/comments/1hvrrnk/406v_experience_from_the_first_two_weeks_and/) | [157/197](https://gamenative.app/will-it-run/anbernic-rg406v/) | [Software](https://retrohandhelds.gg/anbernic-rg406v-review/) |
-| RG40XX H | 17 | [PSP C](https://retrododo.com/anbernic-rg40xx-h-review/) | [Arcade B](https://www.reddit.com/r/ANBERNIC/comments/1wmz6gq/just_flashed_knulli_os_on_my_anbernic_rg40xx_h/) |  |  |
+| RG40XX H | 17 | [PSP C](https://retrododo.com/anbernic-rg40xx-h-review/) | [2D Arcade B](https://www.reddit.com/r/ANBERNIC/comments/1wmz6gq/just_flashed_knulli_os_on_my_anbernic_rg40xx_h/) |  |  |
 | RG40XX V | 17 | [Dreamcast B, N64 B](https://retrododo.com/anbernic-rg40xx-v-review/) |  |  |  |
 | RG505 | 17 |  | [Vita B](https://www.reddit.com/r/SBCGaming/comments/1c9gnsf/getting_the_most_out_of_my_rg505_or_retroid_3/) |  |  |
 | RG552 | 17 | [Sega CD A](https://retrohandhelds.gg/rh-reviews-the-anbernic-rg552/) | [Android B](https://www.reddit.com/r/SBCGaming/comments/uuc9y8) |  | [Power](https://retrohandhelds.gg/rh-reviews-the-anbernic-rg552/) |
@@ -287,13 +290,13 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 
 | Model | Chart | Review | Owner | PC logs | Sessions |
 | --- | ---: | --- | --- | --- | --- |
-| A30 | 17 | [Arcade B](https://www.kelleherbros.com/blog/2025/10/22/miyoo-a30-review), [PS1 B, N64 D, Dreamcast D, PSP D](https://www.kelleherbros.com/blog/2025/10/22/miyoo-a30-review) |  |  |  |
+| A30 | 17 | [2D Arcade B](https://www.kelleherbros.com/blog/2025/10/22/miyoo-a30-review), [PS1 B, N64 D, Dreamcast D, PSP D](https://www.kelleherbros.com/blog/2025/10/22/miyoo-a30-review) |  |  |  |
 | Flip | 17 | [PS1 A, N64 C, Dreamcast C](https://theretrojoypad.blogspot.com/2025/03/miyoo-mini-flip-review.html) |  |  | [Software](https://www.reddit.com/r/SBCGaming/comments/1huaq8v) |
 | Flip V2 (64GB card) | 0 | [PSP C, Saturn C](https://www.timeextension.com/reviews/miyoo-flip-v2-another-great-imitation-of-nintendos-iconic-gba-sp), [NES A, SNES A, GB / GBC / GBA A, PS1 A, N64 B, Dreamcast B](https://handheldgamingcommunity.com/miyooflipv2/) |  |  | [Power and Software](https://www.timeextension.com/reviews/miyoo-flip-v2-another-great-imitation-of-nintendos-iconic-gba-sp) |
 | Mini | 17 |  |  |  |  |
 | Mini Flip (64GB card) | 17 |  |  |  | [Power](https://retrododo.com/miyoo-mini-flip-review/) |
-| Mini Plus | 17 | [Arcade A](https://gbatemp.net/review/miyoo-mini.2271/) | [GB / GBC / GBA B, SNES B, PS1 B](https://www.reddit.com/r/SBCGaming/comments/1ya2n9v/is_the_miyoo_mini_plus_still_good/) |  | [Power](https://gbatemp.net/review/miyoo-mini.2271/) |
-| Mini Plus V3 | 0 | [NES A, SNES A, GB / GBC / GBA A, Genesis A, Arcade A, PS1 A](https://videogame-console-reviews.com/miyoo-mini-plus-v3-review-portable-retro-console-2025) |  |  |  |
+| Mini Plus | 17 | [2D Arcade A](https://gbatemp.net/review/miyoo-mini.2271/) | [GB / GBC / GBA B, SNES B, PS1 B](https://www.reddit.com/r/SBCGaming/comments/1ya2n9v/is_the_miyoo_mini_plus_still_good/) |  | [Power](https://gbatemp.net/review/miyoo-mini.2271/) |
+| Mini Plus V3 | 0 | [NES A, SNES A, GB / GBC / GBA A, Genesis A, 2D Arcade A, PS1 A](https://videogame-console-reviews.com/miyoo-mini-plus-v3-review-portable-retro-console-2025) |  |  |  |
 | Mini V4 | 0 | [NES A, SNES A, Genesis A, GB / GBC / GBA A, PS1 A](https://www.pocketablegaming.com/articles/miyoo/miyoo-mini-v4-review), [DS C](https://www.pocketablegaming.com/articles/miyoo/miyoo-mini-v4-review) |  |  |  |
 
 </details>
@@ -304,7 +307,7 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | Model | Chart | Review | Owner | PC logs | Sessions |
 | --- | ---: | --- | --- | --- | --- |
 | i7 | 17 |  |  |  |  |
-| i7S | 17 | [Arcade B](https://www.gsmarena.com/moqi_i7s-review-1952p4.php) |  |  |  |
+| i7S | 17 | [2D Arcade B](https://www.gsmarena.com/moqi_i7s-review-1952p4.php) |  |  |  |
 
 </details>
 
@@ -340,14 +343,14 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | Model | Chart | Review | Owner | PC logs | Sessions |
 | --- | ---: | --- | --- | --- | --- |
 | RGB10 | 17 |  |  |  |  |
-| RGB10 Max | 17 | [Arcade A](https://retrododo.com/rgb10-max/) |  |  |  |
-| RGB10 Max 2 | 17 |  | [Arcade B](https://forums.overclockers.com.au/threads/powkiddy-rgb10-max2.1321174/) |  |  |
+| RGB10 Max | 17 | [2D Arcade A](https://retrododo.com/rgb10-max/) |  |  |  |
+| RGB10 Max 2 | 17 |  | [2D Arcade B](https://forums.overclockers.com.au/threads/powkiddy-rgb10-max2.1321174/) |  |  |
 | RGB10MAX3 Pro | 17 | [N64 A, Dreamcast A, PSP A](https://retrododo.com/powkiddy-rgb10max3-pro-review/) |  |  |  |
 | RGB10X | 17 |  |  |  |  |
 | RGB20 Pro | 17 | [SNES A](https://www.joeysretrohandhelds.com/reviews/powkiddy-rgb20-pro-review/) |  |  | [Software](https://www.reddit.com/r/SBCGaming/comments/1ji3n8t/rgb20_pro_battery_drain_when_off/) |
 | RGB20S | 17 | [Dreamcast C, N64 C](https://www.timeextension.com/reviews/powkiddy-rgb20s-cheap-design-impressive-performance) |  |  |  |
 | RGB20SX | 17 |  | [Dreamcast B, Saturn B, DS B](https://www.reddit.com/r/PowKiddy/comments/1s7m6y0/rgb20sx_and_darkos/) |  |  |
-| RGB30 | 17 | [DS C, PSP C](https://www.timeextension.com/reviews/powkiddy-rgb30-a-usd90-analogue-pocket-rival-youd-better-believe-it) | [Sega CD B](https://www.reddit.com/r/SBCGaming/comments/173wqvh), [Arcade C](https://www.reddit.com/r/PowKiddy/comments/18umg1q) |  |  |
+| RGB30 | 17 | [DS C, PSP C](https://www.timeextension.com/reviews/powkiddy-rgb30-a-usd90-analogue-pocket-rival-youd-better-believe-it) | [Sega CD B](https://www.reddit.com/r/SBCGaming/comments/173wqvh), [2D Arcade C](https://www.reddit.com/r/PowKiddy/comments/18umg1q) |  |  |
 | Trimui Brick (Powkiddy listing) | 17 |  |  |  | [Software](https://retrohandhelds.gg/trimui-brick-review/) |
 | V10 | 17 | [GB / GBC / GBA B](https://www.joeysretrohandhelds.com/reviews/powkiddy-v10-review/) |  |  |  |
 | V20 | 17 |  |  |  |  |
@@ -378,10 +381,10 @@ Open a brand for gameplay, GameNative and session sources. The chart column coun
 | Pocket 2 | 17 | [Dreamcast C, DS B](https://retrogamecorps.com/2020/10/18/retroid-pocket-2-in-depth-review/) |  |  | [Software](https://retrogamecorps.com/2020/10/18/retroid-pocket-2-in-depth-review/) |
 | Pocket 2+ | 17 | [Android B](https://www.reviewed.com/gaming/content/retroid-pocket-2-plus-review), [GB / GBC / GBA A, PS1 A, SNES A](https://www.reviewed.com/gaming/content/retroid-pocket-2-plus-review) |  |  |  |
 | Pocket 3 | 17 | [Android B](https://retrohandhelds.gg/rh-reviews-the-retroid-pocket-3) |  |  |  |
-| Pocket 3+ | 17 | [PS2 C, GameCube C](https://www.reviewed.com/gaming/content/retroid-pocket-3-plus-review/) | [Android B](https://www.youtube.com/watch?v=XrqAjo2bqrI), [Arcade A](https://www.tgfcer.com/nostalgic-handheld-gaming-a-non-professional-review-of-the-retroid-pocket-3-plus/) | [54/78](https://gamenative.app/will-it-run/retroid-pocket-3-plus/) | [Power](https://www.reviewed.com/gaming/content/retroid-pocket-3-plus-review/) |
+| Pocket 3+ | 17 | [PS2 C, GameCube C](https://www.reviewed.com/gaming/content/retroid-pocket-3-plus-review/) | [Android B](https://www.youtube.com/watch?v=XrqAjo2bqrI), [2D Arcade A](https://www.tgfcer.com/nostalgic-handheld-gaming-a-non-professional-review-of-the-retroid-pocket-3-plus/) | [54/78](https://gamenative.app/will-it-run/retroid-pocket-3-plus/) | [Power](https://www.reviewed.com/gaming/content/retroid-pocket-3-plus-review/) |
 | Pocket 4 | 17 |  |  |  |  |
 | Pocket 4 Pro | 17 | [PS2 B, GameCube B](https://retrododo.com/retroid-pocket-4-pro-review/) | [Android A](https://www.youtube.com/watch?v=AZgrDUydg3o), [Sega CD B](https://www.reddit.com/r/retroid/comments/1hdl3eq), [Xbox B](https://www.reddit.com/r/retroid/comments/1xj2x3f/xbox_on_retroid_pocket_6/), [PS2 B, PS1 A, Dreamcast B, GameCube B](https://www.reddit.com/r/retroid/comments/1sg9t8m/rp4_pro_2_years_later/), [Vita D](https://www.reddit.com/r/vita3k/comments/1qwlzqq/vita3k_much_less_stable_on_rp4_pro/) | [318/517](https://gamenative.app/will-it-run/retroid-pocket-4-pro/) |  |
-| Pocket 5 | 17 | [3DS B, GameCube B, PS2 B, Wii U B, Switch C](https://www.joeysretrohandhelds.com/reviews/retroid-pocket-5-review/) | [Xbox A](https://www.reddit.com/r/retroid/comments/1xfrpic/the_new_releaseoverhaul_of_hakux_has_made_xbox/), [Arcade C](https://www.mediavida.com/foro/hard-soft/consolas-portatiles-retro-712711/42), [Vita B](https://www.reddit.com/r/retroid/comments/1t5dyis/which_ps_vita_games_are_you_playing_which_work/) | [2841/3481](https://gamenative.app/will-it-run/retroid-pocket-5/) | [Power and Software](https://www.joeysretrohandhelds.com/reviews/retroid-pocket-5-review/) |
+| Pocket 5 | 17 | [3DS B, GameCube B, PS2 B, Wii U B, Switch C](https://www.joeysretrohandhelds.com/reviews/retroid-pocket-5-review/) | [3D Arcade A](https://www.reddit.com/r/retroid/comments/1qo8m8m/retroid_pocket_5_asian_dynamite_aka_dynamite_cop/), [Xbox A](https://www.reddit.com/r/retroid/comments/1xfrpic/the_new_releaseoverhaul_of_hakux_has_made_xbox/), [2D Arcade C](https://www.mediavida.com/foro/hard-soft/consolas-portatiles-retro-712711/42), [Vita B](https://www.reddit.com/r/retroid/comments/1t5dyis/which_ps_vita_games_are_you_playing_which_work/) | [2841/3481](https://gamenative.app/will-it-run/retroid-pocket-5/) | [Power and Software](https://www.joeysretrohandhelds.com/reviews/retroid-pocket-5-review/) |
 | Pocket 5 12GB/128GB | 0 |  | [Switch B](https://www.reddit.com/r/retroid/comments/1xtn1n0/retroid_pocket_5_or_6/) | [2841/3481](https://gamenative.app/will-it-run/retroid-pocket-5/) |  |
 | Pocket 6 12GB/128GB | 17 |  | [Xbox D](https://www.reddit.com/r/retroid/comments/1r9b5qs/news_xemu_has_been_ported_to_android_x1_box/) | [4057/4770](https://gamenative.app/will-it-run/retroid-pocket-6/) |  |
 | Pocket 6 8GB/128GB | 17 | [PS2 B](https://retrododo.com/retroid-pocket-6-review/) | [Xbox B](https://www.reddit.com/r/retroid/comments/1xj2x3f/xbox_on_retroid_pocket_6/), [Vita C](https://www.reddit.com/r/retroid/comments/1u4s77x/vita3k_updated_uncharted_golden_abyss_playable/), [Vita C](https://www.reddit.com/r/retroid/comments/1rh5g9r/vita_on_rpg2_or_rp6/) | [4057/4770](https://gamenative.app/will-it-run/retroid-pocket-6/) | [Power](https://www.reddit.com/r/retroid/comments/1rrteye/rp6_charging_separation/), [Power](https://retrododo.com/retroid-pocket-6-review/) |

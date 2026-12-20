@@ -74,6 +74,16 @@ window.Playability = (() => {
     if (system === "arcade") {
       return result(ram < 0.25 ? "C" : "B", "Classic 2D arcade games with a matching core and ROM set. Later 3D boards excluded.");
     }
+    if (system === "arcade-3d") {
+      // NAOMI is related to Dreamcast, but a console grade cannot establish arcade support.
+      const dc = entry.community.dreamcast;
+      const weak = device.computeRank < 2 || ram < 1 || ["D", "F"].includes(dc);
+      const strong = device.computeRank >= 3 && ram >= 4 && (!dc || dc === "A");
+      const scope = "Flycast at native resolution with compatible firmware. NAOMI 2 can be slower. Excludes modern PC arcade games.";
+      if (weak) return result("D", "Limited processing power, memory or Dreamcast performance makes 3D boards difficult. " + scope);
+      if (strong) return result("B", "Higher performance hardware and at least 4GB RAM should suit many NAOMI games. " + scope);
+      return result("C", "Expect mixed results across NAOMI games on this hardware. " + scope);
+    }
     if (system === "sega-cd") {
       return result(ram < 0.25 ? "C" : "B", "Assumes a compatible Sega CD core, correct firmware and disc audio.");
     }

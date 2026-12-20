@@ -433,6 +433,12 @@
     elements.sdCardSizeField = document.getElementById("sdCardSizeField");
     elements.sdCardSizeSelect = document.getElementById("sdCardSizeSelect");
     elements.futureProofRange = document.getElementById("futureProofRange");
+    elements.budgetToggle = document.getElementById("budgetToggle");
+    elements.budgetField = document.getElementById("budgetField");
+    elements.budgetUsd = document.getElementById("budgetUsd");
+    elements.budgetHint = document.getElementById("budgetHint");
+    elements.systemTags = document.getElementById("systemTags");
+    elements.systemCount = document.getElementById("systemCount");
     elements.futureProofLabel = document.getElementById("futureProofLabel");
     elements.advancedModeToggle = document.getElementById("advancedModeToggle");
     elements.advancedPanel = document.getElementById("advancedPanel");
@@ -447,6 +453,8 @@
     elements.roadmapSection = document.getElementById("roadmapSection");
     elements.resultsKicker = document.getElementById("resultsKicker");
     elements.resultsTitle = document.getElementById("resultsTitle");
+    elements.explainScore = document.getElementById("explainScore");
+    elements.scoreExplanation = document.getElementById("scoreExplanation");
     elements.saveStatus = document.getElementById("saveStatus");
     elements.osReserveInput = document.getElementById("osReserveInput");
     elements.appReserveInput = document.getElementById("appReserveInput");
@@ -478,6 +486,8 @@
 
     if (Array.isArray(urlState.selectedSystems)) {
       merged.selectedSystems = urlState.selectedSystems;
+      merged.useBudget = urlState.useBudget === true;
+      merged.budgetUsd = urlState.budgetUsd ?? null;
     } else if (Array.isArray(savedState.selectedSystems)) {
       merged.selectedSystems = savedState.selectedSystems;
     }
@@ -555,7 +565,10 @@
     normalized.touchPreference = validTouchPreferences.has(rawState.touchPreference) ? rawState.touchPreference : normalized.touchPreference;
     normalized.useSdCard = rawState.useSdCard === "yes" ? "yes" : "no";
     normalized.sdCardSizeGb = normalizeSdCardSize(rawState.sdCardSizeGb, normalized.sdCardSizeGb);
-    normalized.futureProofBias = snapRangeValue(rawState.futureProofBias, normalized.futureProofBias);
+    normalized.manualBias = snapRangeValue(rawState.futureProofBias, normalized.futureProofBias);
+    normalized.useBudget = rawState.useBudget === true;
+    normalized.budgetUsd = normalizeBudget(rawState.budgetUsd);
+    normalized.futureProofBias = budgetPreference(normalized).bias;
     normalized.advancedMode = Boolean(rawState.advancedMode);
     normalized.selectedSystems = validSelected;
     normalized.advanced = {
@@ -690,6 +703,8 @@
 
     elements.useCaseLaneSelect.addEventListener("change", (event) => {
       state.useCaseLane = event.target.value;
+      renderSystemSelector();
+      renderSystemCards();
       refreshPurchaseOptions();
     });
 
@@ -788,12 +803,24 @@
     elements.formatSelect.addEventListener("change", (event) => {
       state.format = event.target.value;
       applyFormat();
+      renderSystemSelector();
+      renderSystemCards();
       updateDerivedUi(false);
     });
 
     elements.futureProofRange.addEventListener("input", (event) => {
-      state.futureProofBias = snapRangeValue(event.target.value, state.futureProofBias);
-      elements.futureProofLabel.textContent = RULES.futureProofLabel(state.futureProofBias);
+      state.manualBias = snapRangeValue(event.target.value, state.manualBias);
+      updateDerivedUi(false);
+    });
+
+    elements.budgetToggle.addEventListener("change", () => {
+      state.useBudget = elements.budgetToggle.checked;
+      updateDerivedUi(false);
+      if (state.useBudget) elements.budgetUsd.focus();
+    });
+
+    elements.budgetUsd.addEventListener("input", () => {
+      state.budgetUsd = elements.budgetUsd.validity.valid ? normalizeBudget(elements.budgetUsd.valueAsNumber) : null;
       updateDerivedUi(false);
     });
 
@@ -809,10 +836,19 @@
     elements.cachePerHundredInput.addEventListener("input", () => handleAdvancedInput("cachePerHundredGb", elements.cachePerHundredInput, 0, 32));
     elements.safetyBufferInput.addEventListener("input", () => handleAdvancedInput("safetyBufferPct", elements.safetyBufferInput, 20, 35));
 
+    elements.systemTags.addEventListener("click", event => {
+      const tag = event.target.closest("[data-tier]");
+      if (tag) toggleSystems(systemsForTag(tag.dataset.tier));
+    });
     elements.systemSelector.addEventListener("click", handleSystemToggle);
     elements.systemCards.addEventListener("input", handleSystemCardInput);
     elements.systemCards.addEventListener("click", handleSystemCardClick);
 
+    elements.explainScore.addEventListener("click", () => {
+      const open = elements.scoreExplanation.hidden;
+      elements.scoreExplanation.hidden = !open;
+      elements.explainScore.setAttribute("aria-expanded", String(open));
+    });
     elements.shareButton.addEventListener("click", handleShare);
     elements.exportButton.addEventListener("click", handleExport);
     elements.compareButton.addEventListener("click", () => updateDerivedUi(true));
@@ -969,8 +1005,8 @@
     elements.compareLeftDeviceSelect.value = state.compareLeftDeviceId;
     elements.compareRightDeviceSelect.value = state.compareRightDeviceId;
     elements.sdCardSizeSelect.value = String(state.sdCardSizeGb);
-    elements.futureProofRange.value = String(state.futureProofBias);
-    elements.futureProofLabel.textContent = RULES.futureProofLabel(state.futureProofBias);
+    elements.budgetToggle.checked = state.useBudget;
+    elements.budgetUsd.value = state.budgetUsd ?? "";
     elements.advancedModeToggle.checked = state.advancedMode;
     elements.osReserveInput.value = String(state.advanced.osReserveGb);
     elements.appReserveInput.value = String(state.advanced.appReserveGb);
@@ -1242,6 +1278,29 @@
     updateDerivedUi(false);
   }
 
+  function systemsForTag(tier) {
+    return SYSTEMS.filter(system => tier === "all" || system.performanceTier === tier
+      || (tier === "high" && system.performanceTier === "enthusiast")).map(system => system.id);
+  }
+
+  function toggleSystems(ids) {
+    const selected = new Set(state.selectedSystems);
+    const remove = ids.every(id => selected.has(id));
+    for (const id of ids) {
+      if (remove) {
+        selected.delete(id);
+      } else {
+        selected.add(id);
+        // Keep counts and PC entries if a group is toggled off and back on.
+        state.systems[id] ??= normalizeSystemState(id, {});
+      }
+    }
+    state.selectedSystems = [...selected];
+    renderSystemSelector();
+    renderSystemCards();
+    updateDerivedUi(false);
+  }
+
   function handleSystemToggle(event) {
     const button = event.target.closest("[data-system-toggle]");
     if (!button) {
@@ -1249,25 +1308,8 @@
     }
 
     const systemId = button.getAttribute("data-system-toggle");
-    const system = systemMap.get(systemId);
-    const selectedIndex = state.selectedSystems.indexOf(systemId);
-
-    if (selectedIndex < 0 && system && getSystemLaneSupport(system) === "unsupported") {
-      setStatus(`${system.name} sits outside ${getUseCaseLaneName(state.useCaseLane)}.`);
-      return;
-    }
-
-    if (selectedIndex >= 0) {
-      state.selectedSystems.splice(selectedIndex, 1);
-      delete state.systems[systemId];
-    } else {
-      state.selectedSystems.push(systemId);
-      state.systems[systemId] = normalizeSystemState(systemId, {});
-    }
-
-    renderSystemSelector();
-    renderSystemCards();
-    updateDerivedUi(false);
+    toggleSystems([systemId]);
+    elements.systemSelector.querySelector(`[data-system-toggle="${systemId}"]`)?.focus({ preventScroll: true });
   }
 
   function handleSystemCardInput(event) {
@@ -1369,6 +1411,12 @@
   }
 
   function renderSystemSelector() {
+    const selected = new Set(state.selectedSystems);
+    elements.systemCount.textContent = selected.size + " of " + SYSTEMS.length + " selected";
+    for (const tag of elements.systemTags.querySelectorAll("[data-tier]")) {
+      const ids = systemsForTag(tag.dataset.tier);
+      tag.setAttribute("aria-pressed", String(ids.every(id => selected.has(id))));
+    }
     const chips = SYSTEMS.map((system) => {
       const selectedClass = state.selectedSystems.includes(system.id) ? " is-selected" : "";
       const laneSupport = getSystemLaneSupport(system);
@@ -1376,10 +1424,8 @@
         ? " is-limited"
         : laneSupport === "unsupported" && state.selectedSystems.includes(system.id)
           ? " is-conflict"
-          : laneSupport === "unsupported"
-            ? " is-disabled"
-            : "";
-      return `<button class="system-chip${selectedClass}${supportClass}" type="button" data-system-toggle="${system.id}" data-lane-support="${laneSupport}">${escapeHtml(system.name)}</button>`;
+          : "";
+      return `<button class="system-chip${selectedClass}${supportClass}" type="button" aria-pressed="${selected.has(system.id)}" data-system-toggle="${system.id}" data-lane-support="${laneSupport}">${escapeHtml(system.name)}</button>`;
     }).join("");
 
     if (state.format === "simple") {
@@ -1713,6 +1759,38 @@
     });
   }
 
+  function normalizeBudget(value) {
+    const amount = Number(value);
+    return Number.isFinite(amount) && amount >= 0.01 ? amount : null;
+  }
+
+  function budgetPreference(settings) {
+    const { useBudget, budgetUsd, manualBias, useCaseLane, formFactor, includeUsed } = settings;
+    if (!useBudget || budgetUsd === null) return { bias: manualBias };
+    const { min, max } = getPriceContext(getRecommendationDevicePoolFor(useCaseLane, formFactor, includeUsed));
+    if (!max) return { bias: manualBias };
+    const position = max === min ? 50 : (budgetUsd - min) * 100 / (max - min);
+    return { bias: snapRangeValue(position, manualBias), min, max };
+  }
+
+  function updateBudgetControls() {
+    const { bias, min, max } = budgetPreference(state);
+    state.futureProofBias = bias;
+    elements.budgetField.hidden = !state.useBudget;
+    elements.futureProofRange.disabled = state.useBudget;
+    elements.futureProofRange.value = String(bias);
+    elements.futureProofLabel.textContent = RULES.futureProofLabel(bias);
+    let hint = "Lower values favor price. Higher values favor extra performance and storage.";
+    if (state.useBudget) {
+      hint = state.budgetUsd === null ? "Enter a positive USD amount to set the slider."
+        : !max ? "No prices available for these filters."
+        : min === max ? "Only one price available. Using a balanced preference."
+        : "Slider based on prices from " + usdFormatter.format(min) + " to " + usdFormatter.format(max) + ".";
+      if (state.budgetUsd) hint += " Only the future proof option can exceed " + usdFormatter.format(state.budgetUsd) + ".";
+    }
+    elements.budgetHint.textContent = hint;
+  }
+
   function updateDerivedUi(scrollToResults) {
     if (!state.mode) {
       latestAnalysis = null;
@@ -1723,12 +1801,15 @@
     }
 
     if (state.mode === "compated") {
+      updateScoreExplanation(null);
       latestAnalysis = analyzeCompareMode();
       elements.snapshotCards.innerHTML = "";
       renderCompareResults(latestAnalysis);
     } else {
       updatePreferencePoolNote();
+      updateBudgetControls();
       latestAnalysis = analyzeState();
+      updateScoreExplanation(latestAnalysis);
       renderSnapshot(latestAnalysis);
       renderResults(latestAnalysis);
     }
@@ -2238,6 +2319,119 @@
     `;
   }
 
+  function updateScoreExplanation(analysis) {
+    const active = analysis?.hasActiveLibrary;
+    elements.explainScore.hidden = !active;
+    if (!active) {
+      elements.scoreExplanation.hidden = true;
+      elements.explainScore.setAttribute("aria-expanded", "false");
+      return;
+    }
+    elements.scoreExplanation.textContent = explainScore(analysis);
+  }
+
+  function classicArcadeEstimate(entry) {
+    return entry.id === "arcade" && !entry.playability.grade && entry.playability.estimate === "B";
+  }
+
+  function explainChoice(scoring, entries, keepCurrent) {
+    const { recommended, budget, topCandidates, preferenceApplied } = scoring;
+    const names = entries.map(entry => entry.name);
+    const systems = names.length <= 3 ? formatJoinedList(names) : "your " + names.length + " systems";
+    const price = formatDevicePrice(recommended.device);
+    if (keepCurrent) return `Keep yours for ${systems}. The ${price} upgrade adds little.`;
+
+    const cost = budget ? `${price} of your ${usdFormatter.format(budget)}` : price;
+    const rival = topCandidates[1];
+    if (!rival) {
+      return recommended.meetsMinimumCore
+        ? `At ${cost}, it's the only shortlisted pick for ${systems}.`
+        : `At ${cost}, it comes closest to what ${systems} need.`;
+    }
+
+    const other = rival.device.name;
+    const savings = rival.device.priceUsd - recommended.device.priceUsd;
+    // Compare the same systems, without treating two missing grades as a tie.
+    const rating = entry => entry.playability.grade || entry.playability.estimate;
+    const sameRatings = entries.every((entry, i) =>
+      rating(entry) && rating(entry) === rating(rival.compatibility.entries[i])
+    );
+    if (sameRatings && savings > 0) {
+      return `At ${cost}, it costs ${usdFormatter.format(savings)} less than the ${other} for the same ${systems} ratings.`;
+    }
+    const better = entries.find((entry, i) => {
+      const otherGrade = rival.compatibility.entries[i].playability;
+      return entry.playability.grade && otherGrade.grade && entry.playability.factor > otherGrade.factor;
+    });
+    if (better) return `At ${cost}, it rates higher than the ${other} for ${better.name}.`;
+    if (preferenceApplied && state.brandPreference !== "any" && recommended.device.brand === state.brandPreference) {
+      return `At ${cost}, it fits ${systems} and your preference for ${getBrandName(state.brandPreference)}.`;
+    }
+    const advantages = [
+      ["storage", "a better storage fit"],
+      ["performance", "more suitable performance"],
+      ["experience", "a closer match to how you play"],
+      ["value", "better value"],
+      ["ram", "a better memory fit"],
+      ["preference", "a closer match to your preferences"]
+    ];
+    const gain = key => recommended.fitBreakdown[key] - rival.fitBreakdown[key];
+    const [key, benefit] = advantages.sort(([a], [b]) => gain(b) - gain(a))[0];
+    return gain(key) > 0
+      ? `At ${cost}, it offers ${benefit} than the ${other} for ${systems}.`
+      : `At ${cost}, it's our closest match for ${systems} within your filters.`;
+  }
+
+  function explainScore(analysis) {
+    const { recommended, budget } = analysis.scoring;
+    if (!recommended) {
+      return budget ? "No match within budget.\nTry raising your limit."
+        : "No match for these settings.\nTry fewer filters or systems.";
+    }
+    const device = analysis.keepCurrent ? analysis.currentComparison.currentDevice : recommended.device;
+    const { storage } = analysis;
+    const { entries } = analysis.keepCurrent
+      ? getLibraryCompatibilitySummary(device, analysis.breakdown)
+      : recommended.compatibility;
+    const byImportance = [...entries].sort((a, b) => b.weight - a.weight);
+    const arcade3d = entries.find(entry => entry.id === "arcade-3d");
+    const playable = byImportance.find(entry => entry.playability.grade === "B");
+    const limited = byImportance.filter(entry => entry.playability.limited)
+      .sort((a, b) => a.playability.factor - b.playability.factor)[0];
+    const unknown = byImportance.find(entry => !entry.playability.grade && entry.id !== "arcade" && entry.id !== "arcade-3d");
+    const predictedRisk = byImportance.find(({ playability }) =>
+      !playability.grade && ["D", "F"].includes(playability.estimate)
+    );
+    const space = getDeviceStoragePool(device, storage);
+    const fits = space >= storage.expectedAverage && device.storage >= storage.internalCoreNeed;
+
+    const reason = explainChoice(analysis.scoring, entries, analysis.keepCurrent);
+
+    let caution;
+    if (limited) {
+      caution = limited.playability.grade === "F" ? limited.name + " games may not run."
+        : "Some " + limited.name + " games may lag.";
+    } else if (entries.some(entry => entry.id === "pc") && getComparisonClass(device) !== "windows-handheld") {
+      caution = "PC games may need streaming.";
+    } else if (!fits) caution = "Your games may not all fit.";
+    else if (predictedRisk) caution = predictedRisk.name + " games may struggle.";
+    else if (arcade3d?.playability.estimate === "C") caution = "Some 3D games may lag, especially on NAOMI 2.";
+    else if (unknown) caution = unknown.name + " performance is uncertain.";
+    else if (playable) caution = "Some " + playable.name + " games may slow down.";
+    else if (arcade3d) caution = "Demanding NAOMI 2 games may slow down.";
+    else if (entries.some(entry => entry.id === "arcade")) caution = "Some 2D games need a different arcade emulator.";
+    else if (space < storage.comfortableUpper) caution = "Larger games may fill the storage.";
+    else caution = "No major slowdowns expected.";
+    return reason + "\n" + caution;
+  }
+
+  function futureOptionLabel(scoring) {
+    const option = scoring.futureProofOption;
+    if (!option) return "None";
+    return formatDeviceDisplayName(option.device) + " (" + formatDevicePrice(option.device)
+      + (scoring.overBudget ? ", over budget" : "") + ")";
+  }
+
   function renderResults(analysis) {
     if (!analysis.hasActiveLibrary) {
       if (state.format === "simple") {
@@ -2434,7 +2628,7 @@
           </div>
           <div class="story-choice-grid">
             ${renderStoryChoiceCard("Budget Alternative", analysis.scoring.budgetAlternative, "The cheaper fit that still clears your minimum floor.")}
-            ${renderStoryChoiceCard("Future Proof Option", analysis.scoring.futureProofOption, "Extra headroom if you want more breathing room than the strict fit requires.")}
+            ${renderStoryChoiceCard(analysis.scoring.overBudget ? "Future Proof Option (over budget)" : "Future Proof Option", analysis.scoring.futureProofOption, "Extra performance or storage for future games.")}
           </div>
         </section>
 
@@ -2500,7 +2694,7 @@
         ${renderEvidence(context.displayDevice)}
         ${renderSimpleTerminalSection("Alternative Paths", [
           ["Budget Alternative", analysis.scoring.budgetAlternative ? analysis.scoring.budgetAlternative.device.name : "None"],
-          ["Future Proof Option", analysis.scoring.futureProofOption ? analysis.scoring.futureProofOption.device.name : "None"],
+          ["Future Proof Option", futureOptionLabel(analysis.scoring)],
           ...buildSdSavingsRows(analysis.sdSavingsPaths),
           ["Optional Fit", analysis.scoring.optionalFit ? analysis.scoring.optionalFit.device.name : "None"]
         ])}
@@ -2611,8 +2805,11 @@
       return "No native PC fit here. Check game support through a compatibility layer or streaming before buying.";
     }
     const limited = entries.filter(entry => entry.playability.limited);
-    const unknown = entries.filter(entry => !entry.playability.grade);
+    const unknown = entries.filter(entry => !entry.playability.grade && entry.id !== "arcade" && entry.id !== "arcade-3d");
     return [
+      entries.some(entry => entry.id === "arcade-3d") ? "3D Arcade targets NAOMI games. NAOMI 2 can be slower, and newer arcade PCs are outside this estimate." : "",
+      entries.some(classicArcadeEstimate) ? "Classic 2D arcade games should be playable with a matching emulator and ROM set." : "",
+      entries.some(entry => entry.id === "arcade" && !classicArcadeEstimate(entry)) ? "2D Arcade results vary by game and emulator." : "",
       limited.length ? "Expect limitations on " + formatJoinedList(limited.map(entry => entry.name)) + "." : "",
       unknown.length ? "No broad compatibility grade for " + formatJoinedList(unknown.map(entry => entry.name)) + "." : ""
     ].filter(Boolean).join(" ");
@@ -3569,7 +3766,7 @@
     let message = "";
 
     if (state.useCaseLane === "retro-focused") {
-      message = "Low End Retro is meant for older retro handhelds. PSP, Dreamcast, Saturn, and heavier arcade sets sit near the upper edge. PS2, GameCube, Wii, 3DS, Vita, Android, PC, Switch, Wii U, PS3, and Xbox are outside this lane.";
+      message = "Low End Retro is meant for older retro handhelds. PSP, Dreamcast, Saturn, and 3D Arcade sit near the upper edge. PS2, GameCube, Wii, 3DS, Vita, Android, PC, Switch, Wii U, PS3, and Xbox are outside this lane.";
 
       if (supportSummary.blocked.length) {
         message = `${formatJoinedList(supportSummary.blocked)} sit outside Low End Retro. Pick a stronger lane or remove them.`;
@@ -3603,6 +3800,10 @@
       return `${getUseCaseLaneName(state.useCaseLane)} does not honestly cover ${formatJoinedList(analysis.laneSupport.blocked)}. Pick a stronger lane or remove those systems.`;
     }
 
+    if (analysis.scoring.budget) {
+      const message = "No matching handheld meets your minimum requirements at or below " + usdFormatter.format(analysis.scoring.budget) + ".";
+      return analysis.scoring.futureProofOption ? message + " Future proof option: " + futureOptionLabel(analysis.scoring) + "." : message;
+    }
     return "No supported recommendation was found from the current catalog for these inputs.";
   }
 
@@ -4992,7 +5193,7 @@
     let score = 88;
     const notes = [];
     const experimentalIds = new Set(["xbox", "ps3", "switch", "wii-u"]);
-    const highFrictionIds = new Set(["3ds", "vita", "android", "pc", "saturn", "dreamcast", "arcade"]);
+    const highFrictionIds = new Set(["3ds", "vita", "android", "pc", "saturn", "dreamcast", "arcade-3d"]);
     const experimentalSystems = breakdown.filter((entry) => experimentalIds.has(entry.id));
     const highFrictionSystems = breakdown.filter((entry) => highFrictionIds.has(entry.id));
     const recommendedTraits = recommendedCandidate ? getDeviceTraitProfile(recommendedCandidate.device) : null;
@@ -5350,7 +5551,9 @@
       touchPreference: state.touchPreference,
       useSdCard: state.useSdCard,
       sdCardSizeGb: state.sdCardSizeGb,
-      futureProofBias: state.futureProofBias,
+      futureProofBias: state.manualBias,
+      useBudget: state.useBudget,
+      budgetUsd: state.useBudget ? state.budgetUsd : null,
       advancedMode: state.advancedMode,
       selectedSystems: state.selectedSystems,
       advanced: { ...state.advanced },
@@ -5500,7 +5703,7 @@ Total = ${scoreBreakdown.total}/100`;
 
     lines.push("");
     lines.push(`Budget Alternative: ${analysis.scoring.budgetAlternative ? formatDeviceDisplayName(analysis.scoring.budgetAlternative.device) : "None"}`);
-    lines.push(`Future Proof Option: ${analysis.scoring.futureProofOption ? formatDeviceDisplayName(analysis.scoring.futureProofOption.device) : "None"}`);
+    lines.push(`Future Proof Option: ${futureOptionLabel(analysis.scoring)}`);
     lines.push(...currentSection);
     lines.push(...exportEvidence(recommendedCandidate.device));
     if (analysis.currentComparison) lines.push(...exportEvidence(analysis.currentComparison.currentDevice));
