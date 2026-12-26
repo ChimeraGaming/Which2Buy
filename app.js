@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.2.1";
+  const APP_VERSION = "v.2.1.1";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -542,7 +542,7 @@
     normalized.useCaseLane = validLaneIds.has(rawState.useCaseLane) ? rawState.useCaseLane : normalized.useCaseLane;
     normalized.ownsDevice = rawState.ownsDevice === "yes" ? "yes" : "no";
     normalized.currentBrand = validBrandIds.has(rawState.currentBrand) ? rawState.currentBrand : normalized.currentBrand;
-    normalized.currentDeviceId = getOwnedDeviceOptions(normalized.currentBrand).some((device) => device.id === rawState.currentDeviceId)
+    normalized.currentDeviceId = getOwnedDeviceOptions(normalized.currentBrand, "all", true).some((device) => device.id === rawState.currentDeviceId)
       ? rawState.currentDeviceId
       : "";
     normalized.compareLeftBrand = validBrandIds.has(rawState.compareLeftBrand) ? rawState.compareLeftBrand : normalized.compareLeftBrand;
@@ -911,10 +911,11 @@
       .join("");
   }
 
-  function populateBrandSelect(selectElement, placeholder, scope = "all") {
-    const brands = scope === "handheld-pc"
-      ? (RULES.brands || []).filter((brand) => getOwnedDeviceOptions(brand.id, scope).length)
-      : (RULES.brands || []);
+  function populateBrandSelect(selectElement, placeholder, scope = "all", catalogOnly = false) {
+    const brands = (RULES.brands || []).filter((brand) => {
+      if (scope !== "handheld-pc" && !catalogOnly) return true;
+      return getOwnedDeviceOptions(brand.id, scope, catalogOnly).length > 0;
+    });
     selectElement.innerHTML = [
       `<option value="">${placeholder}</option>`,
       ...brands.map((brand) => `<option value="${brand.id}">${escapeHtml(brand.name)}</option>`)
@@ -935,11 +936,11 @@
   }
 
   function populateCurrentBrandSelect() {
-    populateBrandSelect(elements.currentBrandSelect, "Select your brand");
+    populateBrandSelect(elements.currentBrandSelect, "Select your brand", "all", true);
   }
 
   function populateCurrentDeviceSelect() {
-    populateOwnedDeviceSelect(elements.currentDeviceSelect, state ? state.currentBrand : "");
+    populateOwnedDeviceSelect(elements.currentDeviceSelect, state ? state.currentBrand : "", "all", true);
   }
 
   function populateCompareBrandSelects() {
@@ -959,8 +960,8 @@
     populateOwnedDeviceSelect(selectElement, brandId, state.deviceScope);
   }
 
-  function populateOwnedDeviceSelect(selectElement, brandId, scope = "all") {
-    const devices = getOwnedDeviceOptions(brandId, scope);
+  function populateOwnedDeviceSelect(selectElement, brandId, scope = "all", catalogOnly = false) {
+    const devices = getOwnedDeviceOptions(brandId, scope, catalogOnly);
     const placeholder = brandId ? `Select ${escapeHtml(getBrandName(brandId))} device` : "Select your brand first";
     selectElement.innerHTML = [
       `<option value="">${placeholder}</option>`,
@@ -3491,7 +3492,7 @@
     elements.preferencePoolNote.textContent = "Live stock " + live + " | Used Market " + used;
   }
 
-  function getOwnedDeviceOptions(brandId, scope = "all") {
+  function getOwnedDeviceOptions(brandId, scope = "all", catalogOnly = false) {
     if (!brandId) {
       return [];
     }
@@ -3503,11 +3504,15 @@
     const devices = dedupeEntriesById([...models, ...(ownedDevicesByBrand[brandId] || [])])
       .sort((a, b) => Number(a.id.endsWith("-other")) - Number(b.id.endsWith("-other")));
 
+    const catalogDevices = catalogOnly
+      ? devices.filter((device) => Boolean(snapshot.records[device.id]))
+      : devices;
+
     if (scope !== "handheld-pc") {
-      return devices;
+      return catalogDevices;
     }
 
-    return devices.filter((device) => {
+    return catalogDevices.filter((device) => {
       if (device.id.endsWith("-other")) {
         return false;
       }
@@ -3597,10 +3602,13 @@
     const brand = document.getElementById("researchBrand");
     const model = document.getElementById("researchDevice");
     const content = document.getElementById("researchContent");
-    const profiles = [...DEVICES, ...snapshot.future.filter((item) => !item.id && !DEVICES.some(
+    const profiles = [
+      ...DEVICES.filter((device) => snapshot.records[device.id]),
+      ...snapshot.future.filter((item) => !item.id && !DEVICES.some(
       (device) => device.brand === item.brand && device.name === item.name
-    ))];
-    populateBrandSelect(brand, "Select a company");
+      ))
+    ];
+    populateBrandSelect(brand, "Select a company", "all", true);
     function updateModels() {
       content.replaceChildren();
       model.disabled = !brand.value;
