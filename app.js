@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.2.1.2";
+  const APP_VERSION = "v.2.1.3";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -937,11 +937,11 @@
   }
 
   function populateCurrentBrandSelect() {
-    populateBrandSelect(elements.currentBrandSelect, "Select your brand", "all", true);
+    populateBrandSelect(elements.currentBrandSelect, "Select your brand", state ? state.deviceScope : "all", true);
   }
 
   function populateCurrentDeviceSelect() {
-    populateOwnedDeviceSelect(elements.currentDeviceSelect, state ? state.currentBrand : "", "all", true);
+    populateOwnedDeviceSelect(elements.currentDeviceSelect, state ? state.currentBrand : "", state ? state.deviceScope : "all", true);
   }
 
   function populateCompareBrandSelects() {
@@ -1070,9 +1070,14 @@
       state.useCaseLane = "any";
       state.formFactor = "no-preference";
       state.brandPreference = "any";
+      state.currentBrand = "";
+      state.currentDeviceId = "";
     }
     applyDeviceScope();
     refreshDeviceScopeControls();
+    populateCurrentBrandSelect();
+    populateCurrentDeviceSelect();
+    elements.currentBrandSelect.value = state.currentBrand;
     if (elements.useCaseLaneSelect) elements.useCaseLaneSelect.value = state.useCaseLane;
     if (elements.formFactorSimpleSelect) elements.formFactorSimpleSelect.value = state.formFactor;
   }
