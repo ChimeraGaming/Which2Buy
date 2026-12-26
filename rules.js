@@ -71,6 +71,11 @@
     { id: "compated", name: "Compare Devices" }
   ];
 
+  const deviceScopes = [
+    { id: "all", name: "All handhelds" },
+    { id: "handheld-pc", name: "Handheld PC" }
+  ];
+
   const useCaseLanes = [
     { id: "any", name: "All handhelds" },
     { id: "retro-focused", name: "Low End Retro" },
@@ -125,6 +130,7 @@
   };
 
   const brands = [
+    { id: "acer", name: "Acer Predator" },
     { id: "anbernic", name: "ANBERNIC" },
     { id: "ayaneo", name: "AYANEO" },
     { id: "asus", name: "ASUS ROG" },
@@ -452,6 +458,7 @@
     theme: "canyon-dust",
     format: "default",
     mode: "",
+    deviceScope: "all",
     ownsDevice: "no",
     includeUsed: false,
     showFuture: false,
@@ -586,6 +593,7 @@
     themes,
     formats,
     workflowModes,
+    deviceScopes,
     useCaseLanes,
     useCaseLaneProfiles,
     brands,

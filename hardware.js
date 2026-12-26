@@ -3475,6 +3475,16 @@
       headphone: true, controls: "Hall effect triggers", usb: "Two USB4 Type-C ports"
     }
   });
+  supplement(["onexplayer-x2-air"], {
+    url: "https://win-tab.net/imported/onexplayer-x2-air-2610112/",
+    publisher: "WinTab",
+    preview: true,
+    test: "Independent hands-on coverage identifies the X2 Air as the Core Ultra 7 258V 10.95-inch 3-in-1 model and confirms its lower launch price relative to the original X2."
+  });
+  supplement(["onexplayer-x2-air"], {
+    url: "https://www.reddit.com/r/OneXPlayer/comments/1uooxc1/new_x2_arrived_time_to_compare_with_x1_air/",
+    report: "An owner comparing the X2 with an X1 Air reported equal or better gaming battery life at the same settings, with a noticeable performance increase when plugged in."
+  });
 
   supplement(["onexplayer-x2-mini"], {
     url: "https://onexplayerstore.com/products/onexplayer-x2-mini-with-intel%C2%AE-arc%E2%84%A2-g3-extreme-8-8-oled-3-in-1-gaming-handheld",
@@ -4523,6 +4533,12 @@
     url: "https://www.reddit.com/r/ayaneo/comments/1u8r9tz/its_real_konkr_fit/",
     report: "A KONKR Fit owner liked the display and saw no backlight bleed on their unit. The processor tier was unclear."
   });
+  supplement(["ayaneo-konkr-fit-370"], {
+    url: "https://handhelds.oldmanhub.com/en/handheld/konkr-fit",
+    publisher: "Old Man Hub",
+    preview: true,
+    test: "The independent review confirms the HX 370 configuration, 7-inch 144Hz OLED display, 80.85Wh battery, 738g weight, and Windows 11 software, but does not publish repeatable game benchmarks."
+  });
   supplement(["ayaneo-konkr-fit-470"], {
     url: "https://www.youtube.com/watch?v=UgY7XQ-fcRk",
     publisher: "mishimasker",
@@ -4955,10 +4971,10 @@
     test: "The reviewer still found the fan loud at power settings below 18 W."
   });
   supplement(["gpd-win-5"], {
-    url: "https://www.youtube.com/watch?v=vuQelz8q7Iw",
-    publisher: "The Phawx",
+    url: "https://pc.watch.impress.co.jp/docs/column/hothot/2054392.html",
+    publisher: "PC Watch",
     preview: true,
-    test: "The Phawx compares the Win 5 with HX 370 handhelds at 8:35 in an early hands-on video."
+    test: "An independent prototype test measured about 1 hour 3 minutes in PCMark 10 Gaming and about 10 hours 1 minute in Modern Office at balanced settings."
   });
   supplement(["gpd-win-max"], {
     url: "https://liliputing.com/gpd-win-max-keyboard-buttons-and-touchpad-review/",
@@ -6294,7 +6310,7 @@
 
   // Keep reseller pages and third-party databases separate from company publications.
   const companyDomains = [
-    "anbernic.com", "asus.com", "ayaneo.com", "ayntec.com", "goretroid.com",
+    "acer.com", "anbernic.com", "asus.com", "ayaneo.com", "ayntec.com", "goretroid.com",
     "gpd.hk", "logi.com", "logitechg.com", "lomiyoo.com",
     "msi.com", "onexplayerstore.com", "powkiddy.com", "razer.com", "steamdeck.com",
     "steampowered.com", "trimui.com"

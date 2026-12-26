@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A GitHub Pages tool that recommends the best current handheld fit based on your systems, storage needs, performance tier, form factor, and upgrade value.">
   <meta name="twitter:image" content="https://chimeragaming.github.io/Which2Buy/Which2Buy.png">
   <meta name="twitter:image:alt" content="Which Handheld Should I Buy preview image">
-  <link rel="stylesheet" href="styles.css?v=2.0.4">
+  <link rel="stylesheet" href="styles.css?v=2.1.0">
 </head>
 <body data-theme="canyon-dust" data-format="default">
   <div class="theme-atmosphere" aria-hidden="true"></div>
@@ -188,6 +188,12 @@
           </div>
           <div class="theme-picker-block">
             <label class="field compact-field">
+              <span>Catalog</span>
+              <select id="deviceScopeSelect" aria-label="Catalog scope"></select>
+            </label>
+          </div>
+          <div class="theme-picker-block">
+            <label class="field compact-field">
               <span>Theme</span>
               <select id="themeSelect" aria-label="Theme"></select>
             </label>
@@ -209,6 +215,7 @@
           <div class="start-actions">
             <button type="button" class="primary-button" data-start="recommendation">Find a handheld</button>
             <button type="button" class="secondary-button" data-start="compated">Compare two devices</button>
+            <button type="button" class="secondary-button" data-start="recommendation" data-scope="handheld-pc">Handheld PC</button>
           </div>
         </div>
         <img src="handheld.svg" width="520" height="360" alt="">
@@ -574,6 +581,17 @@
           </div>
           <div class="changelog-list">
             <details class="changelog-group" open>
+              <summary>2.1 - Handheld PC workflow</summary>
+              <div class="changelog-group-body changelog-body">
+                <p>December 25, 2026</p>
+                <p>Added a Handheld PC button for the recommendation flow.</p>
+                <p>The Catalog control now filters both recommendations and Compare Devices to Windows handheld PCs, while All handhelds keeps the existing catalog.</p>
+                <p>Older PC handhelds remain available for upgrade comparisons, while generic device placeholders stay excluded.</p>
+                <p>Added verified research for the OneXPlayer X2 Air, KONKR FIT HX 370, GPD WIN 5 and Acer Predator Atlas 7 future coverage.</p>
+              </div>
+            </details>
+
+            <details class="changelog-group">
               <summary>2.0 - Handheld research and recommendations</summary>
               <div class="changelog-group-body changelog-body">
                 <p>December 19, 2026</p>
@@ -1144,7 +1162,7 @@
           <div class="section-heading compact-heading">
             <p class="section-kicker">Next</p>
             <h2>Future Roadmap</h2>
-            <p class="subtitle">Updated December 19, 2026 for version 2.0.</p>
+            <p class="subtitle">Updated December 25, 2026 for version 2.1.</p>
           </div>
           <div class="roadmap-grid">
             <article class="roadmap-card">
@@ -1172,7 +1190,7 @@
       </section>
     </main>
     <footer class="site-footer">
-      <span>v.2.0 &nbsp; / &nbsp; Updated December 19, 2026</span>
+      <span>v.2.1 &nbsp; / &nbsp; Updated December 25, 2026</span>
       <a href="#researchSection">Device research</a>
       <a href="https://github.com/ChimeraGaming/Which2Buy/blob/main/CATALOG.md">Catalog sources</a>
       <a href="#changelogSection">Changelog</a>
@@ -1184,7 +1202,7 @@
 
   <script src="systems.js?v=2.0.7" defer></script>
   <script src="devices.js?v=2.0" defer></script>
-  <script src="rules.js?v=2.0.3" defer></script>
+  <script src="rules.js?v=2.1.0" defer></script>
   <script src="catalog.js?v=2.0" defer></script>
   <script src="hardware.js?v=2.0" defer></script>
   <script src="playability-data.js?v=2.0.7" defer></script>
@@ -1194,6 +1212,6 @@
   <script src="scoring.js?v=2.0.4" defer></script>
   <script src="comparison.js?v=2.0" defer></script>
   <script src="research.js?v=2.0" defer></script>
-  <script src="app.js?v=2.0.7" defer></script>
+  <script src="app.js?v=2.1.0" defer></script>
 </body>
 </html>

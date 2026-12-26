@@ -30,6 +30,15 @@ function run() {
   assert.equal(ids.size, 227);
   assert.equal(DEVICES.length, deviceMap.size);
   assert.equal(systems.size, 24);
+  assert(RULES.deviceScopes.some(scope => scope.id === "handheld-pc"));
+  const originalState = state;
+  state = normalizeState({ ...RULES.cloneDefaults(), deviceScope: "handheld-pc" });
+  const pcPool = getRecommendationDevicePool();
+  assert(pcPool.length > 0);
+  assert(pcPool.every(device => isHandheldPc(device)));
+  assert(getOwnedDeviceOptions("gpd", "handheld-pc").some(device => device.name === "WIN 2"));
+  assert(!getOwnedDeviceOptions("gpd", "handheld-pc").some(device => device.id.endsWith("-other")));
+  state = originalState;
   assert(systemsForTag("light").includes("arcade"));
   assert(systemsForTag("mid").includes("arcade-3d"));
   assert.equal(new Set(data.systems).size, 17);

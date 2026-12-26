@@ -55,7 +55,7 @@ An [MOQI i7 owner](https://www.reddit.com/r/EmulationOnAndroid/comments/sioaca) 
 | AYANEO Flip 1S KB | A [keyboard model owner](https://www.reddit.com/r/ayaneo/comments/1wfg0c6/loving_this_thing_flip_1s/) reported that reseating the back cover stopped unwanted scrolling. See the September 14 reply in the discussion. |
 | MSI Claw 8 EX AI+ G3 | [Retro Handhelds](https://www.youtube.com/watch?v=fkwLXz1VvXA&t=1495s) compares the base G3 with the Extreme at 24:55. A separate [blue G3 owner](https://www.reddit.com/r/MSIClaw/comments/1yn13sg/claw_8_ex_g3_non_extreme_performance_blue/) posted 1200p benchmarks at 30 W. Neither identifies the US retail SKU. |
 | OneXPlayer X1 Pro HX 470 | [Mike Seguin](https://www.youtube.com/watch?v=04WtKdfXMoQ) describes gaming tests, controls and thermals in his first look. Counted as a preview. |
-| OneXPlayer X2 Air | In a [controller demonstration](https://www.bilibili.com/video/BV1jRhv63E8a/), the presenter identifies the X2 Air at 0:14 and shows a PS5 controller in use. Ownership and storage capacity are unclear. The [store reviews](https://onexplayerstore.com/products/onexplayer-x2-air-portable-3-in-1-gaming-creator-pc-with-expandable-mini-ssd) include feedback about the earlier X1 Air. |
+| OneXPlayer X2 Air | In a [controller demonstration](https://www.bilibili.com/video/BV1jRhv63E8a/), the presenter identifies the X2 Air at 0:14 and shows a PS5 controller in use. Ownership and storage capacity are unclear. The [WinTab hands-on](https://win-tab.net/imported/onexplayer-x2-air-2610112/) identifies the Core Ultra 7 258V model and its lower launch price. The [store reviews](https://onexplayerstore.com/products/onexplayer-x2-air-portable-3-in-1-gaming-creator-pc-with-expandable-mini-ssd) include feedback about the earlier X1 Air. |
 
 The [RG 47G1 launch announcement](https://weibo.com/2/detail/5377173831551110) covers both memory options. Early review units and orders awaiting delivery do not establish buyer experience. The KONKR FIT HX 370 still needs testing on the [16 GB model](https://shop.ayaneo.com/products/konkr-fit). The 32 GB review covers the HX 470.
 
@@ -64,8 +64,8 @@ The [RG 47G1 launch announcement](https://weibo.com/2/detail/5377173831551110) c
 | Evidence | Configurations | Models |
 | --- | ---: | --- |
 | Owner account | 3 | Anbernic RG 47G1 (both capacities), OneXPlayer X2 Air 258V |
-| Independent review or hands-on preview | 2 | KONKR FIT HX 370 and OneXPlayer X2 Air 258V |
-| Full review after a preview | 17 | Anbernic RG Vita Pro and RG 47G1, AYANEO Pocket Air Mini and Flip 1S DS, AYN Thor, GPD Win 2 and Win 5, OneXPlayer 1S, Mini, X1 Pro HX 470 and X2 Mini |
+| Independent review or hands-on preview | 0 | None |
+| Full review after a preview | 18 | Anbernic RG Vita Pro and RG 47G1, AYANEO KONKR FIT HX 370, Pocket Air Mini and Flip 1S DS, AYN Thor, GPD Win 2 and Win 5, OneXPlayer 1S, Mini, X1 Pro HX 470 and X2 Mini |
 
 All 15 remaining fields concern manufacturer support for over-the-air updates. They appear under **Other** as unverified and carry no penalty. [Miyoo](https://lomiyoo.com/pages/firmware) and [TrimUI](https://github.com/trimui/firmware_brick) document manual downloads. Community firmware, such as [ROCKNIX](https://github.com/ROCKNIX/distribution/releases) or [KNULLI](https://github.com/knulli-cfw/distribution/releases), follows its own release schedule. Neither a download nor a community updater establishes whether a manufacturer offers wireless updates.
 
@@ -131,10 +131,11 @@ These 11 fixed asking prices were observed on eBay during the December 19 review
 
 ## Published and upcoming devices
 
-**Show Future Devices** includes the two GPD announcements and AYANEO Pocket PLAY. The other entries below have published listings or specifications without a confirmed future release.
+**Show Future Devices** includes the Acer Predator Atlas 7 announcement, the two GPD announcements and AYANEO Pocket PLAY. The other entries below have published listings or specifications without a confirmed future release.
 
 | Device | Published details | Treatment |
 | --- | --- | --- |
+| [Acer Predator Atlas 7 PA07-I51](https://news.acer.com/acer-expands-gaming-handheld-portfolio-with-predator-atlas-7) | Windows 11, Intel Arc G3/G3 Extreme, 7-inch 1080p 120Hz, up to 24 GB, up to 1 TB, up to 80 Wh | Announced configuration, regional availability and price pending |
 | [GPD WIN Mini Ultra](https://www.gpd.hk/newsinfo/3229186.html?templateId=21804) | Arc G3 Extreme, 8-inch 120 Hz, 56.01 Wh | Announced configuration, comparison only |
 | [GPD WIN Max 3](https://www.gpd.hk/newsinfo/3222619.html?templateId=21804) | Ryzen AI Max+ 395, 128 GB, 2 TB, 165 Hz OLED | Crowdfunding configuration, comparison only |
 | [AYANEO Pocket PLAY](https://store.ayaneo.com/article/919) | Dimensity 9300, 6.8-inch 2400 × 1080 OLED up to 165 Hz | Research only pending confirmed memory, storage and retail status |
@@ -143,11 +144,17 @@ These 11 fixed asking prices were observed on eBay during the December 19 review
 
 ## Brand directory
 
-[ANBERNIC](#anbernic), [ASUS ROG](#asus-rog), [AYANEO & KONKR](#ayaneo--konkr), [AYN](#ayn), [GameForce](#gameforce), [GPD](#gpd)
+[Acer Predator](#acer-predator), [ANBERNIC](#anbernic), [ASUS ROG](#asus-rog), [AYANEO & KONKR](#ayaneo--konkr), [AYN](#ayn), [GameForce](#gameforce), [GPD](#gpd)
 
 [Kinhank](#kinhank), [Logitech G](#logitech-g), [Miyoo](#miyoo), [Moqi](#moqi), [MSI](#msi), [ONEXPLAYER](#onexplayer)
 
 [Powkiddy](#powkiddy), [Razer](#razer), [Retroid](#retroid), [Valve](#valve), [ZPG](#zpg)
+
+### Acer Predator
+
+[Predator Atlas 7 announcement](https://news.acer.com/acer-expands-gaming-handheld-portfolio-with-predator-atlas-7)
+
+The Atlas 7 is an announced Windows handheld with published processor, display, memory, storage, cooling and battery options. Acer lists North American availability for Q4 2026 and EMEA availability from November 2026, but gives no universal USD price. It remains outside live and used counts until regional stock is verified.
 
 ### ANBERNIC
 
@@ -334,7 +341,7 @@ The [GameForce storefront](https://gameforce.fun/) could not be retrieved. No fr
 
 [Product lineup](https://www.gpd.hk/product), [WIN Mini Ultra specifications](https://www.gpd.hk/gpdwinminiultratechspecs)
 
-The WIN Mini Ultra announcement describes an 8-inch 120 Hz display, Intel Arc G3 Extreme, 32 or 64 GB of RAM and a standard 1 TB drive. The [WIN Max 3 announcement](https://www.gpd.hk/newsinfo/3209787.html?templateId=21804) and crowdfunding article document a 9.06-inch OLED and a tested 128 GB / 2 TB configuration. These are published configurations with no verified US retail stock. The [WIN 5 sheet](https://www.gpd.hk/gpdwin5techspecs34524234456) also lists 64 GB memory and 2 TB storage options.
+The WIN Mini Ultra announcement describes an 8-inch 120 Hz display, Intel Arc G3 Extreme, 32 or 64 GB of RAM and a standard 1 TB drive. The [WIN Max 3 announcement](https://www.gpd.hk/newsinfo/3209787.html?templateId=21804) and crowdfunding article document a 9.06-inch OLED and a tested 128 GB / 2 TB configuration. These are published configurations with no verified US retail stock. The [WIN 5 sheet](https://www.gpd.hk/gpdwin5techspecs34524234456) also lists 64 GB memory and 2 TB storage options. An independent [PC Watch prototype test](https://pc.watch.impress.co.jp/docs/column/hothot/2054392.html) measured about 1 hour 3 minutes of gaming battery life at balanced settings, so that result remains marked as an early sample rather than a production guarantee.
 
 <details>
 <summary>View 6 listings</summary>

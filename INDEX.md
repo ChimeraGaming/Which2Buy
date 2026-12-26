@@ -68,9 +68,9 @@ Which2Buy/
 | [hardware.js](hardware.js) | Component sources by ID. Only `fields` override hardware. Use `cardStorage` for removable bundles. The app clears `unverifiedFlags` before scoring. |
 | [devices.js](devices.js) | Original base variants and historical prices |
 | [profiles.js](profiles.js) | Shared presets and legacy overrides |
-| [app.js](app.js) | Catalog assembly and matching |
+| [app.js](app.js) | Catalog assembly, catalog scope filtering and matching |
 | [playability-data.js](playability-data.js) | Match exact IDs, name the chart family and link each sample. Update [coverage](PLAYABILITY.md) after changes. |
-| [rules.js](rules.js) | Ownership menus and comparison profiles |
+| [rules.js](rules.js) | Workflow modes, catalog scopes, ownership menus and comparison profiles |
 
 **Check where the model appears**
 
@@ -129,6 +129,7 @@ Search [index.html](index.html) by element ID.
 | Screen | ID |
 | --- | --- |
 | Opening choices | `modeGatePanel` |
+| Catalog scope | `deviceScopeSelect`, `data-device-scope` |
 | Recommendation form | `quizForm` |
 | Device comparison | `compareModePanel` |
 | Results | `resultsSection` |
@@ -173,6 +174,7 @@ Search [app.js](app.js) unless a row names another file.
 | Find controls | `cacheElements` |
 | Connect events | `bindStaticEvents` |
 | Switch modes | `toggleModePanels` |
+| Switch catalog scope | `applyDeviceScope`, `getRecommendationDevicePoolFor` |
 | Show system inputs | `renderSystemCards` |
 | Refresh the page state | `updateDerivedUi` |
 | List owned models | `getOwnedDeviceOptions` |

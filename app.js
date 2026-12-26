@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.2.0";
+  const APP_VERSION = "v.2.1";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -371,6 +371,7 @@
     state = loadState();
     initResearch();
     populateModeSelect();
+    populateDeviceScopeSelect();
     populateThemeSelect();
     populateFormatSelect();
     populateUseCaseLaneSelect();
@@ -392,6 +393,7 @@
     elements.sidebar = document.querySelector(".sidebar");
     elements.modeGatePanel = document.getElementById("modeGatePanel");
     elements.modeSelect = document.getElementById("modeSelect");
+    elements.deviceScopeSelect = document.getElementById("deviceScopeSelect");
     elements.themeSelect = document.getElementById("themeSelect");
     elements.formatSelect = document.getElementById("formatSelect");
     elements.shareButton = document.getElementById("shareButton");
@@ -519,6 +521,7 @@
     const validThemeIds = new Set(RULES.themes.map((theme) => theme.id));
     const validFormatIds = new Set(RULES.formats.map((format) => format.id));
     const validModeIds = new Set((RULES.workflowModes || []).map((mode) => mode.id));
+    const validScopeIds = new Set((RULES.deviceScopes || []).map((scope) => scope.id));
     const validLaneIds = new Set((RULES.useCaseLanes || []).map((lane) => lane.id));
     const validBrandIds = new Set((RULES.brands || []).map((brand) => brand.id));
     const validSessionStyles = new Set(["mixed", "short", "long"]);
@@ -535,6 +538,7 @@
     const normalizedFormat = rawState.format === "properties" ? "simple" : rawState.format;
     normalized.format = validFormatIds.has(normalizedFormat) ? normalizedFormat : normalized.format;
     normalized.mode = validModeIds.has(rawState.mode) ? rawState.mode : normalized.mode;
+    normalized.deviceScope = validScopeIds.has(rawState.deviceScope) ? rawState.deviceScope : normalized.deviceScope;
     normalized.useCaseLane = validLaneIds.has(rawState.useCaseLane) ? rawState.useCaseLane : normalized.useCaseLane;
     normalized.ownsDevice = rawState.ownsDevice === "yes" ? "yes" : "no";
     normalized.currentBrand = validBrandIds.has(rawState.currentBrand) ? rawState.currentBrand : normalized.currentBrand;
@@ -639,6 +643,11 @@
 
     document.querySelectorAll("[data-start]").forEach((button) => {
       button.addEventListener("click", () => {
+        if (button.dataset.scope) {
+          state.deviceScope = button.dataset.scope;
+          applyDeviceScope();
+          refreshDeviceScopeControls();
+        }
         elements.modeSelect.value = button.dataset.start;
         elements.modeSelect.dispatchEvent(new Event("change"));
         elements.modeSelect.focus();
@@ -648,6 +657,13 @@
     elements.modeSelect.addEventListener("change", (event) => {
       state.mode = event.target.value;
       applyMode();
+      updateDerivedUi(false);
+    });
+
+    elements.deviceScopeSelect.addEventListener("change", (event) => {
+      state.deviceScope = event.target.value;
+      applyDeviceScope();
+      refreshDeviceScopeControls();
       updateDerivedUi(false);
     });
 
@@ -866,6 +882,12 @@
     ].join("");
   }
 
+  function populateDeviceScopeSelect() {
+    elements.deviceScopeSelect.innerHTML = (RULES.deviceScopes || [])
+      .map((scope) => `<option value="${scope.id}">${escapeHtml(scope.name)}</option>`)
+      .join("");
+  }
+
   function populateThemeSelect() {
     const groupedThemes = RULES.themeGroups.map((group) => {
       const options = RULES.themes
@@ -889,10 +911,13 @@
       .join("");
   }
 
-  function populateBrandSelect(selectElement, placeholder) {
+  function populateBrandSelect(selectElement, placeholder, scope = "all") {
+    const brands = scope === "handheld-pc"
+      ? (RULES.brands || []).filter((brand) => getOwnedDeviceOptions(brand.id, scope).length)
+      : (RULES.brands || []);
     selectElement.innerHTML = [
       `<option value="">${placeholder}</option>`,
-      ...(RULES.brands || []).map((brand) => `<option value="${brand.id}">${escapeHtml(brand.name)}</option>`)
+      ...brands.map((brand) => `<option value="${brand.id}">${escapeHtml(brand.name)}</option>`)
     ].join("");
   }
 
@@ -918,8 +943,8 @@
   }
 
   function populateCompareBrandSelects() {
-    populateBrandSelect(elements.compareLeftBrandSelect, "Select a brand");
-    populateBrandSelect(elements.compareRightBrandSelect, "Select a brand");
+    populateBrandSelect(elements.compareLeftBrandSelect, "Select a brand", state.deviceScope);
+    populateBrandSelect(elements.compareRightBrandSelect, "Select a brand", state.deviceScope);
   }
 
   function populateCompareDeviceSelects() {
@@ -931,11 +956,11 @@
     const isLeft = side === "left";
     const selectElement = isLeft ? elements.compareLeftDeviceSelect : elements.compareRightDeviceSelect;
     const brandId = isLeft ? state.compareLeftBrand : state.compareRightBrand;
-    populateOwnedDeviceSelect(selectElement, brandId);
+    populateOwnedDeviceSelect(selectElement, brandId, state.deviceScope);
   }
 
-  function populateOwnedDeviceSelect(selectElement, brandId) {
-    const devices = getOwnedDeviceOptions(brandId);
+  function populateOwnedDeviceSelect(selectElement, brandId, scope = "all") {
+    const devices = getOwnedDeviceOptions(brandId, scope);
     const placeholder = brandId ? `Select ${escapeHtml(getBrandName(brandId))} device` : "Select your brand first";
     selectElement.innerHTML = [
       `<option value="">${placeholder}</option>`,
@@ -1025,8 +1050,34 @@
   function applyMode() {
     document.body.setAttribute("data-mode", state.mode || "unselected");
     elements.modeSelect.value = state.mode;
+    applyDeviceScope();
     toggleModePanels();
     syncSectionFolds();
+  }
+
+  function applyDeviceScope() {
+    document.body.setAttribute("data-device-scope", state.deviceScope || "all");
+    if (elements.deviceScopeSelect) {
+      elements.deviceScopeSelect.value = state.deviceScope || "all";
+    }
+  }
+
+  function refreshDeviceScopeControls() {
+    populateCompareBrandSelects();
+    if (state.deviceScope === "handheld-pc") {
+      if (!getOwnedDeviceOptions(state.compareLeftBrand, state.deviceScope).some((device) => device.id === state.compareLeftDeviceId)) {
+        state.compareLeftDeviceId = "";
+      }
+      if (!getOwnedDeviceOptions(state.compareRightBrand, state.deviceScope).some((device) => device.id === state.compareRightDeviceId)) {
+        state.compareRightDeviceId = "";
+      }
+    }
+    populateCompareDeviceSelects();
+    populateBrandPreferenceSelect(state.useCaseLane, state.formFactor);
+    if (![...elements.brandPreferenceSelect.options].some((option) => option.value === state.brandPreference)) {
+      state.brandPreference = "any";
+    }
+    elements.brandPreferenceSelect.value = state.brandPreference;
   }
 
   function applyTheme() {
@@ -3330,10 +3381,12 @@
   }
 
   function getRecommendationDevicePoolFor(useCaseLaneId, formFactor, includeUsed = state?.includeUsed) {
-    const devices = includeUsed ? combinedDevices : recommendableDevices;
+    const pcScope = (state?.deviceScope || "all") === "handheld-pc";
+    const devices = getEligibleRecommendationDevices(pcScope, includeUsed);
+    const scopedDevices = pcScope ? devices.filter(isHandheldPc) : devices;
     let pool = useCaseLaneId === "any"
-      ? devices
-      : devices.filter((device) => getDeviceUseCaseLane(device) === useCaseLaneId);
+      ? scopedDevices
+      : scopedDevices.filter((device) => getDeviceUseCaseLane(device) === useCaseLaneId);
 
     if (formFactor && formFactor !== "no-preference") {
       const laneMatches = pool.filter((device) => device.formFactor === formFactor);
@@ -3341,7 +3394,7 @@
         return laneMatches;
       }
 
-      const globalMatches = devices.filter((device) => device.formFactor === formFactor);
+      const globalMatches = scopedDevices.filter((device) => device.formFactor === formFactor);
       if (globalMatches.length) {
         return globalMatches;
       }
@@ -3350,8 +3403,36 @@
     return pool;
   }
 
+  function getEligibleRecommendationDevices(pcScope, includeUsed) {
+    if (!pcScope) {
+      return includeUsed ? combinedDevices : recommendableDevices;
+    }
+
+    const livePc = DEVICES.filter((device) => device.available && device.priceUsd !== null && isHandheldPc(device));
+    if (!includeUsed) {
+      return livePc;
+    }
+
+    return dedupeEntriesById([...livePc, ...usedDevices.filter(isHandheldPc)]);
+  }
+
   function getDeviceBrandId(device) {
     return device && device.brand ? device.brand : "ayn";
+  }
+
+  function isHandheldPc(device) {
+    if (!device) {
+      return false;
+    }
+
+    if (device.compareClass === "windows-handheld" || device.osFamily === "Windows") {
+      return true;
+    }
+
+    const brandId = getDeviceBrandId(device);
+    return ["gpd", "onexplayer", "asus", "msi", "valve"].includes(brandId)
+      || (brandId === "anbernic" && String(device.name || "").toLowerCase().includes("win600"))
+      || (brandId === "ayaneo" && !String(device.name || "").toLowerCase().includes("pocket"));
   }
 
   function getDeviceUseCaseLane(device) {
@@ -3395,17 +3476,22 @@
 
   function updatePreferencePoolNote() {
     const matches = (device) =>
-      (state.useCaseLane === "any" || getDeviceUseCaseLane(device) === state.useCaseLane)
+      (state.deviceScope !== "handheld-pc" || isHandheldPc(device))
+      && (state.useCaseLane === "any" || getDeviceUseCaseLane(device) === state.useCaseLane)
       && (state.formFactor === "no-preference" || device.formFactor === state.formFactor)
       && (state.brandPreference === "any" || getDeviceBrandId(device) === state.brandPreference);
-    const live = recommendableDevices.filter(matches).length;
-    const used = usedDevices.filter(matches).length;
+    const livePool = getEligibleRecommendationDevices(state.deviceScope === "handheld-pc", false);
+    const usedPool = state.deviceScope === "handheld-pc"
+      ? usedDevices.filter(isHandheldPc)
+      : usedDevices;
+    const live = livePool.filter(matches).length;
+    const used = usedPool.filter(matches).length;
     elements.resaleWarning.hidden = !state.includeUsed;
     elements.preferencePoolNote.hidden = false;
     elements.preferencePoolNote.textContent = "Live stock " + live + " | Used Market " + used;
   }
 
-  function getOwnedDeviceOptions(brandId) {
+  function getOwnedDeviceOptions(brandId, scope = "all") {
     if (!brandId) {
       return [];
     }
@@ -3414,8 +3500,26 @@
       .filter((device) => getDeviceBrandId(device) === brandId)
       .map(({ id, name }) => ({ id, name }));
     // Preserve ownership-only fallback IDs and put each brand's Other entry last.
-    return dedupeEntriesById([...models, ...(ownedDevicesByBrand[brandId] || [])])
+    const devices = dedupeEntriesById([...models, ...(ownedDevicesByBrand[brandId] || [])])
       .sort((a, b) => Number(a.id.endsWith("-other")) - Number(b.id.endsWith("-other")));
+
+    if (scope !== "handheld-pc") {
+      return devices;
+    }
+
+    return devices.filter((device) => {
+      if (device.id.endsWith("-other")) {
+        return false;
+      }
+      const baseDevice = DEVICES.find((candidate) => candidate.id === device.id);
+      const profile = getCatalogCompareProfile(brandId, device.id) || {};
+      return isHandheldPc({
+        ...baseDevice,
+        ...profile,
+        brand: brandId,
+        name: device.name || baseDevice?.name
+      });
+    });
   }
 
   function getOwnedDeviceById(brandId, deviceId) {
@@ -5531,6 +5635,7 @@
       theme: state.theme,
       format: state.format,
       mode: state.mode,
+      deviceScope: state.deviceScope,
       ownsDevice: state.ownsDevice,
       includeUsed: state.includeUsed,
       showFuture: state.showFuture,

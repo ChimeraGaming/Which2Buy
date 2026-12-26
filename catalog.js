@@ -1409,6 +1409,13 @@
   // Announcements with partial specs stay outside the scored hardware catalog.
   const future = [
     {
+      brand: "acer", name: "Predator Atlas 7 PA07-I51", storeStatus: "Announced",
+      chipset: "Intel Arc G3 Extreme or G3", screenSizeInches: 7, panelType: "IPS-level",
+      screenWidthPx: 1920, screenHeightPx: 1080, refreshRateHz: 120, ram: 24, storage: 1024,
+      osFamily: "Windows", batteryWh: 80, formFactor: "horizontal", compareClass: "windows-handheld",
+      storeUrl: "https://news.acer.com/acer-expands-gaming-handheld-portfolio-with-predator-atlas-7"
+    },
+    {
       brand: "ayaneo", name: "Pocket PLAY", storeStatus: "Announced",
       chipset: "Dimensity 9300", screenSizeInches: 6.8, panelType: "OLED", refreshRateHz: 165,
       storeUrl: "https://store.ayaneo.com/article/919"
