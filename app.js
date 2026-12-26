@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.2.1.1";
+  const APP_VERSION = "v.2.1.2";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -556,6 +556,11 @@
     normalized.formFactor = ["horizontal", "vertical", "clamshell", "no-preference"].includes(rawState.formFactor)
       ? rawState.formFactor
       : normalized.formFactor;
+    if (normalized.deviceScope === "handheld-pc") {
+      normalized.useCaseLane = "any";
+      normalized.formFactor = "no-preference";
+      normalized.brandPreference = "any";
+    }
     normalized.showFuture = rawState.showFuture === true;
     normalized.includeUsed = normalized.ownsDevice === "no" && rawState.includeUsed === true;
     const brands = getPreferredBrandOptions(normalized.useCaseLane, normalized.formFactor, normalized.includeUsed);
@@ -644,9 +649,7 @@
     document.querySelectorAll("[data-start]").forEach((button) => {
       button.addEventListener("click", () => {
         if (button.dataset.scope) {
-          state.deviceScope = button.dataset.scope;
-          applyDeviceScope();
-          refreshDeviceScopeControls();
+          setDeviceScope(button.dataset.scope);
         }
         elements.modeSelect.value = button.dataset.start;
         elements.modeSelect.dispatchEvent(new Event("change"));
@@ -661,9 +664,7 @@
     });
 
     elements.deviceScopeSelect.addEventListener("change", (event) => {
-      state.deviceScope = event.target.value;
-      applyDeviceScope();
-      refreshDeviceScopeControls();
+      setDeviceScope(event.target.value);
       updateDerivedUi(false);
     });
 
@@ -1061,6 +1062,19 @@
     if (elements.deviceScopeSelect) {
       elements.deviceScopeSelect.value = state.deviceScope || "all";
     }
+  }
+
+  function setDeviceScope(scope) {
+    state.deviceScope = scope;
+    if (scope === "handheld-pc") {
+      state.useCaseLane = "any";
+      state.formFactor = "no-preference";
+      state.brandPreference = "any";
+    }
+    applyDeviceScope();
+    refreshDeviceScopeControls();
+    if (elements.useCaseLaneSelect) elements.useCaseLaneSelect.value = state.useCaseLane;
+    if (elements.formFactorSimpleSelect) elements.formFactorSimpleSelect.value = state.formFactor;
   }
 
   function refreshDeviceScopeControls() {
