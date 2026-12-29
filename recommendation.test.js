@@ -29,7 +29,7 @@ function run() {
   assert.equal(budgetBias(null), 35);
   assert.equal(ids.size, 227);
   assert.equal(DEVICES.length, deviceMap.size);
-  assert.equal(systems.size, 24);
+  assert.equal(systems.size, 26);
   assert(RULES.deviceScopes.some(scope => scope.id === "handheld-pc"));
   const originalState = state;
   state = normalizeState({ ...RULES.cloneDefaults(), deviceScope: "handheld-pc" });
@@ -41,7 +41,7 @@ function run() {
   state = originalState;
   assert(systemsForTag("light").includes("arcade"));
   assert(systemsForTag("mid").includes("arcade-3d"));
-  assert.equal(new Set(data.systems).size, 17);
+  assert.equal(new Set(data.systems).size, 19);
   for (const system of data.systems) assert(systems.has(system));
   const matches = new Set();
   for (const row of data.community) {
@@ -90,7 +90,7 @@ function run() {
     }
   }
   const cells = named.flatMap(device => SYSTEMS.map(system => get(device.id, system.id)));
-  assert.equal(cells.length, 5448);
+  assert.equal(cells.length, 5902);
   assert.equal(get("anbernic-rg-sp", "arcade-3d").review, "A");
   assert.equal(get("retroid-pocket-5", "arcade").owner, "C");
   assert.equal(get("retroid-pocket-5", "arcade-3d").owner, "A");
@@ -115,6 +115,14 @@ function run() {
   assert.equal(get("odin3-max", "pc").logs, "B");
   assert.equal(get("anbernic-rg-vita-pro", "pc").logs, "D");
   assert.equal(get("anbernic-rg35xx-h", "sega-cd").owner, "C");
+  assert.equal(get("odin-base", "rpgxp").estimate, "D");
+  assert.equal(get("odin-base", "switch-2").estimate, "F");
+  assert.equal(get("gpd-win-3", "rpgxp").estimate, "B");
+  assert.equal(get("gpd-win-3", "switch-2").estimate, "F");
+  assert.equal(get("thor-pro", "rpgxp").estimate, "A");
+  assert.equal(get("thor-max", "rpgxp").estimate, "A");
+  assert.equal(get("thor-max", "switch-2").estimate, "B");
+  assert.equal(get("thor-base", "switch-2").estimate, "D");
   assert.equal(get("ayn-other", "pc").estimate, null);
   const blank = cells.filter(c => !c.owner && !c.review && !c.community && !c.logs && !c.estimate);
   assert.equal(blank.length, 0, "Check for coverage gaps and update PLAYABILITY.md");

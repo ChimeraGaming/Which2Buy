@@ -12,6 +12,7 @@
     wii: { screenBig: 0.64, screenRetro: 0.28, dualScreen: 0, sticks: 0.82, dpad: 0.34, portability: 0.42, battery: 0.56, software: 0.5, touch: 0, confidenceRisk: 0.28 },
     "wii-u": { screenBig: 0.76, screenRetro: 0.18, dualScreen: 0.18, sticks: 0.86, dpad: 0.28, portability: 0.26, battery: 0.58, software: 0.92, touch: 0.2, confidenceRisk: 0.88 },
     switch: { screenBig: 0.72, screenRetro: 0.22, dualScreen: 0, sticks: 0.86, dpad: 0.3, portability: 0.36, battery: 0.62, software: 0.88, touch: 0.12, confidenceRisk: 0.82 },
+    "switch-2": { screenBig: 0.82, screenRetro: 0.16, dualScreen: 0, sticks: 0.9, dpad: 0.3, portability: 0.28, battery: 0.62, software: 1, touch: 0.14, confidenceRisk: 1 },
     xbox: { screenBig: 0.78, screenRetro: 0.1, dualScreen: 0, sticks: 0.94, dpad: 0.22, portability: 0.22, battery: 0.62, software: 0.96, touch: 0, confidenceRisk: 0.95 },
     ps1: { screenBig: 0.34, screenRetro: 0.84, dualScreen: 0, sticks: 0.32, dpad: 0.76, portability: 0.76, battery: 0.62, software: 0.18, touch: 0, confidenceRisk: 0.1 },
     ps2: { screenBig: 0.64, screenRetro: 0.3, dualScreen: 0, sticks: 0.88, dpad: 0.32, portability: 0.42, battery: 0.56, software: 0.52, touch: 0, confidenceRisk: 0.3 },
@@ -25,7 +26,8 @@
     arcade: { screenBig: 0.3, screenRetro: 0.9, dualScreen: 0, sticks: 0.2, dpad: 0.95, portability: 0.72, battery: 0.6, software: 0.2, touch: 0, confidenceRisk: 0.14 },
     "arcade-3d": { screenBig: 0.58, screenRetro: 0.54, dualScreen: 0, sticks: 0.8, dpad: 0.52, portability: 0.48, battery: 0.48, software: 0.55, touch: 0, confidenceRisk: 0.32 },
     android: { screenBig: 0.62, screenRetro: 0.24, dualScreen: 0, sticks: 0.74, dpad: 0.42, portability: 0.44, battery: 0.58, software: 0.62, touch: 0.18, confidenceRisk: 0.26 },
-    pc: { screenBig: 0.74, screenRetro: 0.12, dualScreen: 0, sticks: 0.9, dpad: 0.2, portability: 0.24, battery: 0.66, software: 0.82, touch: 0.08, confidenceRisk: 0.38 }
+    pc: { screenBig: 0.74, screenRetro: 0.12, dualScreen: 0, sticks: 0.9, dpad: 0.2, portability: 0.24, battery: 0.66, software: 0.82, touch: 0.08, confidenceRisk: 0.38 },
+    rpgxp: { screenBig: 0.58, screenRetro: 0.34, dualScreen: 0, sticks: 0.7, dpad: 0.64, portability: 0.5, battery: 0.56, software: 0.74, touch: 0.1, confidenceRisk: 0.5 }
   };
   const SYSTEM_COMPATIBILITY_PROFILES = {
     default: { screenTarget: "balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.35, portabilityTarget: 0.55, analogNeed: false },
@@ -49,10 +51,12 @@
     vita: { screenTarget: "wide", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.68, portabilityTarget: 0.58, analogNeed: true },
     android: { screenTarget: "wide", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.62, portabilityTarget: 0.44, analogNeed: true },
     switch: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.88, portabilityTarget: 0.36, analogNeed: true },
+    "switch-2": { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 1, portabilityTarget: 0.28, analogNeed: true },
     "wii-u": { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "prefer", softwareNeed: 0.92, portabilityTarget: 0.26, analogNeed: true },
     xbox: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.96, portabilityTarget: 0.22, analogNeed: true },
     ps3: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 1, portabilityTarget: 0.18, analogNeed: true },
-    pc: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.82, portabilityTarget: 0.24, analogNeed: true }
+    pc: { screenTarget: "wide-large", controlTarget: "stick", touchNeed: "none", softwareNeed: 0.82, portabilityTarget: 0.24, analogNeed: true },
+    rpgxp: { screenTarget: "balanced", controlTarget: "balanced", touchNeed: "none", softwareNeed: 0.74, portabilityTarget: 0.5, analogNeed: false }
   };
   const DEVICE_TRAIT_BASES = {
     premiumLarge: { label: "Large premium Android", bigScreen: 0.9, retroScreen: 0.46, dualScreen: 0, sticks: 0.92, dpad: 0.58, portability: 0.42, battery: 0.78, software: 0.82, touch: true },

@@ -27,6 +27,8 @@ The goal is simple. Pick what you actually play, estimate the storage you really
 
 Open **Device research** and expand **Playability by system** for any handheld. Selected systems appear first. The [coverage report](PLAYABILITY.md) separates gameplay samples, community ratings, pooled session logs and hardware predictions. Check **Other** for the reasoning behind estimates. N/A means the recorded software environment lacks a suitable native workload.
 
+Version 2.2 adds RPGXP for Pokémon fan games and Switch 2 as separate system choices. RPGXP is graded by runtime and operating system. Switch 2 is graded by the tested handheld tier, with Thor results separated from broader experimental Android support.
+
 ## Project Files
 
 Browse the [handheld catalog and sources](CATALOG.md), [file tree](INDEX.md#file-tree), [device update guide](INDEX.md#device-updates) or [code map](INDEX.md#code-map).

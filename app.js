@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "v.2.1.3";
+  const APP_VERSION = "v.2.2.2";
   const LOCAL_STORAGE_KEY = "which2buy-state-v1";
   const FIT_SCORE_WEIGHTS = {
     performance: 30,
@@ -2039,7 +2039,7 @@
       return "default";
     }
 
-    const excludedIds = new Set(["android", "switch", "wii-u", "ps3", "xbox"]);
+    const excludedIds = new Set(["android", "switch", "switch-2", "wii-u", "ps3", "xbox", "rpgxp"]);
     if (breakdown.some((entry) => excludedIds.has(entry.id))) {
       return "default";
     }
@@ -2872,6 +2872,17 @@
 
   function playabilityWarning(candidate) {
     const entries = candidate?.compatibility.entries || [];
+    if (entries.some(entry => entry.id === "switch-2")) {
+      return "Switch 2 handheld support is experimental and title-specific. Eden NX2, Asterwake 2.0, Banana Native, Cherry Native, Hokkaido and Alpine show selected Thor or similar-device games running. Eglantine is primarily desktop, with early ArmadaOS work not counted as broad Android evidence. Peanuts Native is for Switch 1 and should not be counted as Switch 2 evidence.";
+    }
+    if (entries.some(entry => entry.id === "rpgxp") && getDeviceOsFamily(candidate.device) === "Android") {
+      const thorMax = /^thor-max(?:-512)?$/.test(candidate.device.id);
+      return thorMax
+        ? "Thor Max handles the Pokémon fan-made RPGXP maps in this app smoothly through JoiPlay, and the setup flow handles controller mapping automatically. No known performance caveat is recorded for this workload."
+        : /^thor-/.test(candidate.device.id)
+        ? "Thor reports show Pokémon fan games running through JoiPlay. Unusual fan projects may still need an XP runtime, plugin or controller setup."
+        : "RPGXP fan games depend on JoiPlay or another Android runtime. Compatibility varies by game and is not a confident Odin 1 class workload.";
+    }
     if (entries.some(entry => entry.id === "pc") && getComparisonClass(candidate.device) !== "windows-handheld") {
       return "No native PC fit here. Check game support through a compatibility layer or streaming before buying.";
     }
@@ -3897,7 +3908,7 @@
     let message = "";
 
     if (state.useCaseLane === "retro-focused") {
-      message = "Low End Retro is meant for older retro handhelds. PSP, Dreamcast, Saturn, and 3D Arcade sit near the upper edge. PS2, GameCube, Wii, 3DS, Vita, Android, PC, Switch, Wii U, PS3, and Xbox are outside this lane.";
+      message = "Low End Retro is meant for older retro handhelds. PSP, Dreamcast, Saturn, and 3D Arcade sit near the upper edge. PS2, GameCube, Wii, 3DS, Vita, Android, RPGXP, PC, Switch, Switch 2, Wii U, PS3, and Xbox are outside this lane.";
 
       if (supportSummary.blocked.length) {
         message = `${formatJoinedList(supportSummary.blocked)} sit outside Low End Retro. Pick a stronger lane or remove them.`;
@@ -5323,8 +5334,8 @@
   function analyzeRecommendationConfidence(breakdown, recommendedCandidate, accuracy, currentDevice) {
     let score = 88;
     const notes = [];
-    const experimentalIds = new Set(["xbox", "ps3", "switch", "wii-u"]);
-    const highFrictionIds = new Set(["3ds", "vita", "android", "pc", "saturn", "dreamcast", "arcade-3d"]);
+    const experimentalIds = new Set(["xbox", "ps3", "switch", "switch-2", "wii-u"]);
+    const highFrictionIds = new Set(["3ds", "vita", "android", "rpgxp", "pc", "saturn", "dreamcast", "arcade-3d"]);
     const experimentalSystems = breakdown.filter((entry) => experimentalIds.has(entry.id));
     const highFrictionSystems = breakdown.filter((entry) => highFrictionIds.has(entry.id));
     const recommendedTraits = recommendedCandidate ? getDeviceTraitProfile(recommendedCandidate.device) : null;

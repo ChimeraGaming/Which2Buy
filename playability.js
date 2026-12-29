@@ -71,6 +71,26 @@ window.Playability = (() => {
       return result(oldAndroid ? "F" : strongAndroid && ram >= 6 ? "C" : "D",
         "Local Windows translation on Android. Drivers and available memory vary. Streaming excluded.");
     }
+    if (system === "rpgxp") {
+      if (pc) return result("B", "Windows RPG Maker XP games usually run on a PC handheld, but custom scripts, RTP files and controller mapping can still vary by fan game.");
+      if (android) {
+        const thor = /^thor-(base|pro|max|max-512)$/.test(device.id);
+        if (thor) return result(device.computeRank >= 3 ? "A" : "B", "Thor owners report Pokémon fan games running through JoiPlay or another RPGXP runtime. Setup, controller mapping, RTP files and individual fan-game compatibility still vary.");
+        return result(device.computeRank >= 3 && ram >= 6 ? "C" : "D", "JoiPlay or another RPGXP runtime can launch some Pokémon Essentials games on Android, but title, Essentials version, plugin and input compatibility vary. Odin 1 class hardware is not a confident fit.");
+      }
+      return result("F", "RPG Maker XP was built for Windows. Retro firmware has no assumed native runtime for these fan games.");
+    }
+    if (system === "switch-2") {
+      if (android) {
+        const thor = /^thor-(base|pro|max|max-512)$/.test(device.id);
+        if (thor && ram >= 16) return result("B", "Asterwake, Banana Native and related Switch 2 recomp tests on Thor Max show selected games reaching playable sessions. Frame generation, drivers, graphics glitches and per-game setup still matter.");
+        if (thor && ram >= 12) return result("C", "Asterwake and related Switch 2 recomp tests on Thor Pro show selected games running around a playable target with setup and graphics caveats. Results are title-specific and not a broad compatibility guarantee.");
+        if (thor && ram >= 8) return result("D", "Thor Base can attempt Banana Native and related Switch 2 recomp builds, but documented RAM crashes, drivers and game compatibility make this a poor general target.");
+        if (device.computeRank >= 4 && ram >= 12) return result("C", "Eden NX2, Hokkaido and related Switch 2 Android runtimes have verified results on similar high-end ARM64 hardware. Drivers, memory and title support remain limiting factors.");
+        if (device.computeRank >= 3 && ram >= 8) return result("D", "Eden NX2, Eglantine and related Switch 2 Android runtimes may boot selected games, but this hardware is below the strongest tested tier and results are highly title-specific.");
+      }
+      return result("F", "No practical Switch 2 runtime is established for this handheld class. The official compatibility layer runs on Switch 2 hardware, while experimental alternatives remain game- and driver-specific.");
+    }
     if (system === "arcade") {
       return result(ram < 0.25 ? "C" : "B", "Classic 2D arcade games with a matching core and ROM set. Later 3D boards excluded.");
     }

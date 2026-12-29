@@ -10,6 +10,7 @@
     { id: "wii", name: "Wii", lowGb: 0.8, avgGb: 2.5, highGb: 4.5, performanceTier: "high", performanceWeight: 3.2, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     { id: "wii-u", name: "Wii U", lowGb: 6.0, avgGb: 14.0, highGb: 22.0, performanceTier: "enthusiast", performanceWeight: 4.2, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     { id: "switch", name: "Switch", lowGb: 4.0, avgGb: 10.0, highGb: 18.0, performanceTier: "enthusiast", performanceWeight: 2.95, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
+    { id: "switch-2", name: "Switch 2", lowGb: 8.0, avgGb: 20.0, highGb: 40.0, performanceTier: "enthusiast", performanceWeight: 4.8, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     { id: "xbox", name: "Xbox", lowGb: 2.0, avgGb: 5.0, highGb: 8.0, performanceTier: "enthusiast", performanceWeight: 4.9, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     { id: "ps1", name: "PS1", lowGb: 0.3, avgGb: 0.6, highGb: 1.0, performanceTier: "light", performanceWeight: 1.2, dualScreenWeight: 0, retroFocusedSupport: "supported" },
     { id: "ps2", name: "PS2", lowGb: 1.5, avgGb: 2.6, highGb: 4.0, performanceTier: "high", performanceWeight: 3.1, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
@@ -24,6 +25,7 @@
     { id: "arcade", name: "2D Arcade", lowGb: 0.005, avgGb: 0.04, highGb: 0.15, performanceTier: "light", performanceWeight: 1.2, dualScreenWeight: 0, retroFocusedSupport: "supported" },
     { id: "arcade-3d", name: "3D Arcade", lowGb: 0.05, avgGb: 0.5, highGb: 1.2, performanceTier: "mid", performanceWeight: 2.5, dualScreenWeight: 0, retroFocusedSupport: "limited" },
     { id: "android", name: "Android", lowGb: 0.6, avgGb: 4.0, highGb: 12.0, performanceTier: "high", performanceWeight: 2.9, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
+    { id: "rpgxp", name: "RPGXP / Pokémon fan games", lowGb: 0.1, avgGb: 0.5, highGb: 2.0, performanceTier: "mid", performanceWeight: 2.2, dualScreenWeight: 0, retroFocusedSupport: "unsupported" },
     {
       id: "pc",
       name: "PC",

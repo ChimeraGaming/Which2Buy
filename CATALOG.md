@@ -2,9 +2,23 @@
 
 See the [playability audit](PLAYABILITY.md) for game tests, session measurements, software notes and gaps by handheld.
 
-**December 19, 2026**, [Hardware evidence](#hardware-evidence), [Used Market](#used-market), [Published and upcoming devices](#published-and-upcoming-devices), [Brand directory](#brand-directory), [Coverage gaps](#earlier-records-without-a-new-listing), [How to update](INDEX.md#device-updates)
+**December 29, 2026**, [Hardware evidence](#hardware-evidence), [Used Market](#used-market), [Published and upcoming devices](#published-and-upcoming-devices), [Brand directory](#brand-directory), [Coverage gaps](#earlier-records-without-a-new-listing), [How to update](INDEX.md#device-updates)
 
-This review covers 17 brands. The [catalog data](catalog.js) contains 169 listing observations, including 68 new configurations. Another 58 handhelds and 16 generic ownership choices have no new store listing.
+This review covers 17 brands. The [catalog data](catalog.js) contains 169 listing observations, including 68 new configurations. Another 58 handhelds and 16 generic ownership choices have no new store listing. Version 2.2 adds two software targets to the systems lineup without adding new handheld records.
+
+## Version 2.2 system additions
+
+RPGXP means RPG Maker XP games, including Pokémon Essentials fan projects. It is not a console emulator target. The official [RPG Maker XP Steam listing](https://store.steampowered.com/app/235900/RPGMakerXP/) lists a Windows runtime with a Pentium 4 class minimum, so modern Windows handhelds receive a B estimate. Android handhelds receive a C estimate only from compute rank 3 with at least 6 GB RAM, and a D below that. This keeps Odin 1 class hardware out of the confident recommendation path. JoiPlay's [RPGXP guidance](https://joiiplay.com/rpgxp-emulator-android-joiplay/) explains that Android play depends on the game engine, RTP files, plugins and title-specific compatibility.
+
+Switch 2 is represented as a separate system because its games and storage demands are distinct from original Switch. Nintendo lists 256 GB internal UFS storage, 1080p handheld output and microSD Express support in the [official specifications](https://www.nintendo.com/sg/hardware/switch2/specs/index.html). Nintendo's [compatibility support page](https://en-americas-support.nintendo.com/app/answers/detail/a_id/68426/p/1095/c/715) describes the official compatibility layer on Switch 2 hardware. Current Android and ArmadaOS work changes the grade by device: Thor Max receives B, Thor Pro receives C, Thor Base receives D and Thor Lite remains F. Those grades describe selected games and experimental runtimes, not a Switch 2 replacement. Odin 1 class hardware remains outside the positive Switch 2 path.
+
+### System source notes
+
+The December 29 refresh also checked current [Asterwake releases](https://github.com/Link-248/asterwake/releases), [Banana Native releases](https://git.eden-emu.dev/moceure/BananaNative/releases), [Cherry Native 1.2.1](https://github.com/skoghostz/cherry-native/releases), [Hokkaido's Android tracker](https://switch2fan.com/platforms/android/) and the latest [Eden NX2 release](https://github.com/Eden-NX2/Eden-NX2/releases). Facebook pages and groups were checked through public search, but Meta blocks direct access here, so no closed or unverified Facebook post is used as evidence.
+
+| Company | User Reports | Hardware Reports | Other |
+| --- | --- | --- | --- |
+| [Nintendo Switch 2 specifications](https://www.nintendo.com/sg/hardware/switch2/specs/index.html) and [compatibility support](https://en-americas-support.nintendo.com/app/answers/detail/a_id/68426/p/1095/c/715) | [Thor RPGXP owner report](https://www.reddit.com/r/AynThor/comments/1x9jive/joiplay/) reports Insurgence, Infinite Fusion and Uranium running great. [Thor Switch 2 users](https://www.reddit.com/r/AynThor/comments/1xknvnc/nintendo_switch_2_games_are_now_running_on_the/) report early experimental builds, with graphics and compatibility caveats. | [JoiPlay RPGXP notes](https://joiiplay.com/rpgxp-emulator-android-joiplay/), [Thor fan-game report](https://www.reddit.com/r/AynThor/comments/1v9urw0), [Hokkaido test matrix](https://github.com/pavelgajdo/Hokkaido) and [Eden NX2 Android releases](https://git.eden-emu.dev/moceure/eden-nx2-android/releases) separate runtime support from title results. | [RPG Maker XP system requirements](https://store.steampowered.com/app/235900/RPGMakerXP/), [Aven Thor project status](https://github.com/rigoroso-tyler/Aven), [Eden NX2 continued work](https://github.com/Eden-NX2/Eden-NX2/releases) and [Armada supported devices](https://armadaos.dev/devices/supported-devices/) support the tiered, experimental grading. |
 
 ## Reading the tables
 

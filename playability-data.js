@@ -2,7 +2,7 @@
 window.PlayabilityData = {
   checkedOn: "2026-12-19",
   sheet: "https://docs.google.com/spreadsheets/d/1irg60f9qsZOkhp0cwOU7Cy4rJQeyusEUzTNQzhoTYTU/edit?gid=0#gid=0",
-  systems: ["gb-gbc-gba","nes","genesis","snes","ps1","ds","n64","dreamcast","psp","saturn","gamecube","3ds","wii","ps2","switch","wii-u","ps3"],
+  systems: ["gb-gbc-gba","nes","genesis","snes","ps1","ds","n64","dreamcast","psp","saturn","gamecube","3ds","wii","ps2","switch","wii-u","ps3","switch-2","rpgxp"],
   community: [
     {"ids":["anbernic-cube"],"model":"RG Cube","grades":"AAAAAAAAAABBBBDFF"},
     {"ids":["anbernic-cube-xx"],"model":"RG Cube XX","grades":"AAAAABBCCCDFFFFFF"},

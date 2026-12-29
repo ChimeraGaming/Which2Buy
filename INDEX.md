@@ -13,7 +13,7 @@ Which2Buy/
 ├── app.js                  State, catalog assembly and interface
 ├── changelog.html          Standalone release notes
 │
-├── systems.js              Game systems and sizes
+├── systems.js              Game systems, sizes and workload profiles
 ├── devices.js              Base handheld models
 ├── rules.js                Profiles and defaults
 ├── catalog.js              Retail, resale and upcoming models
